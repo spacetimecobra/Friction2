@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Friction admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F6FA;--surface:#fff;--surface2:#F1F1F6;--line:#E4E4EC;--line2:#D6D6E0;--ink:#15161C;--ink2:#4A4B57;--ink3:#5B5C6B;--accent:#4F46E5;--accentSoft:#EEF0FF;--accentInk:#3730A3;--teal:#0F766E;--coral:#C2410C;--coralSoft:#FFF1E8}
+@media (prefers-color-scheme:dark){:root{--bg:#0E1016;--surface:#171A23;--surface2:#1F2230;--line:#2A2E3C;--line2:#3A3F52;--ink:#ECEDF4;--ink2:#C3C5D3;--ink3:#9A9DB0;--accent:#6D66F6;--accentSoft:#262446;--accentInk:#C9C6FF;--teal:#5EE6D2;--coral:#FFB08A;--coralSoft:#3A2418}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+h1,h2,.num{font-family:'Space Grotesk',Inter,sans-serif;margin:0;letter-spacing:-.02em}
+a{color:var(--accentInk)}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px}
+.stat .l{font-size:13px;color:var(--ink3);font-weight:600}.stat .v{font-family:'Space Grotesk',sans-serif;font-size:32px;font-weight:700;line-height:1.15}
+.btn{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line2);background:var(--surface);font-weight:600;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.warn{color:var(--coral)}
+input,select{min-height:44px;border:1px solid var(--line2);border-radius:10px;padding:8px 12px;background:var(--surface);width:100%}
+label{font-size:13px;font-weight:600;color:var(--ink2)}
+.muted{color:var(--ink3)}
+.bars{display:flex;align-items:flex-end;gap:3px;height:140px;margin-top:10px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.list>div{border-top:1px solid var(--line);padding:10px 0}
+.hbar{height:8px;border-radius:6px;background:var(--accent);margin-top:4px}
+.pill{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--surface2);color:var(--ink2)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+section{margin-top:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="row" style="justify-content:space-between;margin-bottom:18px"><h1 style="font-size:34px">Friction admin</h1><span class="row"><a href="index.html">Open the site</a><button class="btn" id="out" hidden>Sign out</button></span></div>
+
+  <div id="login" class="card" style="max-width:420px" hidden>
+    <h2 style="font-size:22px;margin-bottom:6px">Admin sign-in</h2>
+    <p class="muted" style="margin:0 0 12px">Use the admin login you created in Supabase (see SETUP.md, step 3).</p>
+    <form id="lf" style="display:flex;flex-direction:column;gap:10px">
+      <div><label for="em">Email</label><input id="em" type="email" autocomplete="username" required></div>
+      <div><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required></div>
+      <button class="btn primary" type="submit">Sign in</button>
+      <div id="lerr" role="alert" style="color:var(--coral)"></div>
+    </form>
+  </div>
+
+  <div id="app" hidden>
+    <div class="row" style="justify-content:space-between"><p class="muted" id="since" style="margin:0"></p>
+      <span class="row"><label for="days" style="margin:0">Period</label><select id="days" style="width:auto"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select><button class="btn" id="reload">Refresh</button></span></div>
+    <section class="grid" id="totals"></section>
+    <section class="card"><h2 style="font-size:20px">Visitors and page views per day</h2><p class="muted" style="margin:4px 0 0;font-size:13px"><span style="color:var(--accent)">■</span> page views &nbsp; <span style="color:var(--teal)">■</span> unique visitors</p><div id="trafficchart"></div></section>
+    <section class="card"><h2 style="font-size:20px">Activity per day</h2><p class="muted" style="margin:4px 0 0;font-size:13px"><span style="color:var(--accent)">■</span> me-toos &nbsp; <span style="color:var(--teal)">■</span> posts + workarounds + new accounts</p><div id="actchart"></div></section>
+    <section class="two">
+      <div class="card"><h2 style="font-size:20px;margin-bottom:6px">Most-viewed tabs</h2><div class="list" id="tabs"></div></div>
+      <div class="card"><h2 style="font-size:20px;margin-bottom:6px">Where visitors come from</h2><div class="list" id="refs"></div><h2 style="font-size:20px;margin:16px 0 6px">Devices</h2><div class="list" id="devices"></div></div>
+    </section>
+    <section class="two">
+      <div class="card"><h2 style="font-size:20px;margin-bottom:6px">Reports to review</h2><div class="list" id="reports"></div></div>
+      <div class="card"><h2 style="font-size:20px;margin-bottom:6px">Newest posts</h2><div class="list" id="recent"></div></div>
+    </section>
+    <section class="card"><h2 style="font-size:20px;margin-bottom:6px">Blocked accounts</h2><div class="list" id="bans"></div></section>
+  </div>
+  <div id="msg" class="card" hidden></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const C=window.FRICTION_CONFIG||{};
+const show=(id)=>['#login','#app','#msg'].forEach(x=>$(x).hidden=x!==id);
+if(!window.supabase||!C.url||/YOUR-/.test(C.url+C.key)){$('#msg').innerHTML='Add your Supabase details to <b>config.js</b> first (SETUP.md, step 2).';show('#msg')}
+else{
+const sb=supabase.createClient(C.url,C.key);
+async function boot(){
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session||session.user.is_anonymous){show('#login');return}
+  const {data:isA}=await sb.rpc('is_admin');
+  $('#out').hidden=false;
+  if(!isA){$('#msg').innerHTML='You\u2019re signed in, but this account isn\u2019t an admin yet. Run the last step in SETUP.md (step 3) with this email: <b>'+esc(session.user.email||'')+'</b>';show('#msg');return}
+  show('#app');load();
+}
+$('#lf').addEventListener('submit',async e=>{e.preventDefault();$('#lerr').textContent='';
+  const {error}=await sb.auth.signInWithPassword({email:$('#em').value.trim(),password:$('#pw').value});
+  if(error){$('#lerr').textContent='That email and password didn\u2019t work.';return}
+  $('#pw').value='';boot();});
+$('#out').onclick=async()=>{await sb.auth.signOut();location.reload()};
+$('#reload').onclick=()=>load();$('#days').onchange=()=>load();
+
+function bars(rows,a,b){const max=Math.max(1,...rows.map(r=>Math.max(a(r),b(r))));
+  const f=d=>new Date(d).toLocaleDateString('en-US',{month:'short',day:'numeric'});
+  return '<div class="bars" role="img" aria-label="Daily chart, '+rows.length+' days">'+rows.map(r=>'<span style="flex:1;display:flex;align-items:flex-end;gap:1px;height:100%" title="'+esc(f(r.day))+': '+a(r)+' / '+b(r)+'"><i style="flex:1;background:var(--accent);border-radius:3px 3px 0 0;min-height:2px;height:'+(a(r)/max*100)+'%"></i><i style="flex:1;background:var(--teal);border-radius:3px 3px 0 0;min-height:2px;height:'+(b(r)/max*100)+'%"></i></span>').join('')+'</div>'+
+    '<div class="row muted" style="justify-content:space-between;font-size:12px;margin-top:4px"><span>'+esc(f(rows[0].day))+'</span><span>Today</span></div>'}
+function hlist(el,rows,label,val){const max=Math.max(1,...(rows||[]).map(val));el.innerHTML=(rows&&rows.length)?rows.map(r=>'<div><div class="row" style="justify-content:space-between"><span>'+esc(label(r))+'</span><b>'+val(r)+'</b></div><div class="hbar" style="width:'+(val(r)/max*100)+'%"></div></div>').join(''):'<div class="muted">No data yet.</div>'}
+
+async function load(){
+  const days=+$('#days').value;
+  const {data,error}=await sb.rpc('admin_stats',{days});
+  if(error){$('#msg').textContent='Couldn\u2019t load numbers: '+error.message;$('#msg').hidden=false;return}
+  const T=data.totals,D=data.daily||[];
+  $('#since').textContent='Since '+new Date(data.since).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  const tiles=[['Unique visitors',T.visitors],['Page views',T.views],['Came back on another day',T.returning],['Accounts',T.accounts],['With a display name',T.named_accounts],['Problems posted',T.problems],['Me-toos',T.votes],['Workarounds',T.workarounds],['Claimed / fixes',T.claimed+' / '+T.fixes],['Open reports',T.open_reports],['Blocked accounts',T.banned]];
+  $('#totals').innerHTML=tiles.map(([l,v])=>'<div class="card stat"><div class="l">'+l+'</div><div class="v">'+esc(v)+'</div></div>').join('');
+  $('#trafficchart').innerHTML=D.length?bars(D,r=>r.views,r=>r.visitors):'';
+  $('#actchart').innerHTML=D.length?bars(D,r=>r.votes,r=>r.posts+r.workarounds+r.signups):'';
+  hlist($('#tabs'),data.tabs,r=>r.path,r=>r.n);hlist($('#refs'),data.refs,r=>r.ref,r=>r.n);hlist($('#devices'),data.devices,r=>r.device,r=>r.n);
+  loadMod();
+}
+async function loadMod(){
+  const [rep,rec,ban]=await Promise.all([
+    sb.from('reports').select('*').eq('resolved',false).order('created_at',{ascending:false}).limit(50),
+    sb.from('problems').select('id,title,author,created_at,hidden').eq('src','user').order('created_at',{ascending:false}).limit(25),
+    sb.from('banned').select('*').order('at',{ascending:false}).limit(100)]);
+  const reps=rep.data||[];
+  const pids=reps.filter(r=>r.kind==='problem').map(r=>r.target_id),wids=reps.filter(r=>r.kind==='workaround').map(r=>r.target_id);
+  const [pp,ww]=await Promise.all([pids.length?sb.from('problems').select('id,title,author,hidden').in('id',pids):{data:[]},wids.length?sb.from('workarounds').select('id,body,author,hidden').in('id',wids):{data:[]}]);
+  const P={},W={};(pp.data||[]).forEach(x=>P[x.id]=x);(ww.data||[]).forEach(x=>W[x.id]=x);
+  $('#reports').innerHTML=reps.length?reps.map(r=>{const t=r.kind==='problem'?P[r.target_id]:W[r.target_id];const text=t?(t.title||t.body):'(already removed)';
+    return '<div><span class="pill">'+esc(r.kind)+'</span> '+esc(text)+'<div class="row" style="margin-top:8px">'+
+      (t?'<button class="btn warn" data-a="hide" data-k="'+esc(r.kind)+'" data-id="'+esc(r.target_id)+'">'+(t.hidden?'Unhide':'Hide')+'</button><button class="btn warn" data-a="del" data-k="'+esc(r.kind)+'" data-id="'+esc(r.target_id)+'">Delete</button>'+(t.author?'<button class="btn warn" data-a="ban" data-u="'+esc(t.author)+'">Block author</button>':''):'')+
+      '<button class="btn" data-a="resolve" data-id="'+esc(r.id)+'">Dismiss</button></div></div>'}).join(''):'<div class="muted">Nothing to review.</div>';
+  $('#recent').innerHTML=(rec.data||[]).length?rec.data.map(p=>'<div>'+(p.hidden?'<span class="pill">hidden</span> ':'')+'<a href="index.html#p/'+esc(p.id)+'" target="_blank" rel="noopener">'+esc(p.title)+'</a><div class="muted" style="font-size:12px">'+esc(new Date(p.created_at).toLocaleString())+'</div><div class="row" style="margin-top:6px"><button class="btn warn" data-a="hide" data-k="problem" data-id="'+esc(p.id)+'">'+(p.hidden?'Unhide':'Hide')+'</button><button class="btn warn" data-a="del" data-k="problem" data-id="'+esc(p.id)+'">Delete</button>'+(p.author?'<button class="btn warn" data-a="ban" data-u="'+esc(p.author)+'">Block author</button>':'')+'</div></div>').join(''):'<div class="muted">No posts yet.</div>';
+  $('#bans').innerHTML=(ban.data||[]).length?ban.data.map(b=>'<div class="row" style="justify-content:space-between"><span>Account '+esc(b.user_id.slice(0,8))+'\u2026 · blocked '+esc(new Date(b.at).toLocaleDateString())+'</span><button class="btn" data-a="unban" data-u="'+esc(b.user_id)+'">Unblock</button></div>').join(''):'<div class="muted">No one is blocked.</div>';
+}
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,id=b.dataset.id,k=b.dataset.k;
+  const table=k==='workaround'?'workarounds':'problems';let r;
+  if(a==='hide'){const {data}=await sb.from(table).select('hidden').eq('id',id).single();r=await sb.from(table).update({hidden:!(data&&data.hidden)}).eq('id',id)}
+  else if(a==='del'){if(!confirm('Delete this for good?'))return;r=await sb.from(table).delete().eq('id',id)}
+  else if(a==='ban'){if(!confirm('Block this account? They won\u2019t be able to post, vote or report.'))return;r=await sb.from('banned').upsert({user_id:b.dataset.u,reason:'blocked from admin page'})}
+  else if(a==='unban'){r=await sb.from('banned').delete().eq('user_id',b.dataset.u)}
+  else if(a==='resolve'){r=await sb.from('reports').update({resolved:true}).eq('id',id)}
+  if(r&&r.error)alert('That didn\u2019t work: '+r.error.message);
+  load();
+});
+boot();
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Friction</title>
+<meta name="description" content="Friction: post the everyday problems that bug you, see who else has them, and find problems worth solving.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F6FA;--surface:#FFFFFF;--surface2:#F1F1F6;--line:#E4E4EC;--line2:#D6D6E0;
+  --ink:#15161C;--ink2:#4A4B57;--ink3:#5B5C6B;
+  --accent:#4F46E5;--accentInk:#3730A3;--accentSoft:#EEF0FF;--accentMid:#A5A1F7;
+  --teal:#0F766E;--tealSoft:#E3F7F3;--coral:#C2410C;--coralBar:#F2734B;--coralSoft:#FFF1E8;
+  --dark:#15161C;--darkInk:#F3F3F8;--darkInk2:#B9BAC8;--darkCard:#22242E;
+  --onAccent:#FFFFFF;--shadow:0 1px 2px rgba(20,20,40,.04);
+}
+html.dark{
+  --bg:#0E1016;--surface:#171A23;--surface2:#1F2230;--line:#2A2E3C;--line2:#3A3F52;
+  --ink:#ECEDF4;--ink2:#C3C5D3;--ink3:#9A9DB0;
+  --accent:#6D66F6;--accentInk:#C9C6FF;--accentSoft:#262446;--accentMid:#5A54C8;
+  --teal:#5EE6D2;--tealSoft:#10302C;--coral:#FFB08A;--coralBar:#FF9466;--coralSoft:#3A2418;
+  --dark:#1E1C38;--darkInk:#ECEDF4;--darkInk2:#B4B6C6;--darkCard:#171A23;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.brand,.num{font-family:'Space Grotesk',Inter,sans-serif}
+h1,h2,h3{margin:0;letter-spacing:-.02em}
+a{color:var(--accentInk);text-decoration:none}a:hover{text-decoration:underline}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+header.top{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:18px;padding-top:12px;padding-bottom:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:22px;color:var(--ink)}
+.brand:hover{text-decoration:none}
+.logo{width:32px;height:32px;border-radius:9px;background:var(--accent);display:flex;align-items:center;justify-content:center}
+nav.tabs{display:flex;flex-wrap:wrap;gap:4px;flex:1 1 auto}
+nav.tabs a{padding:8px 14px;border-radius:999px;color:var(--ink2);font-weight:500}
+nav.tabs a:hover{background:var(--surface2);text-decoration:none}
+nav.tabs a[aria-current=page]{background:var(--accentSoft);color:var(--accentInk);font-weight:600}
+.iconbtn{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);display:flex;align-items:center;justify-content:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line2);background:var(--surface);color:var(--ink);font-weight:600}
+.btn:hover{text-decoration:none;border-color:var(--ink3)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--onAccent)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.small{min-height:36px;padding:0 12px;border-radius:10px;font-size:14px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+main{padding:32px 0 72px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+.pill{display:inline-flex;align-items:center;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--surface2);color:var(--ink2);white-space:nowrap}
+.pill.cat{background:var(--tealSoft);color:var(--teal)}
+.pill.stage{background:var(--accentSoft);color:var(--accentInk)}
+.pill.src{background:var(--coralSoft);color:var(--coral)}
+.pill.solved{background:var(--tealSoft);color:var(--teal)}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.muted{color:var(--ink3)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.split{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.split>.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:18px}
+.split>.side{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:18px}
+.pagehead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:28px}
+.pagehead h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin-top:4px}
+.scores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.score{background:var(--surface2);border-radius:14px;padding:12px 14px}
+.score .l{font-size:12px;font-weight:600;color:var(--ink3)}
+.score .v{font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:700;line-height:1.2}
+.track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.track i{display:block;height:8px;border-radius:8px;background:var(--line)}
+.track i.on{background:var(--accent)}.track i.now{background:var(--accentMid)}
+.track span{font-size:12px;color:var(--ink3)}.track span.now{color:var(--accentInk);font-weight:700}
+.list a.item{display:flex;gap:14px;padding:12px 0;border-top:1px solid var(--line);color:var(--ink)}
+.list a.item:hover{text-decoration:none}.list a.item:hover .t{text-decoration:underline}
+.rank{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;color:var(--accent);width:24px;flex:none}
+.post{display:flex;gap:16px;padding:18px 20px}
+.vote{flex:0 0 64px;height:72px;border-radius:14px;border:1px solid var(--line);background:var(--surface2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:700}
+.vote.on{border-color:var(--accent);background:var(--accentSoft);color:var(--accentInk)}
+.painbar{flex:1;max-width:200px;height:6px;border-radius:6px;background:var(--line)}
+.painbar b{display:block;height:6px;border-radius:6px;background:var(--coralBar)}
+.post h3{font-size:18px;line-height:1.3}
+.post h3 a{color:var(--ink)}
+input[type=text],input[type=search],input[type=url],select,textarea{background:var(--surface);border:1px solid var(--line2);border-radius:12px;padding:10px 14px;min-height:44px;width:100%}
+textarea{resize:vertical}
+input[type=range]{accent-color:var(--coralBar)}
+label.lab{font-size:13px;font-weight:600;color:var(--ink2);display:block;margin-bottom:4px}
+.chip{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:14px;font-weight:500}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.dash{border-style:dashed;border-color:var(--line2)}
+.match{background:var(--accentSoft);border:1px solid var(--accentMid);border-radius:14px;padding:12px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.dark-band{background:var(--dark);color:var(--darkInk);border-radius:22px;padding:30px}
+.dark-band .muted{color:var(--darkInk2)}
+.dark-band .mini{background:var(--darkCard);border-radius:14px;padding:14px;color:var(--darkInk)}
+.dark-band .mini:hover{text-decoration:none;outline:1px solid var(--darkInk2)}
+.empty{padding:28px;text-align:center;color:var(--ink3)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:14px 18px;border-radius:16px;z-index:50;max-width:calc(100% - 32px);box-shadow:0 8px 30px rgba(0,0,0,.25);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.toast[hidden]{display:none}
+.toast button{min-width:34px;min-height:34px;border-radius:8px;border:1px solid rgba(127,127,127,.5);background:transparent;color:inherit;font-weight:600}
+.banner{background:var(--coralSoft);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:14px;margin-bottom:18px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{position:relative;padding:0 0 16px 24px}
+.tl li:before{content:"";position:absolute;left:5px;top:8px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.tl li:after{content:"";position:absolute;left:9px;top:20px;bottom:0;width:2px;background:var(--line)}
+.tl li:last-child:after{display:none}
+.badge{display:flex;gap:12px;align-items:center}
+.badge .ic{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;flex:none}
+.badge.locked{opacity:.45}
+.streak{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.streak i{height:10px;border-radius:4px;background:var(--line)}.streak i.on{background:var(--coralBar)}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.bar{height:10px;border-radius:6px;background:var(--accent)}
+.dlg{position:fixed;inset:0;background:rgba(10,10,20,.5);display:flex;align-items:center;justify-content:center;padding:16px;z-index:60}.dlg[hidden]{display:none}
+.dlgbox{max-width:420px;width:100%;padding:24px;display:flex;flex-direction:column;gap:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:640px){header.top{position:static}nav.tabs{order:3;flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;margin:0 -4px}nav.tabs a{flex:none}#postbtn{margin-left:auto;padding:0 14px}.long{display:none}.brand{font-size:20px}.wrap{padding:0 16px}.post{padding:14px}.vote{flex-basis:54px}.scores .v{font-size:22px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#edition"><span class="logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 16c3-6 5 2 8-4s5 2 8-4"/></svg></span>Friction</a>
+    <nav class="tabs" aria-label="Main">
+      <a href="#edition" data-tab="edition">Edition</a>
+      <a href="#feed" data-tab="feed">Feed</a>
+      <a href="#radar" data-tab="radar">Radar</a>
+      <a href="#local" data-tab="local">Local</a>
+      <a href="#builders" data-tab="builders">Builders</a>
+      <a href="#you" data-tab="you">You</a>
+    </nav>
+    <button class="iconbtn" id="theme" aria-label="Switch theme"></button>
+    <a class="btn primary" href="#feed" id="postbtn">+ Post<span class="long"> a problem</span></a>
+  </div>
+</header>
+<main><div class="wrap" id="view"></div></main>
+<footer class="wrap" style="padding-bottom:40px;color:var(--ink3);font-size:13px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between"><span>Friction · everyday problems, out in the open</span><span class="row" style="gap:16px"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></span></footer>
+<div id="toast" class="toast" hidden role="status"></div>
+<div id="namedlg" class="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="namet"><div class="card dlgbox"><h2 id="namet" style="font-size:22px">Pick a display name</h2><p class="muted" style="margin:0">Shown next to your posts. Don’t use your full real name.</p><label class="sr" for="namein">Display name</label><input id="namein" type="text" maxlength="24" placeholder="e.g. busrider42"><div id="nameerr" role="alert" style="color:var(--coral);font-size:14px"></div><div class="row" style="justify-content:flex-end"><button class="btn" id="namecancel">Cancel</button><button class="btn primary" id="namego">Save</button></div></div></div>
+<div id="askdlg" class="dlg" hidden role="alertdialog" aria-modal="true" aria-labelledby="asktext"><div class="card dlgbox"><p id="asktext" style="margin:0;font-size:16px"></p><div class="row" style="justify-content:flex-end"><button class="btn" id="askno">Cancel</button><button class="btn primary" id="askyes">Yes</button></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+
+<script>
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DAY=864e5, now=()=>Date.now();
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const fmtN=n=>n>=1000?(n/1000).toFixed(n>=10000?0:1).replace(/\.0$/,'')+'k':String(n);
+const ago=t=>{const s=(now()-t)/1000;if(s<60)return'just now';if(s<3600)return Math.floor(s/60)+'m ago';if(s<86400)return Math.floor(s/3600)+'h ago';const d=Math.floor(s/86400);return d+(d===1?' day ago':' days ago')};
+const dayKey=t=>{const d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const CATS=['Everyday','School','Tech','Transport','Money','Home','Shopping','Work','Environment','Health','Family','Energy','Other'];
+const STAGES=['Spotted','Growing','Claimed','Being built','Solved'];
+const OFTEN=['Every day','A few times a week','Weekly','Now and then'];
+const STOP=new Set('a an the and or but of to in on at for with my our your their is are was were be been it its this that these those i we you they me us them have has had do does did not no so just very really every always never can cant cannot wont dont get gets got when where how what why who which from as by about into than then there here too also more most some any all one ones'.split(' '));
+
+/* ---------- theme ---------- */
+const SUN='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const MOON='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+function applyTheme(t){document.documentElement.classList.toggle('dark',t==='dark');const b=$('#theme');b.innerHTML=t==='dark'?SUN:MOON;b.setAttribute('aria-label',t==='dark'?'Switch to light mode':'Switch to dark mode')}
+let theme=LS.get('fr2-theme',(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');
+applyTheme(theme);
+$('#theme').onclick=()=>{theme=theme==='dark'?'light':'dark';LS.set('fr2-theme',theme);applyTheme(theme)};
+
+/* ---------- state ---------- */
+const S={feed:null,docs:{},votes:{},works:{},builders:{},me:null,owner:false,canWrite:true,db:null,user:null,names:{},prefs:{follows:[],place:''},loaded:false,slow:false,dbAbsent:false};
+let toastTimer;
+function toast(html,ms=3500){const t=$('#toast');t.innerHTML=html;t.hidden=false;clearTimeout(toastTimer);if(ms)toastTimer=setTimeout(()=>t.hidden=true,ms)}
+
+/* ---------- text matching ---------- */
+function toks(s){return String(s||'').toLowerCase().replace(/[^a-z0-9\s]/g,' ').split(/\s+/).filter(w=>w.length>2&&!STOP.has(w)).map(w=>w.replace(/(ing|ed|es|s)$/,'')).filter(w=>w.length>2)}
+function sim(a,b){const A=new Set(toks(a)),B=new Set(toks(b));if(A.size<2||B.size<2)return 0;let n=0;A.forEach(w=>{if(B.has(w))n++});return n/Math.min(A.size,B.size)}
+
+/* ---------- moderation (first-pass filter, owner can delete anything) ---------- */
+const BAD=/\b(fuck|shit|bitch|cunt|asshole|bastard|dick|retard)\w*/i;
+function checkText(s,min){
+  s=String(s||'').trim();
+  if(s.length<min)return 'Add a little more detail.';
+  if(s.length>400)return 'Please keep it shorter.';
+  if(/[\w.+-]+@[\w-]+\.[\w.]+/.test(s))return 'Leave out email addresses: problems stay about things, not people.';
+  if(/(\+?\d[\s().-]?){9,}/.test(s))return 'Leave out phone numbers.';
+  if(/https?:\/\/|www\./i.test(s)&&min>5)return 'Links aren\u2019t allowed in problem posts.';
+  if(BAD.test(s))return 'Please keep it clean, so everyone can read it.';
+  return '';
+}
+
+/* ---------- build the problem list ---------- */
+function allProblems(){
+  const out=[];
+  const topics=S.feed?[...(S.feed.topics||[]),...(S.feed.personal||[])]:[];
+  const seen=new Set();
+  topics.forEach((t,i)=>{
+    const id='f_'+String(t.id).replace(/[^A-Za-z0-9_-]/g,'');
+    if(seen.has(id))return;seen.add(id);
+    const d=S.docs[id]||{};
+    out.push({id,src:'friction',title:t.title,dek:t.dek,tag:t.category||'Other',place:t.region||'',at:d.at||Date.parse(S.feed.updated)||now(),topic:t,order:i,personal:i>=(S.feed.topics||[]).length,...pick(d)});
+  });
+  Object.entries(S.docs).forEach(([id,d])=>{
+    if(id.startsWith('f_')||!d||!d.title||(d.hidden&&!S.owner))return;
+    out.push({id,src:'user',title:d.title,dek:d.dek||'',tag:d.tag||'Other',place:d.place||'',often:d.often||'',who:d.who||'',author:d.author,at:d.at||0,...pick(d)});
+  });
+  out.forEach(enrich);
+  return out;
+}
+function pick(d){return{claimedBy:d.claimedBy||null,claimedAt:d.claimedAt||0,buildingAt:d.buildingAt||0,fix:d.fix||null}}
+function enrich(p){
+  const vs=S.votes[p.id]||[];
+  p.n=vs.length;
+  p.pain=vs.length?vs.reduce((a,v)=>a+v.p,0)/vs.length:null;
+  const t=now(),a=vs.filter(v=>v.t>t-7*DAY).length,b=vs.filter(v=>v.t<=t-7*DAY&&v.t>t-14*DAY).length;
+  p.last7=a;p.growth=b?Math.round((a-b)/b*100):(a?null:0);p.isNew=!b&&a>0;
+  p.mine=!!(S.me&&vs.find(v=>v.uid===S.me));
+  p.myPain=(vs.find(v=>v.uid===S.me)||{}).p||null;
+  p.oks=(S.oks&&S.oks[p.id])||[];
+  const need=Math.max(1,Math.min(3,Math.ceil(p.n/2)));
+  p.solved=!!(p.fix&&p.oks.length>=need);p.need=need;
+  let st;
+  if(p.solved)st=4;else if(p.fix||p.buildingAt)st=3;else if(p.claimedBy)st=2;
+  else if(p.n>=10||(p.n>=3&&p.last7>=3)||(p.src==='friction'&&p.topic.trend==='worse'))st=1;else st=0;
+  p.stage=st;p.stageName=p.fix&&!p.solved?'Fix posted':STAGES[st];
+  const fr=p.src==='friction'?((p.topic.scores?.reach||5)+(p.topic.scores?.growth||5))*1.6:0;
+  const fresh=p.src==='user'?Math.max(0,3-(t-p.at)/DAY):0;
+  p.heat=p.n*(0.5+(p.pain||5)/10)+p.last7*0.8+fr+fresh;
+  p.works=(S.works[p.id]||[]);
+  p.followed=S.prefs.follows.includes(p.id);
+}
+
+/* ---------- small renderers ---------- */
+function track(p){
+  let h='<div class="track" aria-label="Stage: '+esc(p.stageName)+'">';
+  STAGES.forEach((s,i)=>{h+='<i class="'+(i<p.stage?'on':i===p.stage?'now':'')+'"></i>'});
+  STAGES.forEach((s,i)=>{h+='<span class="'+(i===p.stage?'now':'')+'">'+s+'</span>'});
+  return h+'</div>';
+}
+function growthTxt(p){if(p.src==='friction'&&!p.n)return(p.topic.scores?.growth??'–')+'/10';if(p.isNew)return'New';if(p.growth==null||!p.n)return'–';return(p.growth>0?'+':'')+p.growth+'%'}
+function painTxt(p){if(p.pain!=null)return p.pain.toFixed(1);if(p.src==='friction')return(p.topic.scores?.reach??'–');return'–'}
+function postCard(p){
+  const painPct=p.pain!=null?Math.round(p.pain*10):0;
+  return '<article class="card post" data-pid="'+esc(p.id)+'">'+
+  '<button class="vote'+(p.mine?' on':'')+'" data-act="vote" data-id="'+esc(p.id)+'" aria-pressed="'+p.mine+'" aria-label="Me too, '+p.n+' so far"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg><span>'+fmtN(p.n)+'</span></button>'+
+  '<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:8px">'+
+  '<div class="row" style="font-size:12px"><span class="pill cat">'+esc(p.tag)+'</span><span class="pill '+(p.solved?'solved':'stage')+'">'+esc(p.stageName)+'</span>'+(p.src==='friction'?'<span class="pill src">Found by Friction</span>':'')+
+  '<span class="muted">'+(p.src==='user'?esc(nameOf(p.author))+' · ':'')+(p.place?esc(p.place)+' · ':'')+ago(p.at)+'</span></div>'+
+  '<h3><a href="#p/'+esc(p.id)+'">'+esc(p.title)+'</a></h3>'+
+  (p.pain!=null?'<div class="row" style="gap:10px"><span class="muted" style="font-size:12px;width:34px">Pain</span><div class="painbar"><b style="width:'+painPct+'%"></b></div><span style="font-size:13px;color:var(--coral);font-weight:600">'+p.pain.toFixed(1)+'</span></div>':'')+
+  '<div class="row" style="gap:16px;font-size:13px"><a href="#p/'+esc(p.id)+'">'+p.works.length+' workaround'+(p.works.length===1?'':'s')+'</a>'+
+  '<button class="linkish" data-act="follow" data-id="'+esc(p.id)+'" style="border:0;background:none;padding:0;color:var(--accentInk);font-size:13px">'+(p.followed?'Following':'Follow')+'</button>'+
+  (p.claimedBy?'<span class="muted">Claimed by '+esc(nameOf(p.claimedBy))+'</span>':'<button data-act="claim" data-id="'+esc(p.id)+'" style="border:0;background:none;padding:0;color:var(--accentInk);font-size:13px">I\u2019ll build this</button>')+
+  '</div></div></article>';
+}
+function nameOf(id){if(!id)return'Someone';if(id===S.me)return'You';return S.names[id]||'Someone'}
+
+
+/* ---------- router ---------- */
+let route='',mounted='';
+function go(){
+  const h=location.hash.replace(/^#/,'')||'edition';
+  route=h;const tab=h.startsWith('p/')?'':h.split('/')[0];
+  document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.dataset.tab===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  mounted='';refresh();window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',go);
+function refresh(){
+  const P=allProblems();
+  wantNames(P.map(p=>p.author).concat(P.map(p=>p.claimedBy),P.map(p=>p.fix&&p.fix.by)));
+  const r=route||'edition';
+  const key=r.startsWith('p/')?r:r.split('/')[0];
+  const V=VIEWS[key.startsWith('p/')?'detail':key]||VIEWS.edition;
+  if(mounted!==key){$('#view').innerHTML=(S.slow?'<div class="banner">Shared posts and votes can\u2019t be reached yet. Showing what\u2019s loaded so far.</div>':'')+(S.dbAbsent?'<div class="banner">Posting and voting aren\u2019t connected yet, so this is a read-only preview.</div>':'')+V.shell(P,r);mounted=key;V.init&&V.init(P,r)}
+  V.update&&V.update(P,r);
+}
+
+/* ---------- EDITION ---------- */
+const VIEWS={};
+VIEWS.edition={
+  shell(){
+    const d=S.feed?new Date(S.feed.edition+'T12:00:00'):new Date();
+    const ds=d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+    return '<div class="pagehead"><div><div class="eyebrow">'+esc(ds)+' · Today\u2019s edition</div><h1>What\u2019s bugging the world today</h1></div><span class="muted" style="font-size:13px">'+(S.feed?esc(S.feed.note):'Loading today\u2019s edition\u2026')+'</span></div><div id="ed"></div>';
+  },
+  update(P){
+    const el=$('#ed');if(!P.length){el.innerHTML='<div class="card empty">Loading today\u2019s edition\u2026</div>';return}
+    const open=P.filter(p=>!p.solved);
+    const lead=[...open].sort((a,b)=>b.heat-a.heat)[0];
+    const voted=P.filter(p=>p.n>0&&p.id!==lead.id).sort((a,b)=>b.last7-a.last7||b.n-a.n).slice(0,5);
+    const found=P.filter(p=>p.src==='friction'&&!p.personal&&p.id!==lead.id).slice(0,6);
+    const personal=P.filter(p=>p.personal).slice(0,4);
+    const hall=P.filter(p=>!p.solved&&!p.claimedBy&&p.n>0&&now()-p.at>14*DAY).sort((a,b)=>a.at-b.at).slice(0,3);
+    const solved=P.filter(p=>p.solved).sort((a,b)=>(b.fix.at||0)-(a.fix.at||0)).slice(0,3);
+    let h='<section class="split"><article class="card main" style="padding:30px;gap:18px">'+
+      '<div class="row"><span class="pill stage">#1 TODAY</span><span class="pill cat">'+esc(lead.tag)+'</span>'+(lead.src==='friction'?'<span class="pill src">Found by Friction</span>':'<span class="pill">Posted by '+esc(nameOf(lead.author))+'</span>')+'</div>'+
+      '<h2 style="font-size:clamp(26px,3.4vw,36px);line-height:1.12"><a href="#p/'+esc(lead.id)+'" style="color:var(--ink)">'+esc(lead.title)+'</a></h2>'+
+      (lead.dek?'<p style="margin:0;color:var(--ink2);font-size:17px;max-width:680px">'+esc(lead.dek)+'</p>':'')+
+      '<div class="scores"><div class="score"><div class="l">ME TOO</div><div class="v" style="color:var(--accent)">'+fmtN(lead.n)+'</div></div><div class="score"><div class="l">'+(lead.pain==null&&lead.src==='friction'?'REACH':'PAIN')+'</div><div class="v" style="color:var(--coral)">'+painTxt(lead)+'<span style="font-size:15px;color:var(--ink3)">/10</span></div></div><div class="score"><div class="l">GROWTH</div><div class="v" style="color:var(--teal)">'+growthTxt(lead)+'</div></div></div>'+
+      '<div><div class="eyebrow" style="font-size:11px;margin-bottom:8px">Life of this problem</div>'+track(lead)+'</div>'+
+      '<div class="row" style="gap:10px"><button class="btn primary" data-act="vote" data-id="'+esc(lead.id)+'" aria-pressed="'+lead.mine+'">'+(lead.mine?'You said me too':'Me too')+'</button><a class="btn" href="#p/'+esc(lead.id)+'">Read the full story</a><a class="btn" href="#p/'+esc(lead.id)+'">'+lead.works.length+' workarounds</a></div></article>'+
+      '<aside class="card side list" style="padding:22px;gap:0"><h3 style="font-size:20px;margin-bottom:8px">Most \u201cme too\u201d this week</h3>'+
+      (voted.length?voted.map((p,i)=>'<a class="item" href="#p/'+esc(p.id)+'"><span class="rank">'+(i+1)+'</span><span style="min-width:0"><span class="t" style="display:block;font-weight:600;line-height:1.35">'+esc(p.title)+'</span><span class="muted" style="font-size:13px">'+fmtN(p.n)+' me too · '+esc(p.stageName)+'</span></span></a>').join(''):'<p class="muted" style="margin:8px 0 0">No votes yet this week. Head to the <a href="#feed">Feed</a> and say \u201cme too\u201d to the problems you have, or post your own.</p>')+
+      '</aside></section>';
+    h+='<section style="margin-top:36px"><div class="row" style="justify-content:space-between;margin-bottom:14px"><h2 style="font-size:26px">Found today</h2><span class="muted" style="font-size:14px">Spotted by Friction in news, surveys, reviews and forums</span></div><div class="grid3">'+
+      found.map(p=>miniCard(p)).join('')+'</div></section>';
+    if(personal.length)h+='<section style="margin-top:36px"><div class="row" style="justify-content:space-between;margin-bottom:14px"><h2 style="font-size:26px">Closer to home</h2><span class="muted" style="font-size:14px">Everyday frustrations for individual people</span></div><div class="grid3">'+personal.map(p=>miniCard(p)).join('')+'</div></section>';
+    h+='<section class="dark-band split" style="margin-top:36px;align-items:center"><div style="flex:1 1 280px"><div class="eyebrow" style="color:var(--coral)">Unsolved Hall of Fame</div><h2 style="font-size:28px;margin:6px 0 8px;line-height:1.15">The oldest big problems nobody has fixed yet</h2><p class="muted" style="margin:0">A standing challenge for builders. Claim one and it moves onto your profile.</p></div><div style="flex:2 1 460px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">'+
+      (hall.length?hall.map(p=>'<a class="mini" href="#p/'+esc(p.id)+'"><div style="font-weight:600;line-height:1.35">'+esc(p.title)+'</div><div class="muted" style="font-size:13px;margin-top:6px">Open '+Math.floor((now()-p.at)/DAY)+' days · '+fmtN(p.n)+' me too</div></a>').join(''):'<div class="mini"><div style="font-weight:600">Nothing here yet</div><div class="muted" style="font-size:13px;margin-top:6px">Problems join once they\u2019ve been open two weeks with votes and nobody has claimed them.</div></div>')+'</div></section>';
+    if(solved.length)h+='<section style="margin-top:36px"><h2 style="font-size:26px;margin-bottom:14px">Recently solved</h2><div class="grid3">'+solved.map(p=>miniCard(p)).join('')+'</div></section>';
+    el.innerHTML=h;
+  }
+};
+const CATCOL={Transport:'var(--accent)',Money:'var(--coral)',Energy:'var(--coral)',Tech:'var(--accent)',School:'var(--teal)',Health:'var(--teal)',Home:'var(--teal)','Home & safety':'var(--teal)',Shopping:'var(--coral)',Work:'var(--accent)',Family:'var(--teal)'};
+function miniCard(p){
+  const c=CATCOL[p.tag]||'var(--accent)';
+  return '<a class="card" href="#p/'+esc(p.id)+'" style="padding:20px;display:flex;flex-direction:column;gap:8px;border-top:5px solid '+c+';color:var(--ink);text-decoration:none">'+
+  '<span class="eyebrow" style="color:'+c+';font-size:11px">'+esc(p.tag)+(p.place?' · '+esc(p.place):'')+'</span>'+
+  '<h3 style="font-size:18px;line-height:1.28">'+esc(p.title)+'</h3>'+
+  (p.dek?'<p style="margin:0;color:var(--ink2);font-size:14px">'+esc(p.dek.length>170?p.dek.slice(0,167)+'\u2026':p.dek)+'</p>':'')+
+  '<span class="muted" style="font-size:13px;margin-top:auto">'+fmtN(p.n)+' me too · '+(p.src==='friction'?'Reach '+painTxt(p):'Pain '+painTxt(p))+' · '+esc(p.stageName)+'</span></a>';
+}
+
+/* ---------- FEED ---------- */
+let feedState={sort:'hot',q:'',cat:''};
+VIEWS.feed={
+  shell(){
+    return '<div class="split"><div class="main">'+
+    '<section class="card" style="padding:22px;display:flex;flex-direction:column;gap:14px" aria-labelledby="comp-l">'+
+      '<label id="comp-l" for="comp" style="font-family:\'Space Grotesk\',sans-serif;font-size:22px;font-weight:600">What\u2019s bugging you?</label>'+
+      '<textarea id="comp" rows="2" maxlength="300" placeholder="One sentence is enough, like \u201cBus arrival times on the app are wrong half the time\u201d"></textarea>'+
+      '<div id="sim"></div>'+
+      '<div class="row"><span class="muted" style="font-size:13px">Add details (optional):</span>'+
+        '<button class="chip dash" data-more="where" aria-expanded="false">+ Where</button><button class="chip dash" data-more="often" aria-expanded="false">+ How often</button><button class="chip dash" data-more="who" aria-expanded="false">+ Who it affects</button><button class="chip dash" data-more="cat" aria-expanded="false">+ Category</button></div>'+
+      '<div id="more" class="filters"></div>'+
+      '<div class="row" style="gap:14px"><label for="pain" style="font-size:14px;font-weight:600">How annoying?</label><input id="pain" type="range" min="1" max="10" value="6" style="flex:1 1 180px"><span id="painl" style="font-size:13px;color:var(--coral);font-weight:600;min-width:130px">6 · Annoying</span><button class="btn primary" id="postgo">Post</button></div>'+
+      '<div id="comperr" role="alert" style="color:var(--coral);font-size:14px"></div>'+
+      '<p class="muted" style="margin:0;font-size:12px">Keep it about the problem, not a person: no names, emails or phone numbers.</p>'+
+    '</section>'+
+    '<div class="row" style="gap:10px"><div style="flex:1 1 240px;position:relative"><label class="sr" for="fq">Search problems</label><input id="fq" type="search" placeholder="Search problems\u2026"></div>'+
+      '<label class="sr" for="fcat">Category</label><select id="fcat" style="width:auto;flex:0 0 auto"><option value="">All categories</option>'+CATS.map(c=>'<option>'+c+'</option>').join('')+'</select></div>'+
+    '<div class="row" role="group" aria-label="Sort">'+[['hot','Hot'],['new','New'],['near','Near you'],['pain','Most painful']].map(([k,l])=>'<button class="chip" data-sort="'+k+'" aria-pressed="'+(feedState.sort===k)+'">'+l+'</button>').join('')+'</div>'+
+    '<div id="nearbox"></div><div id="flist" style="display:flex;flex-direction:column;gap:14px"></div></div>'+
+    '<aside class="side" id="fside"></aside></div>';
+  },
+  init(){
+    const comp=$('#comp');let tm;
+    comp.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>showSim(),180)});
+    const pain=$('#pain');const words=['','Barely','Minor','Mildly annoying','Annoying','Annoying','Annoying','Really annoying','Really annoying','Ruins my day','Ruins my day'];
+    pain.oninput=()=>$('#painl').textContent=pain.value+' · '+words[pain.value];
+    document.querySelectorAll('[data-more]').forEach(b=>b.onclick=()=>{
+      const k=b.dataset.more;if($('#m-'+k)){$('#m-'+k).focus();return}
+      b.setAttribute('aria-expanded','true');
+      const f={where:'<div><label class="lab" for="m-where">Where</label><input type="text" id="m-where" maxlength="60" placeholder="City, school or place"></div>',
+        often:'<div><label class="lab" for="m-often">How often</label><select id="m-often"><option value="">Choose\u2026</option>'+OFTEN.map(o=>'<option>'+o+'</option>').join('')+'</select></div>',
+        who:'<div><label class="lab" for="m-who">Who it affects</label><input type="text" id="m-who" maxlength="60" placeholder="e.g. students, drivers, renters"></div>',
+        cat:'<div><label class="lab" for="m-cat">Category</label><select id="m-cat">'+CATS.map(c=>'<option>'+c+'</option>').join('')+'</select></div>'}[k];
+      $('#more').insertAdjacentHTML('beforeend',f);$('#m-'+k).focus();
+    });
+    $('#postgo').onclick=postProblem;
+    $('#fq').value=feedState.q;$('#fcat').value=feedState.cat;
+    $('#fq').oninput=e=>{feedState.q=e.target.value;VIEWS.feed.update(allProblems())};
+    $('#fcat').onchange=e=>{feedState.cat=e.target.value;VIEWS.feed.update(allProblems())};
+    document.querySelectorAll('[data-sort]').forEach(b=>b.onclick=()=>{feedState.sort=b.dataset.sort;document.querySelectorAll('[data-sort]').forEach(x=>x.setAttribute('aria-pressed',x===b));VIEWS.feed.update(allProblems())});
+  },
+  update(P){
+    let L=P.filter(p=>p.src==='user'&&(!feedState.cat||p.tag===feedState.cat));
+    if(feedState.q.trim()){const q=feedState.q.toLowerCase();L=L.filter(p=>(p.title+' '+p.dek+' '+p.tag+' '+p.place).toLowerCase().includes(q))}
+    const s=feedState.sort;
+    const nb=$('#nearbox');const typing=document.activeElement&&nb.contains(document.activeElement);
+    if(!typing)nb.innerHTML='';
+    if(s==='near'&&!typing){
+      const pl=(S.prefs.place||'').trim().toLowerCase();
+      if(!pl){$('#nearbox').innerHTML='<div class="card" style="padding:16px"><label class="lab" for="myplace">Where are you? (city, state or school)</label><div class="row"><input type="text" id="myplace" maxlength="60" style="flex:1 1 200px"><button class="btn" id="saveplace">Save</button></div><p class="muted" style="margin:6px 0 0;font-size:12px">Saved privately: only you can see it.</p></div>';$('#saveplace').onclick=savePlace}
+      else{L=L.filter(p=>(p.place||'').toLowerCase().includes(pl)||pl.includes((p.place||'@@').toLowerCase()));$('#nearbox').innerHTML='<p class="muted" style="margin:0;font-size:14px">Showing problems near <b>'+esc(S.prefs.place)+'</b> · <button data-act="clearplace" style="border:0;background:none;color:var(--accentInk);padding:0">change</button></p>'}
+    }
+    L.sort(s==='new'?(a,b)=>b.at-a.at:s==='pain'?(a,b)=>(b.pain??-1)-(a.pain??-1)||b.n-a.n:(a,b)=>b.heat-a.heat);
+    $('#flist').innerHTML=L.length?L.slice(0,80).map(postCard).join(''):'<div class="card empty">'+(feedState.q||feedState.cat?'Nothing matches. Try a different search, or post it yourself above.':s==='near'&&S.prefs.place?'No problems posted near you yet. Be the first.':'No problems posted yet. Be the first: say what\u2019s bugging you above.')+'</div>';
+    $('#fside').innerHTML=youMini(P)+radarMini(P);
+  }
+};
+function showSim(){
+  const v=$('#comp').value;const box=$('#sim');
+  if(toks(v).length<2){box.innerHTML='';return}
+  const m=allProblems().map(p=>({p,s:sim(v,p.title+' '+(p.dek||''))})).filter(x=>x.s>=0.5).sort((a,b)=>b.s-a.s).slice(0,2);
+  box.innerHTML=m.map(({p})=>'<div class="match" style="margin-bottom:8px"><div style="flex:1 1 240px"><div class="eyebrow" style="color:var(--accentInk);font-size:11px">Is it this?</div><div style="font-weight:600">'+esc(p.title)+'</div><div class="muted" style="font-size:13px">'+fmtN(p.n)+' me too · '+esc(p.stageName)+'</div></div><button class="btn primary small" data-act="simyes" data-id="'+esc(p.id)+'">'+(p.mine?'Already counted':'Yes, me too')+'</button><button class="btn small" data-act="simno">No, it\u2019s new</button></div>').join('');
+}
+
+function guessCat(t){t=t.toLowerCase();const m=[['School',/school|class|teacher|homework|college|student|exam|test/],['Transport',/bus|train|traffic|parking|uber|lyft|ride|flight|car|bike|subway/],['Money',/price|cost|fee|pay|bill|money|charge|subscription|rent/],['Tech',/app|wifi|wi-fi|phone|website|login|password|internet|laptop|computer/],['Shopping',/store|order|delivery|package|shop|checkout/],['Home',/apartment|neighbor|house|laundry|landlord|kitchen/],['Work',/job|work|boss|meeting|office/],['Environment',/trash|recycl|pollution|litter|heat|weather/],['Health',/doctor|clinic|pharmacy|sick|hospital/]];for(const[c,r]of m)if(r.test(t))return c;return'Everyday'}
+
+
+/* ---------- side widgets ---------- */
+function myStats(P){
+  const t=now();const days=new Set();
+  P.forEach(p=>{(S.votes[p.id]||[]).forEach(v=>{if(v.uid===S.me)days.add(dayKey(v.t))});if(p.author===S.me&&p.src==='user')days.add(dayKey(p.at));p.works.forEach(w=>{if(w.author===S.me)days.add(dayKey(w.at))})});
+  let streak=0;let d=t;if(!days.has(dayKey(d)))d-=DAY;while(days.has(dayKey(d))){streak++;d-=DAY}
+  const week=[];for(let i=6;i>=0;i--)week.push(days.has(dayKey(t-i*DAY)));
+  const mine=P.filter(p=>p.src==='user'&&p.author===S.me);
+  const given=P.filter(p=>p.mine).length;
+  const b=[
+    ['S','Spotter','Post a problem that reaches 10 me-toos',mine.some(p=>p.n>=10),'var(--coralSoft)','var(--coral)'],
+    ['E','Echo','Say \u201cme too\u201d to 10 problems',given>=10,'var(--accentSoft)','var(--accentInk)'],
+    ['H','Helper','Share a workaround',P.some(p=>p.works.some(w=>w.author===S.me)),'var(--tealSoft)','var(--teal)'],
+    ['B','Builder','Claim a problem to solve',P.some(p=>p.claimedBy===S.me),'var(--accentSoft)','var(--accentInk)'],
+    ['F','Fixer','Have your fix verified by others',P.some(p=>p.solved&&p.fix.by===S.me),'var(--coralSoft)','var(--coral)'],
+    ['V','Verifier','Confirm that a fix really worked',P.some(p=>p.oks.includes(S.me)),'var(--tealSoft)','var(--teal)']];
+  return{streak,week,b,mine,given};
+}
+function youMini(P){
+  if(!S.me)return '<section class="card" style="padding:20px"><h2 style="font-size:20px">Your streak</h2><p class="muted" style="margin:6px 0 0">Say \u201cme too\u201d to a problem or post one, and your streak and badges start here. No sign-up needed.</p></section>';
+  const m=myStats(P);
+  return '<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:12px;background:var(--accentSoft);border-color:var(--accentMid)"><h2 style="font-size:20px">Your streak</h2><div class="row" style="align-items:baseline"><span class="num" style="font-size:44px;font-weight:700;color:var(--coral);line-height:1">'+m.streak+'</span><span class="muted">day'+(m.streak===1?'':'s')+' in a row</span></div><div class="streak" aria-label="Activity this week">'+m.week.map(x=>'<i class="'+(x?'on':'')+'"></i>').join('')+'</div><p class="muted" style="margin:0;font-size:13px">Post, vote or share a workaround each day to keep it going.</p></section>'+
+  '<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:12px"><h2 style="font-size:20px">Your badges</h2>'+m.b.filter(x=>x[3]).slice(0,4).map(badgeH).join('')+(m.b.some(x=>x[3])?'':'<p class="muted" style="margin:0;font-size:14px">None yet. Your first: say \u201cme too\u201d to 10 problems.</p>')+'<a href="#you" style="font-size:14px">See all badges</a></section>';
+}
+function badgeH(x){return '<div class="badge'+(x[3]?'':' locked')+'"><div class="ic" style="background:'+x[4]+';color:'+x[5]+'">'+x[0]+'</div><div><div style="font-weight:600">'+x[1]+(x[3]?'':' <span class="muted" style="font-weight:400;font-size:12px">(locked)</span>')+'</div><div class="muted" style="font-size:13px">'+x[2]+'</div></div></div>'}
+function rising(P){return P.filter(p=>p.last7>0&&!p.solved).sort((a,b)=>b.last7-a.last7||b.n-a.n)}
+function radarMini(P){
+  const r=rising(P).slice(0,4);
+  return '<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:10px"><h2 style="font-size:20px">Rising on Radar</h2>'+(r.length?r.map(p=>'<a href="#p/'+esc(p.id)+'" style="color:var(--ink);font-weight:500">'+esc(p.title)+' <span style="color:var(--teal);font-weight:600;white-space:nowrap">+'+p.last7+' this week</span></a>').join(''):'<p class="muted" style="margin:0;font-size:14px">Nothing rising yet. Votes from the last 7 days show up here.</p>')+'<a href="#radar" style="font-size:14px">Open Radar</a></section>';
+}
+
+/* ---------- RADAR ---------- */
+VIEWS.radar={
+  shell(){return '<div class="pagehead"><div><div class="eyebrow">Radar</div><h1>Problems picking up speed</h1></div><span class="muted" style="font-size:14px">Catch them before they hit the front page</span></div><div id="rd"></div>'},
+  update(P){
+    const r=rising(P).slice(0,12);
+    const worse=P.filter(p=>p.src==='friction'&&p.topic.trend==='worse');
+    const fresh=P.filter(p=>p.src==='user'&&now()-p.at<3*DAY).sort((a,b)=>b.n-a.n).slice(0,6);
+    const max=Math.max(1,...r.map(p=>p.last7));
+    let h='<div class="split"><section class="main card" style="padding:24px;gap:4px"><h2 style="font-size:22px;margin-bottom:8px">Most new \u201cme too\u201ds in the last 7 days</h2>'+
+      (r.length?r.map(p=>'<a href="#p/'+esc(p.id)+'" style="display:block;padding:12px 0;border-top:1px solid var(--line);color:var(--ink)"><div class="row" style="justify-content:space-between"><span style="font-weight:600;flex:1 1 300px">'+esc(p.title)+'</span><span class="pill stage">'+esc(p.stageName)+'</span></div><div class="row" style="margin-top:8px;gap:10px"><div style="flex:1;background:var(--surface2);border-radius:6px"><div class="bar" style="width:'+Math.round(p.last7/max*100)+'%"></div></div><span style="font-size:13px;color:var(--teal);font-weight:600;min-width:120px">+'+p.last7+' · '+(p.isNew?'new this week':growthTxt(p)+' vs last week')+'</span></div></a>').join(''):'<p class="empty">No votes in the last 7 days yet. As people say \u201cme too\u201d, the fastest-growing problems rise here.</p>')+
+      '</section><aside class="side"><section class="card" style="padding:20px"><h2 style="font-size:20px;margin-bottom:10px">Getting worse (from Friction\u2019s research)</h2>'+(worse.length?worse.map(p=>'<a href="#p/'+esc(p.id)+'" style="display:block;padding:8px 0;border-top:1px solid var(--line);color:var(--ink);font-weight:500">'+esc(p.title)+'</a>').join(''):'<p class="muted">None flagged today.</p>')+'</section>'+
+      '<section class="card" style="padding:20px"><h2 style="font-size:20px;margin-bottom:10px">Brand new (last 3 days)</h2>'+(fresh.length?fresh.map(p=>'<a href="#p/'+esc(p.id)+'" style="display:block;padding:8px 0;border-top:1px solid var(--line);color:var(--ink)"><span style="font-weight:500">'+esc(p.title)+'</span> <span class="muted" style="font-size:13px">'+fmtN(p.n)+' me too</span></a>').join(''):'<p class="muted">No new posts in the last 3 days.</p>')+'</section></aside></div>';
+    $('#rd').innerHTML=h;
+  }
+};
+
+/* ---------- LOCAL ---------- */
+let localSel='';
+VIEWS.local={
+  shell(){return '<div class="pagehead"><div><div class="eyebrow">Local</div><h1>What bugs each place</h1></div><span class="muted" style="font-size:14px">Cities, states and schools, from where people say problems happen</span></div><div id="lc"></div>'},
+  update(P){
+    const g={};
+    P.forEach(p=>{const k=(p.place||'').trim();if(!k)return;const key=k.toLowerCase();(g[key]=g[key]||{name:k,items:[]}).items.push(p)});
+    const places=Object.values(g).map(x=>({...x,votes:x.items.reduce((a,p)=>a+p.n,0),top:[...x.items].sort((a,b)=>b.heat-a.heat)[0]})).sort((a,b)=>b.votes-a.votes||b.items.length-a.items.length);
+    const max=Math.max(1,...places.map(p=>p.votes||p.items.length));
+    const sel=places.find(p=>p.name.toLowerCase()===localSel)||null;
+    let h='<div class="split"><section class="main card" style="padding:24px;gap:4px"><h2 style="font-size:22px;margin-bottom:8px">Leaderboard</h2>'+
+      (places.length?places.slice(0,20).map((pl,i)=>'<button data-act="place" data-place="'+esc(pl.name.toLowerCase())+'" style="text-align:left;width:100%;background:none;border:0;border-top:1px solid var(--line);padding:12px 0;display:flex;gap:14px;align-items:center'+(sel===pl?';background:var(--accentSoft);border-radius:10px;padding-left:8px':'')+'"><span class="rank">'+(i+1)+'</span><span style="flex:1;min-width:0"><span style="display:block;font-weight:700">'+esc(pl.name)+'</span><span class="muted" style="font-size:13px">#1 frustration: '+esc(pl.top.title)+'</span><div style="margin-top:6px;background:var(--surface2);border-radius:6px"><div class="bar" style="width:'+Math.round((pl.votes||pl.items.length)/max*100)+'%;background:var(--teal)"></div></div></span><span style="font-size:13px;color:var(--ink3);white-space:nowrap">'+pl.items.length+' problem'+(pl.items.length===1?'':'s')+' · '+fmtN(pl.votes)+' me too</span></button>').join(''):'<p class="empty">No places yet. When people add \u201cWhere\u201d to a post, their city or school shows up here.</p>')+
+      '</section><aside class="side"><section class="card" style="padding:20px;display:flex;flex-direction:column;gap:10px"><h2 style="font-size:20px">'+(sel?esc(sel.name):'Pick a place')+'</h2>'+
+      (sel?[...sel.items].sort((a,b)=>b.heat-a.heat).map(p=>'<a href="#p/'+esc(p.id)+'" style="color:var(--ink);padding:8px 0;border-top:1px solid var(--line)"><span style="font-weight:500">'+esc(p.title)+'</span> <span class="muted" style="font-size:13px">'+fmtN(p.n)+' me too</span></a>').join(''):'<p class="muted" style="margin:0">Choose a place on the leaderboard to see all of its problems.</p>')+
+      '</section></aside></div>';
+    $('#lc').innerHTML=h;
+  }
+};
+
+/* ---------- BUILDERS (finder with search + filters) ---------- */
+let bf={q:'',cat:'',stage:'open',src:'',minPain:0,minVotes:0,place:'',sort:'heat'};
+VIEWS.builders={
+  shell(){
+    return '<div class="pagehead"><div><div class="eyebrow">Builders</div><h1>Find a problem worth solving</h1></div><span class="muted" style="font-size:14px">Search, filter, claim, ship, get verified</span></div>'+
+    '<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:14px" aria-label="Problem finder">'+
+      '<div><label class="sr" for="bq">Search</label><input id="bq" type="search" placeholder="Search by keyword, e.g. bus, laundry, wifi, fees\u2026"></div>'+
+      '<div class="filters">'+
+        '<div><label class="lab" for="bcat">Category</label><select id="bcat"><option value="">Any</option>'+CATS.map(c=>'<option>'+c+'</option>').join('')+'</select></div>'+
+        '<div><label class="lab" for="bstage">Status</label><select id="bstage"><option value="open">Unclaimed only</option><option value="">Any</option><option value="claimed">Claimed / being built</option><option value="fixed">Fix posted or solved</option></select></div>'+
+        '<div><label class="lab" for="bsrc">Source</label><select id="bsrc"><option value="">Everyone</option><option value="user">Posted by people</option><option value="friction">Found by Friction</option></select></div>'+
+        '<div><label class="lab" for="bplace">Place</label><input id="bplace" type="text" placeholder="Any place"></div>'+
+        '<div><label class="lab" for="bvotes">Min. me-toos: <span id="bvl">0</span></label><input id="bvotes" type="range" min="0" max="100" step="5" value="0" style="width:100%"></div>'+
+        '<div><label class="lab" for="bpain">Min. pain: <span id="bpl">any</span></label><input id="bpain" type="range" min="0" max="9" value="0" style="width:100%"></div>'+
+        '<div><label class="lab" for="bsort">Sort by</label><select id="bsort"><option value="heat">Biggest overall</option><option value="votes">Most me-toos</option><option value="pain">Most painful</option><option value="growth">Fastest growing</option><option value="new">Newest</option><option value="old">Oldest unsolved</option></select></div>'+
+      '</div><div class="row" style="justify-content:space-between"><span id="bcount" class="muted" style="font-size:14px" aria-live="polite"></span><button class="btn small" id="breset">Clear filters</button></div>'+
+    '</section>'+
+    '<div class="split" style="margin-top:22px"><div class="main" id="bres"></div><aside class="side" id="bside"></aside></div>';
+  },
+  init(){
+    const set=(id,k,num)=>{const el=$('#'+id);el.value=bf[k];el.addEventListener('input',()=>{bf[k]=num?+el.value:el.value;VIEWS.builders.update(allProblems())})};
+    set('bq','q');set('bcat','cat');set('bstage','stage');set('bsrc','src');set('bplace','place');set('bvotes','minVotes',1);set('bpain','minPain',1);set('bsort','sort');
+    $('#breset').onclick=()=>{bf={q:'',cat:'',stage:'',src:'',minPain:0,minVotes:0,place:'',sort:'heat'};mounted='';refresh()};
+  },
+  update(P){
+    $('#bvl').textContent=bf.minVotes;$('#bpl').textContent=bf.minPain?bf.minPain+'+':'any';
+    let L=P.filter(p=>{
+      if(bf.cat&&p.tag!==bf.cat)return false;
+      if(bf.src&&p.src!==bf.src)return false;
+      if(bf.stage==='open'&&(p.claimedBy||p.fix))return false;
+      if(bf.stage==='claimed'&&!(p.claimedBy&&!p.fix))return false;
+      if(bf.stage==='fixed'&&!p.fix)return false;
+      if(p.n<bf.minVotes)return false;
+      if(bf.minPain&&(p.pain==null||p.pain<bf.minPain))return false;
+      if(bf.place.trim()&&!(p.place||'').toLowerCase().includes(bf.place.trim().toLowerCase()))return false;
+      if(bf.q.trim()){const words=bf.q.toLowerCase().split(/\s+/).filter(Boolean);const hay=(p.title+' '+p.dek+' '+p.tag+' '+p.place+' '+(p.who||'')+' '+(p.topic?(p.topic.frustration||'')+' '+(p.topic.who||''):'')).toLowerCase();if(!words.every(w=>hay.includes(w)))return false}
+      return true});
+    const so={heat:(a,b)=>b.heat-a.heat,votes:(a,b)=>b.n-a.n,pain:(a,b)=>(b.pain??-1)-(a.pain??-1),growth:(a,b)=>b.last7-a.last7||b.n-a.n,new:(a,b)=>b.at-a.at,old:(a,b)=>a.at-b.at}[bf.sort];
+    L.sort(so);
+    $('#bcount').textContent=L.length+' problem'+(L.length===1?'':'s')+' match';
+    $('#bres').innerHTML=L.length?L.slice(0,60).map(postCard).join(''):'<div class="card empty">No problems match these filters. Try clearing some.</div>';
+    // builder leaderboard + solved wall
+    const by={};P.forEach(p=>{if(p.claimedBy){(by[p.claimedBy]=by[p.claimedBy]||{c:0,s:0}).c++;if(p.solved)by[p.claimedBy].s++}});
+    const lb=Object.entries(by).sort((a,b)=>b[1].s-a[1].s||b[1].c-a[1].c).slice(0,8);
+    const solved=P.filter(p=>p.solved);
+    const myB=S.builders[S.me]||{};
+    if(document.activeElement&&$('#bside').contains(document.activeElement))return;
+    $('#bside').innerHTML='<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:10px"><h2 style="font-size:20px">Top builders</h2>'+(lb.length?lb.map(([id,v],i)=>{const pr=S.builders[id]||{};return '<div style="display:flex;gap:12px;padding:8px 0;border-top:1px solid var(--line)"><span class="rank">'+(i+1)+'</span><span style="min-width:0"><span style="font-weight:600;display:block">'+esc(nameOf(id))+'</span>'+(pr.bio?'<span class="muted" style="font-size:13px;display:block">'+esc(pr.bio)+'</span>':'')+'<span class="muted" style="font-size:13px">'+v.c+' claimed · '+v.s+' solved</span></span></div>'}).join(''):'<p class="muted" style="margin:0;font-size:14px">No builders yet. Claim a problem and you\u2019ll be first.</p>')+'</section>'+
+    (S.me?'<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:10px"><h2 style="font-size:20px">Your builder profile</h2><div><label class="lab" for="bbio">What you build (shown to others)</label><input id="bbio" type="text" maxlength="90" placeholder="e.g. Browser games and handy little web tools"></div><div><label class="lab" for="blink">Link to your work (optional, https://)</label><input id="blink" type="url" maxlength="200" placeholder="https://"></div><button class="btn small" id="bsave" style="align-self:flex-start">Save profile</button></section>':'')+
+    '<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:10px"><h2 style="font-size:20px">Solved wall</h2>'+(solved.length?solved.slice(0,6).map(p=>'<a href="#p/'+esc(p.id)+'" style="color:var(--ink);padding:8px 0;border-top:1px solid var(--line)"><span style="font-weight:500">'+esc(p.title)+'</span><span class="muted" style="font-size:13px;display:block">Fixed by '+esc(nameOf(p.fix.by))+' · '+p.oks.length+' verified</span></a>').join(''):'<p class="muted" style="margin:0;font-size:14px">Nothing verified as solved yet. A fix counts once the people who had the problem confirm it works.</p>')+'</section>';
+    if($('#bbio')){$('#bbio').value=myB.bio||'';$('#blink').value=myB.link||'';$('#bsave').onclick=saveBuilder}
+  }
+};
+
+
+/* ---------- YOU ---------- */
+VIEWS.you={
+  shell(){return '<div class="pagehead"><div><div class="eyebrow">You</div><h1>Your Friction</h1></div></div><div id="yu"></div>'},
+  update(P){
+    if(!S.me){$('#yu').innerHTML='<div class="card empty">Nothing here yet. Post a problem or say \u201cme too\u201d to one, and your posts, votes, badges and streak show up here.</div>';return}
+    const m=myStats(P);
+    const fol=P.filter(p=>p.followed);
+    const votedP=P.filter(p=>p.mine).sort((a,b)=>b.heat-a.heat);
+    const claimed=P.filter(p=>p.claimedBy===S.me);
+    let h='<div class="split"><div class="main">'+
+      '<section class="card" style="padding:22px"><h2 style="font-size:22px;margin-bottom:6px">Updates on problems you follow</h2>'+(fol.length?fol.map(p=>'<a href="#p/'+esc(p.id)+'" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--line);color:var(--ink)"><span style="font-weight:500;flex:1 1 260px">'+esc(p.title)+'</span><span class="pill '+(p.solved?'solved':'stage')+'">'+esc(p.stageName)+'</span></a>').join(''):'<p class="muted" style="margin:0">Follow a problem to see here when it gets claimed, built or solved.</p>')+'</section>'+
+      '<section><h2 style="font-size:22px;margin-bottom:12px">Your posts ('+m.mine.length+')</h2><div style="display:flex;flex-direction:column;gap:12px">'+(m.mine.length?m.mine.sort((a,b)=>b.at-a.at).map(postCard).join(''):'<div class="card empty">You haven\u2019t posted a problem yet. <a href="#feed">Post one</a>.</div>')+'</div></section>'+
+      (claimed.length?'<section><h2 style="font-size:22px;margin-bottom:12px">You\u2019re building ('+claimed.length+')</h2><div style="display:flex;flex-direction:column;gap:12px">'+claimed.map(postCard).join('')+'</div></section>':'')+
+      '<section><h2 style="font-size:22px;margin-bottom:12px">You said \u201cme too\u201d ('+votedP.length+')</h2><div style="display:flex;flex-direction:column;gap:12px">'+(votedP.length?votedP.slice(0,30).map(postCard).join(''):'<div class="card empty">No votes yet.</div>')+'</div></section>'+
+      '</div><aside class="side">'+
+      '<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:12px;background:var(--accentSoft);border-color:var(--accentMid)"><h2 style="font-size:20px">Your streak</h2><div class="row" style="align-items:baseline"><span class="num" style="font-size:44px;font-weight:700;color:var(--coral);line-height:1">'+m.streak+'</span><span class="muted">day'+(m.streak===1?'':'s')+' in a row</span></div><div class="streak">'+m.week.map(x=>'<i class="'+(x?'on':'')+'"></i>').join('')+'</div></section>'+
+      '<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:14px"><h2 style="font-size:20px">Badges ('+m.b.filter(x=>x[3]).length+' of '+m.b.length+')</h2>'+m.b.map(badgeH).join('')+'</section>'+
+      '<section class="card" style="padding:20px"><h2 style="font-size:20px;margin-bottom:8px">Your place</h2><p class="muted" style="margin:0 0 8px;font-size:14px">'+(S.prefs.place?'Set to <b>'+esc(S.prefs.place)+'</b>. Used for \u201cNear you.\u201d':'Not set. Add it in the Feed\u2019s \u201cNear you\u201d tab.')+'</p>'+(S.prefs.place?'<button class="btn small" data-act="clearplace">Change</button>':'')+'</section>'+
+      '</aside></div>';
+    $('#yu').innerHTML=h;
+  }
+};
+
+/* ---------- DETAIL ---------- */
+VIEWS.detail={
+  shell(P,r){return '<p style="margin:0 0 16px"><a href="javascript:history.back()">\u2190 Back</a></p><div id="dt"></div>'},
+  update(P,r){
+    const id=r.slice(2);const p=P.find(x=>x.id===id);const el=$('#dt');
+    if(!p){el.innerHTML='<div class="card empty">'+(S.loaded?'This problem was removed or doesn\u2019t exist.':'Loading\u2026')+'</div>';return}
+    if(document.activeElement&&el.contains(document.activeElement)&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)){updateDetailLive(p);return}
+    const t=p.topic;
+    const ev=[['Spotted',p.src==='friction'?'Found by Friction\u2019s daily research':'Posted by '+nameOf(p.author),p.at]];
+    const vs=[...(S.votes[p.id]||[])].sort((a,b)=>a.t-b.t);
+    [10,50,100,500,1000].forEach(n=>{if(vs.length>=n)ev.push(['Reached '+n+' me-toos','',vs[n-1].t])});
+    if(p.claimedBy)ev.push(['Claimed',p.claimedBy===S.me?'You said you\u2019ll build a fix':nameOf(p.claimedBy)+' said they\u2019ll build a fix',p.claimedAt]);
+    if(p.buildingAt)ev.push(['Being built','Work in progress',p.buildingAt]);
+    if(p.fix)ev.push(['Fix posted',nameOf(p.fix.by)+' shared a solution',p.fix.at]);
+    if(p.solved)ev.push(['Solved','Verified by '+p.oks.length+' '+(p.oks.length===1?'person':'people')+' who had the problem',now()]);
+    ev.sort((a,b)=>a[2]-b[2]);
+    const isClaimer=p.claimedBy===S.me;
+    let h='<div class="split"><article class="main"><div class="card" style="padding:28px;display:flex;flex-direction:column;gap:16px">'+
+      '<div class="row"><span class="pill cat">'+esc(p.tag)+'</span><span class="pill '+(p.solved?'solved':'stage')+'">'+esc(p.stageName)+'</span>'+(p.src==='friction'?'<span class="pill src">Found by Friction</span>':'')+(p.place?'<span class="pill">'+esc(p.place)+'</span>':'')+'</div>'+
+      '<h1 style="font-size:clamp(26px,3.6vw,38px);line-height:1.12">'+esc(p.title)+'</h1>'+
+      (p.dek?'<p style="margin:0;font-size:17px;color:var(--ink2)">'+esc(p.dek)+'</p>':'')+
+      (p.src==='user'&&(p.often||p.who)?'<p class="muted" style="margin:0">'+[p.often&&('Happens: '+esc(p.often)),p.who&&('Affects: '+esc(p.who))].filter(Boolean).join(' · ')+'</p>':'')+
+      '<div class="scores"><div class="score"><div class="l">ME TOO</div><div class="v" style="color:var(--accent)" id="d-n">'+fmtN(p.n)+'</div></div><div class="score"><div class="l">'+(p.pain==null&&p.src==='friction'?'REACH':'AVG PAIN')+'</div><div class="v" style="color:var(--coral)">'+painTxt(p)+'<span style="font-size:15px;color:var(--ink3)">/10</span></div></div><div class="score"><div class="l">GROWTH</div><div class="v" style="color:var(--teal)">'+growthTxt(p)+'</div></div></div>'+
+      '<div>'+track(p)+'</div>'+
+      '<div class="card" style="padding:16px;background:var(--surface2);border:0;display:flex;flex-direction:column;gap:10px"><div class="row" style="justify-content:space-between"><b>Do you have this problem?</b><button class="btn '+(p.mine?'':'primary')+' small" data-act="vote" data-id="'+esc(p.id)+'" aria-pressed="'+p.mine+'">'+(p.mine?'Remove my me too':'Me too')+'</button></div>'+
+      (p.mine?'<div class="row" style="gap:12px"><label for="dpain" style="font-size:14px">How annoying is it for you?</label><input id="dpain" type="range" min="1" max="10" value="'+(p.myPain||6)+'" style="flex:1 1 160px"><span id="dpl" style="color:var(--coral);font-weight:600">'+(p.myPain||6)+'</span></div>':'')+
+      '<div class="row"><button class="btn small" data-act="follow" data-id="'+esc(p.id)+'">'+(p.followed?'Following \u2713':'Follow')+'</button>'+(p.src==='user'?'<button class="btn small" data-act="report" data-kind="problem" data-id="'+esc(p.id)+'">Report</button>':'')+(S.owner||(p.src==='user'&&p.author===S.me&&S.me)?'<button class="btn small" data-act="del" data-id="'+esc(p.id)+'" style="color:var(--coral)">'+(S.owner?'Remove (admin)':'Delete my post')+'</button>':'')+'</div></div>';
+    if(t){
+      if(t.keyStat)h+='<div class="score" style="background:var(--accentSoft)"><div class="v" style="color:var(--accentInk)">'+esc(t.keyStat.value)+'</div><div style="color:var(--ink2)">'+esc(t.keyStat.label)+'</div></div>';
+      if(t.whyNow)h+='<section><h2 style="font-size:20px;margin-bottom:6px">Why now</h2><p style="margin:0;color:var(--ink2)">'+esc(t.whyNow)+'</p></section>';
+      if(t.frustration)h+='<section><h2 style="font-size:20px;margin-bottom:6px">The frustration</h2><p style="margin:0;color:var(--ink2)">'+esc(t.frustration)+'</p></section>';
+      if(t.voices&&t.voices.length)h+='<section><h2 style="font-size:20px;margin-bottom:6px">What people say</h2><ul style="margin:0;padding-left:20px;color:var(--ink2)">'+t.voices.map(v=>'<li>'+esc(v)+'</li>').join('')+'</ul></section>';
+      if(t.stats&&t.stats.length)h+='<div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">'+t.stats.map(s=>'<div class="score"><div class="v" style="font-size:24px">'+esc(s.value)+'</div><div class="muted" style="font-size:13px">'+esc(s.label)+'</div></div>').join('')+'</div>';
+      if(t.causes&&t.causes.length)h+='<section><h2 style="font-size:20px;margin-bottom:6px">Why it happens</h2><ul style="margin:0;padding-left:20px;color:var(--ink2)">'+t.causes.map(v=>'<li>'+esc(v)+'</li>').join('')+'</ul></section>';
+      if(t.existing&&t.existing.length)h+='<section><h2 style="font-size:20px;margin-bottom:6px">What exists, and the gap</h2>'+t.existing.map(x=>'<p style="margin:0 0 6px"><b>'+esc(x.name)+':</b> <span style="color:var(--ink2)">'+esc(x.gap)+'</span></p>').join('')+'</section>';
+      if(t.sparks&&t.sparks.length)h+='<section class="card" style="padding:16px;background:var(--tealSoft);border:0"><h2 style="font-size:20px;margin-bottom:6px">Ideas for builders</h2><ul style="margin:0;padding-left:20px">'+t.sparks.map(v=>'<li>'+esc(v)+'</li>').join('')+'</ul></section>';
+      if(t.sources&&t.sources.length)h+='<section><h2 style="font-size:16px;margin-bottom:6px">Sources</h2><ol style="margin:0;padding-left:20px;font-size:13px">'+t.sources.map(s=>'<li>'+(/^https:\/\//.test(s.url)?'<a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.title)+'</a>':esc(s.title))+'</li>').join('')+'</ol></section>';
+    }
+    h+='</div>';
+    // workarounds
+    h+='<section class="card" style="padding:24px;display:flex;flex-direction:column;gap:12px"><h2 style="font-size:22px">Workarounds ('+p.works.length+')</h2><p class="muted" style="margin:0;font-size:14px">How do you cope with it for now? The best workarounds often hint at the real fix.</p>'+
+      p.works.slice().sort((a,b)=>b.at-a.at).map(w=>'<div style="border-top:1px solid var(--line);padding-top:10px"><div>'+esc(w.text)+'</div><div class="muted" style="font-size:12px;margin-top:4px">'+esc(nameOf(w.author))+' · '+ago(w.at)+(S.owner||(S.me&&w.author===S.me)?' · <button data-act="delwork" data-id="'+esc(w.id)+'" style="border:0;background:none;padding:0;color:var(--coral);font-size:12px">Remove</button>':' · <button data-act="report" data-kind="workaround" data-id="'+esc(w.id)+'" style="border:0;background:none;padding:0;color:var(--ink3);font-size:12px">Report</button>')+'</div></div>').join('')+
+      '<label class="sr" for="wtext">Share a workaround</label><textarea id="wtext" rows="2" maxlength="300" placeholder="Share a workaround\u2026"></textarea><div class="row"><button class="btn small" data-act="addwork" data-id="'+esc(p.id)+'">Share workaround</button><span id="werr" role="alert" style="color:var(--coral);font-size:13px"></span></div></section></article>';
+    // side: timeline + builder actions
+    h+='<aside class="side"><section class="card" style="padding:20px"><h2 style="font-size:20px;margin-bottom:12px">Life of this problem</h2><ul class="tl">'+ev.map(e=>'<li><b>'+esc(e[0])+'</b>'+(e[1]?'<div class="muted" style="font-size:13px">'+esc(e[1])+'</div>':'')+'<div class="muted" style="font-size:12px">'+(e[2]?new Date(e[2]).toLocaleDateString('en-US',{month:'short',day:'numeric'}):'')+'</div></li>').join('')+'</ul></section>'+
+      '<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:10px"><h2 style="font-size:20px">For builders</h2>';
+    if(!p.claimedBy)h+='<p class="muted" style="margin:0;font-size:14px">Nobody has claimed this yet.</p><button class="btn primary" data-act="claim" data-id="'+esc(p.id)+'">I\u2019ll build this</button>';
+    else{
+      const pr=S.builders[p.claimedBy]||{};
+      h+='<p style="margin:0">Claimed by <b>'+esc(nameOf(p.claimedBy))+'</b>'+(pr.bio?'<span class="muted" style="display:block;font-size:13px">'+esc(pr.bio)+'</span>':'')+(pr.link&&/^https:\/\//.test(pr.link)?'<a href="'+esc(pr.link)+'" target="_blank" rel="noopener" style="font-size:13px">Their work</a>':'')+'</p>';
+      if(isClaimer&&!p.fix){
+        h+=(p.buildingAt?'':'<button class="btn small" data-act="building" data-id="'+esc(p.id)+'">Mark as being built</button>')+
+        '<div><label class="lab" for="fixlink">Your fix (link, https://)</label><input id="fixlink" type="url" placeholder="https://"></div><div><label class="lab" for="fixnote">What it does</label><input id="fixnote" type="text" maxlength="140"></div><button class="btn primary small" data-act="fix" data-id="'+esc(p.id)+'">Post my fix</button><button class="btn small" data-act="unclaim" data-id="'+esc(p.id)+'">Give up the claim</button>';
+      }
+    }
+    if(p.fix){
+      h+='<div class="card" style="padding:14px;background:var(--tealSoft);border:0"><b>Fix:</b> '+esc(p.fix.note||'')+(/^https:\/\//.test(p.fix.link||'')?' <a href="'+esc(p.fix.link)+'" target="_blank" rel="noopener">Open it</a>':'')+'<div class="muted" style="font-size:13px;margin-top:6px">'+p.oks.length+' of '+p.need+' confirmations needed'+(p.solved?' · verified solved':'')+'</div></div>';
+      if(p.mine&&p.fix.by!==S.me)h+=p.oks.includes(S.me)?'<button class="btn small" data-act="verify" data-id="'+esc(p.id)+'">Undo: it didn\u2019t fix it for me</button>':'<button class="btn primary small" data-act="verify" data-id="'+esc(p.id)+'">It fixed it for me</button>';
+      else if(!p.mine)h+='<p class="muted" style="margin:0;font-size:13px">Only people who said \u201cme too\u201d can confirm the fix.</p>';
+    }
+    h+='</section></aside></div>';
+    el.innerHTML=h;
+    const dp=$('#dpain');if(dp){let tm;dp.oninput=()=>{$('#dpl').textContent=dp.value;clearTimeout(tm);tm=setTimeout(()=>setVote(p.id,+dp.value,true),500)}}
+  }
+};
+function updateDetailLive(p){const n=$('#d-n');if(n)n.textContent=fmtN(p.n)}
+
+/* ---------- actions ---------- */
+function writeFail(x){
+  const m=(x&&(x.message||x.error_description))||'';
+  if(/limit reached|already claimed|Only the person|must start with|can.t do that/i.test(m))toast(esc(m),6000);
+  else if(/row-level security|permission/i.test(m))toast('That isn\u2019t allowed for this account.',5000);
+  else toast('That didn\u2019t save. Check your connection and try again.');
+}
+let signingIn=null;
+async function ensureUser(){
+  if(!S.sb){toast('The site isn\u2019t connected to its database yet.',5000);return false}
+  if(S.me)return true;
+  if(!signingIn)signingIn=(async()=>{
+    const {data,error}=await S.sb.auth.signInAnonymously();
+    if(error||!data||!data.user){toast('Couldn\u2019t start your account. Try again in a minute.',5000);return false}
+    S.me=data.user.id;
+    await S.sb.from('profiles').upsert({id:S.me},{onConflict:'id',ignoreDuplicates:true});
+    logEvent('signup');
+    await loadMine();refresh();return true;
+  })().finally(()=>{signingIn=null});
+  return signingIn;
+}
+function askName(){
+  return new Promise(res=>{
+    if(S.myName){res(true);return}
+    const d=$('#namedlg');d.hidden=false;const i=$('#namein');i.value='';i.focus();$('#nameerr').textContent='';
+    const done=ok=>{d.hidden=true;$('#namego').onclick=$('#namecancel').onclick=null;res(ok)};
+    $('#namecancel').onclick=()=>done(false);
+    $('#namego').onclick=async()=>{
+      const v=i.value.trim().replace(/\s+/g,' ');
+      if(v.length<2||v.length>24){$('#nameerr').textContent='Use 2 to 24 characters.';return}
+      const e=checkText(v,1);if(e){$('#nameerr').textContent=e;return}
+      const {error}=await S.sb.from('profiles').update({name:v}).eq('id',S.me);
+      if(error){$('#nameerr').textContent='Couldn\u2019t save that name. Try another.';return}
+      S.myName=v;S.names[S.me]=v;done(true);
+    };
+  });
+}
+async function setVote(pid,pain,on){
+  if(!(await ensureUser()))return;
+  const list=(S.votes[pid]=S.votes[pid]||[]);const i=list.findIndex(v=>v.uid===S.me);
+  if(on){if(i>=0)list[i].p=pain;else list.push({uid:S.me,p:pain,t:now()})}else if(i>=0)list.splice(i,1);
+  refresh();
+  const q=on?S.sb.from('votes').upsert({user_id:S.me,problem_id:pid,pain:Math.max(1,Math.min(10,pain|0))},{onConflict:'user_id,problem_id'})
+            :S.sb.from('votes').delete().eq('user_id',S.me).eq('problem_id',pid);
+  const {error}=await q;if(error){writeFail(error);loadTable('votes')}
+  else if(on&&i<0)logEvent('vote');
+}
+async function toggleOk(pid){
+  if(!(await ensureUser()))return;
+  const has=(S.oks[pid]||[]).includes(S.me);
+  const {error}=await S.sb.from('votes').update({verified_at:has?null:new Date().toISOString()}).eq('user_id',S.me).eq('problem_id',pid);
+  if(error)writeFail(error);else{await loadTable('votes');toast(has?'Removed your confirmation.':'Thanks for confirming.')}
+}
+async function savePlaceVal(v){if(!(await ensureUser()))return;S.prefs.place=v;const {error}=await S.sb.from('prefs').upsert({user_id:S.me,place:v});if(error)writeFail(error)}
+async function rpc(fn,args,msg){const {error}=await S.sb.rpc(fn,args);if(error){writeFail(error);return false}await loadTable('problems');if(msg)toast(msg);return true}
+
+/* in-page confirm (works everywhere) */
+function ask(text,yes){return new Promise(res=>{const d=$('#askdlg');$('#asktext').textContent=text;$('#askyes').textContent=yes||'Yes';d.hidden=false;$('#askyes').focus();const done=v=>{d.hidden=true;res(v)};$('#askyes').onclick=()=>done(true);$('#askno').onclick=()=>done(false)})}
+
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const a=b.dataset.act,id=b.dataset.id;
+  if(a==='vote'){
+    const p=allProblems().find(x=>x.id===id);if(!p)return;
+    if(p.mine){await setVote(id,0,false);toast('Removed your me too.')}
+    else{await setVote(id,6,true);if(S.me)toast('Counted! How annoying is it for you? '+[1,2,3,4,5,6,7,8,9,10].map(n=>'<button data-act="rate" data-id="'+esc(id)+'" data-n="'+n+'" aria-label="'+n+' out of 10">'+n+'</button>').join(''),8000)}
+  }
+  else if(a==='rate'){await setVote(id,+b.dataset.n,true);toast('Thanks, saved as '+b.dataset.n+'/10.')}
+  else if(a==='simyes'){const p=allProblems().find(x=>x.id===id);if(p&&!p.mine)await setVote(id,+$('#pain').value,true);$('#comp').value='';$('#sim').innerHTML='';toast('Counted your me too on the existing problem.')}
+  else if(a==='simno'){$('#sim').innerHTML=''}
+  else if(a==='follow'){
+    if(!(await ensureUser()))return;
+    const f=S.prefs.follows,i=f.indexOf(id);
+    if(i>=0){f.splice(i,1);await S.sb.from('follows').delete().eq('user_id',S.me).eq('problem_id',id)}
+    else{f.push(id);await S.sb.from('follows').upsert({user_id:S.me,problem_id:id})}
+    toast(i>=0?'Unfollowed.':'Following. Updates show in the You tab.');mounted='';refresh();
+  }
+  else if(a==='claim'){
+    const p=allProblems().find(x=>x.id===id);if(!p||p.claimedBy)return;
+    if(!(await ensureUser())||!(await askName()))return;
+    if(!(await ask('Claim \u201c'+p.title+'\u201d? It will show on the problem and your builder profile.','Claim it')))return;
+    if(await rpc('claim_problem',{pid:id,ptitle:p.title},'Claimed. It\u2019s on your profile now. Good luck!'))logEvent('claim');
+  }
+  else if(a==='unclaim'){await rpc('release_claim',{pid:id},'Claim released.')}
+  else if(a==='building'){await rpc('mark_building',{pid:id},'Marked as being built.')}
+  else if(a==='fix'){
+    const link=$('#fixlink').value.trim(),note=$('#fixnote').value.trim();
+    if(!/^https:\/\/\S+$/.test(link)){toast('Add a link to your fix that starts with https://');return}
+    const e2=note&&checkText(note,1);if(e2&&!/Links/.test(e2)){toast(esc(e2));return}
+    if(await rpc('post_fix',{pid:id,plink:link.slice(0,200),pnote:note.slice(0,140)},'Fix posted. People who had the problem can now confirm it works.'))logEvent('fix');
+  }
+  else if(a==='verify'){await toggleOk(id)}
+  else if(a==='addwork'){
+    const t=$('#wtext').value.trim();const e2=checkText(t,8);if(e2){$('#werr').textContent=e2;return}
+    if(!(await ensureUser())||!(await askName()))return;
+    const {error}=await S.sb.from('workarounds').insert({problem_id:id,body:t.slice(0,300),author:S.me});
+    if(error){writeFail(error);return}
+    $('#wtext').value='';$('#werr').textContent='';logEvent('workaround');await loadTable('workarounds');toast('Workaround shared.');
+  }
+  else if(a==='delwork'){if(await ask('Remove this workaround?','Remove')){const {error}=await S.sb.from('workarounds').delete().eq('id',id);if(error)writeFail(error);else loadTable('workarounds')}}
+  else if(a==='del'){if(await ask('Remove this problem for everyone? This can\u2019t be undone.','Remove')){const {error}=await S.sb.from('problems').delete().eq('id',id);if(error)writeFail(error);else{await loadTable('problems');location.hash='#feed'}}}
+  else if(a==='report'){
+    if(!(await ensureUser()))return;
+    if(!(await ask('Report this '+(b.dataset.kind==='workaround'?'workaround':'post')+' to the moderators? Use this for spam, personal info, or anything mean.','Report')))return;
+    const {error}=await S.sb.from('reports').insert({kind:b.dataset.kind||'problem',target_id:id,reason:'',reporter:S.me});
+    if(error)writeFail(error);else toast('Thanks. A moderator will take a look.');
+  }
+  else if(a==='place'){localSel=b.dataset.place;VIEWS.local.update(allProblems())}
+  else if(a==='clearplace'){await savePlaceVal('');location.hash='#feed';feedState.sort='near';mounted='';refresh()}
+});
+$('#postbtn').addEventListener('click',()=>setTimeout(()=>{const c=$('#comp');if(c)c.focus()},60));
+
+/* ---------- visit counting (anonymous, no cookies) ---------- */
+const VISITOR=(()=>{let v=LS.get('fr-visitor','');if(!/^[a-z0-9]{8,24}$/.test(v)){v=Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>(b%36).toString(36)).join('')+Date.now().toString(36).slice(-4);LS.set('fr-visitor',v)}return v})();
+const DEVICE=/iPad|Tablet/i.test(navigator.userAgent)?'tablet':(matchMedia('(pointer:coarse)').matches&&innerWidth<820?'phone':'desktop');
+const REF=(()=>{try{const u=new URL(document.referrer);return u.host===location.host?'':u.host.replace(/^www\./,'').slice(0,100)}catch(e){return''}})();
+const seenViews={};
+function logEvent(kind,path){
+  if(!S.sb)return;
+  path=String(path||route.split('/')[0]||'edition').slice(0,40);
+  if(kind==='view'){const k=path;if(seenViews[k]&&now()-seenViews[k]<30*60e3)return;seenViews[k]=now()}
+  S.sb.from('events').insert({visitor:VISITOR,kind,path,ref:REF,device:DEVICE}).then(()=>{},()=>{});
+}
+window.addEventListener('hashchange',()=>logEvent('view',(location.hash.replace('#','')||'edition').startsWith('p/')?'problem':(location.hash.replace('#','')||'edition')));
+
+/* ---------- data ---------- */
+const ms=t=>t?Date.parse(t):0;
+async function loadTable(t){
+  const sb=S.sb;if(!sb)return;
+  if(t==='problems'){
+    const {data,error}=await sb.from('problems').select('*').order('created_at',{ascending:false}).limit(3000);if(error)throw error;
+    const o={};(data||[]).forEach(r=>{o[r.id]={src:r.src,title:r.title,dek:'',tag:r.tag,place:r.place,who:r.who,often:r.often,author:r.author,at:ms(r.created_at),hidden:r.hidden,
+      claimedBy:r.claimed_by,claimedAt:ms(r.claimed_at),buildingAt:ms(r.building_at),fix:r.fix_link?{link:r.fix_link,note:r.fix_note,by:r.fix_by,at:ms(r.fix_at)}:null}});
+    S.docs=o;
+  }else if(t==='votes'){
+    const {data,error}=await sb.from('votes').select('user_id,problem_id,pain,created_at,verified_at').limit(50000);if(error)throw error;
+    const v={},ok={};(data||[]).forEach(r=>{(v[r.problem_id]=v[r.problem_id]||[]).push({uid:r.user_id,p:r.pain,t:ms(r.created_at)});if(r.verified_at)(ok[r.problem_id]=ok[r.problem_id]||[]).push(r.user_id)});
+    S.votes=v;S.oks=ok;
+  }else if(t==='workarounds'){
+    const {data,error}=await sb.from('workarounds').select('id,problem_id,body,author,created_at').limit(20000);if(error)throw error;
+    const w={};(data||[]).forEach(r=>{(w[r.problem_id]=w[r.problem_id]||[]).push({id:r.id,text:r.body,author:r.author,at:ms(r.created_at)})});S.works=w;
+  }else if(t==='profiles'){
+    const {data,error}=await sb.from('profiles').select('id,name,bio,link').limit(50000);if(error)throw error;
+    const b={};(data||[]).forEach(r=>{S.names[r.id]=r.name||'';if(r.bio||r.link)b[r.id]={bio:r.bio,link:r.link}});S.builders=b;
+    if(S.me)S.myName=S.names[S.me]||'';
+  }
+  refresh();
+}
+async function loadMine(){
+  if(!S.me)return;
+  const [f,p,a]=await Promise.all([S.sb.from('follows').select('problem_id').eq('user_id',S.me),S.sb.from('prefs').select('place').eq('user_id',S.me).maybeSingle(),S.sb.rpc('is_admin')]);
+  S.prefs={follows:(f.data||[]).map(r=>r.problem_id),place:(p.data&&p.data.place)||''};
+  S.owner=!!a.data;
+}
+// these replace the old browser-only versions
+function wantNames(){}
+async function savePlace(){const v=$('#myplace').value.trim();const e=checkText(v,2);if(e){toast(esc(e));return}await savePlaceVal(v.slice(0,60));mounted='';refresh()};
+async function saveBuilder(){
+  const bio=$('#bbio').value.trim(),link=$('#blink').value.trim();
+  if(bio){const e=checkText(bio,1);if(e&&!/Links/.test(e)){toast(esc(e));return}}
+  if(link&&!/^https:\/\/[^\s]+$/.test(link)){toast('Links must start with https://');return}
+  if(!(await ensureUser())||!(await askName()))return;
+  const {error}=await S.sb.from('profiles').update({bio:bio.slice(0,90),link:link.slice(0,200)}).eq('id',S.me);
+  if(error)writeFail(error);else{await loadTable('profiles');toast('Profile saved.')}
+};
+async function postProblem(){
+  const err=$('#comperr');err.textContent='';
+  const title=$('#comp').value.trim().replace(/\s+/g,' ');
+  const e=checkText(title,12);if(e){err.textContent=e;return}
+  const extra=['where','who'].map(k=>$('#m-'+k)?$('#m-'+k).value.trim():'');
+  for(const x of extra){if(x){const e2=checkText(x,1);if(e2){err.textContent=e2;return}}}
+  if(!(await ensureUser()))return;
+  if(!(await askName()))return;
+  const row={title:title.slice(0,200),tag:$('#m-cat')?$('#m-cat').value:guessCat(title),place:extra[0].slice(0,60),who:extra[1].slice(0,60),often:$('#m-often')?$('#m-often').value:'',author:S.me};
+  const btn=$('#postgo');btn.disabled=true;
+  try{
+    const {data,error}=await S.sb.from('problems').insert(row).select('id').single();
+    if(error){writeFail(error);return}
+    logEvent('post');
+    await loadTable('problems');
+    await setVote(data.id,+$('#pain').value,true);
+    $('#comp').value='';$('#more').innerHTML='';$('#sim').innerHTML='';document.querySelectorAll('[data-more]').forEach(b=>b.setAttribute('aria-expanded','false'));
+    toast('Posted. Others can now say \u201cme too.\u201d');feedState.sort='new';mounted='';refresh();
+  }finally{btn.disabled=false}
+}
+
+async function start(){
+  fetch('edition/feed.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{S.feed=j;mounted='';refresh()}).catch(()=>{});
+  refresh();
+  const C=window.FRICTION_CONFIG||{};
+  if(!window.supabase||!C.url||!C.key||/YOUR-/.test(C.url+C.key)){S.dbAbsent=true;S.loaded=true;mounted='';refresh();return}
+  S.sb=supabase.createClient(C.url,C.key);
+  logEvent('view',(route||'edition').startsWith('p/')?'problem':(route||'edition').split('/')[0]);
+  const {data:{session}}=await S.sb.auth.getSession();
+  if(session&&session.user){S.me=session.user.id;loadMine().then(refresh)}
+  const slowT=setTimeout(()=>{S.slow=true;mounted='';refresh()},10000);
+  try{await Promise.all(['problems','votes','workarounds','profiles'].map(loadTable));clearTimeout(slowT);if(S.slow){S.slow=false;mounted=''}S.loaded=true;refresh()}
+  catch(e){clearTimeout(slowT);S.slow=true;S.loaded=true;mounted='';refresh()}
+  const timers={};const later=t=>{clearTimeout(timers[t]);timers[t]=setTimeout(()=>loadTable(t).catch(()=>{}),400)};
+  S.sb.channel('live').on('postgres_changes',{event:'*',schema:'public'},p=>{if(['problems','votes','workarounds','profiles'].includes(p.table))later(p.table)}).subscribe();
+}
+go();start();
+
+</script>
+</body>
+</html>
