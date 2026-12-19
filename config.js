@@ -2,6 +2,6 @@
 // The publishable / anon key is meant to be public: it's safe in this file.
 // NEVER paste the "secret" or "service_role" key here.
 window.FRICTION_CONFIG = {
-  url: "https://YOUR-PROJECT-ID.supabase.co",
-  key: "YOUR-PUBLISHABLE-KEY"
+  url: "https://hcfmxklbxvtodxeyirbf.supabase.co",
+  key: "sb_publishable_ubVYafhCumtHBx-G_ijg8Q_4bMMNfgs"
 };
