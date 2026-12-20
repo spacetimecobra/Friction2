@@ -1,6 +1,6 @@
 {
- "edition": "2026-12-19",
- "updated": "2026-12-19T06:43:32-06:00",
+ "edition": "2026-12-20",
+ "updated": "2026-12-20T06:44:58-06:00",
  "note": "Picked from recent news, surveys, reviews and forum complaints. Scores are Claude's estimates from the evidence, 1–10.",
  "topics": [
   {
@@ -19,7 +19,7 @@
     "value": "121.5M",
     "label": "Americans AAA expects to travel 50+ miles Dec. 23–Jan. 3"
    },
-   "whyNow": "This weekend and Monday look like the calm window; the storm is still forecast to hit at least 35 states from Tuesday, Dec. 22, through Christmas Eve. NOAA's Storm Prediction Center puts a 15% severe-storm risk on the Arkansas–Louisiana–Texas area on Tuesday, and forecasters flag Wednesday, Dec. 23, for significant flight delays across the central and eastern US. AAA expects nearly 90% of the 121.5 million holiday travelers to go by car, so snow in the Plains and Upper Midwest will hit roads as much as airports.",
+   "whyNow": "Today and Monday are the calm window. The National Weather Service's Dec. 19 outlook still has the storm building over the Plains and Midwest from Tuesday, Dec. 22, with snow in the north, severe storms in the South and rain spreading up the East Coast by Christmas Eve; forecasters flag Wednesday, Dec. 23, for significant flight delays. King tides could worsen coastal flooding Dec. 22–26, and a second storm reaches the Pacific Northwest and Northern California from Dec. 24. AAA expects nearly 90% of the 121.5 million travelers to drive, so roads will feel it as much as airports.",
    "frustration": "Families pay more for every piece of the trip, from the flight to the rental car to the hotel, and then have to keep checking whether weather will wreck the plan. Fee waivers come with fine print: booking-date cutoffs, specific airports and short rebooking windows. Many people end up driving long distances instead, with gas costing more too.",
    "voices": [
     "A Wisconsin visitor whose Orlando flight was canceled weighed a 19-hour drive home instead of waiting a day.",
@@ -173,6 +173,14 @@
     {
      "title": "Christmas week storm threatens heavy rain and travel delays across Louisiana, Mississippi and Alabama (Traveling Lifestyle)",
      "url": "https://www.travelinglifestyle.net/christmas-week-storm-threatens-heavy-rain-and-travel-delays-across-louisiana-mississippi-and-alabama/"
+    },
+    {
+     "title": "Rain, wind and snow may threaten Christmas travel as storms develop (Yahoo, Dec. 19)",
+     "url": "https://travel.yahoo.com/news/articles/rain-wind-snow-may-threaten-211607512.html"
+    },
+    {
+     "title": "Major storm system set to disrupt US holiday travel Dec. 22-24 (TLDR Daily News)",
+     "url": "https://tldrdailynews.com/news/nation/weather/major-storm-system-set-to-disrupt-us-holiday-travel-dec-22-24-7vxklhsr7k"
     }
    ]
   },
@@ -192,7 +200,7 @@
     "value": "15–20 min",
     "label": "normal application time that brokers say can now take hours or days"
    },
-   "whyNow": "Three days left: Tuesday, Dec. 22, is the HealthCare.gov deadline for coverage that starts Jan. 1 in its 29 states, a week later than planned because the new ID checks backed up sign-ups. Broker groups had asked for an extension through the end of December and got one week. People who miss Tuesday can still enroll by Jan. 31 for coverage from February.",
+   "whyNow": "Two days left: Tuesday, Dec. 22, is the HealthCare.gov deadline for coverage that starts Jan. 1 in its 29 states, a week later than planned because the new ID checks backed up sign-ups. Brokers had asked for an extension through the end of December and got one week. Anyone stuck at the identity step has to clear it, by upload or by phone, before they can pick a plan; after Tuesday, sign-ups run to Jan. 31 for coverage from February.",
    "frustration": "You click the link to confirm your identity and it has already expired. Some people are asked for a selfie, documents or a video call, then get an error that doesn't say what went wrong. Calling for help can mean a long hold, while the deadline gets closer.",
    "voices": [
     "Brokers say vague error messages leave them guessing why a check failed.",
@@ -294,6 +302,100 @@
     {
      "title": "CMS extends HealthCare.gov deadline after ID checks jam sign-ups (Medicaid Monitor)",
      "url": "https://medicaidmonitor.org/articles/84753034-a3df-4623-a207-58a776d913b8"
+    },
+    {
+     "title": "HealthCare.gov extended the deadline to December 22: what it means (PolicyMage)",
+     "url": "https://policymage.com/blogs/healthcare-gov-deadline-extended-december-22"
+    }
+   ]
+  },
+  {
+   "id": "freshbooks-outage",
+   "title": "Your invoicing app goes dark right before payday, and you can't bill clients or run payroll",
+   "dek": "FreshBooks, the cloud accounting tool many freelancers and small businesses use, pulled its whole platform offline on Dec. 17 after a security threat. Invoices, card payments, payroll and even customer support have been down since.",
+   "category": "Work",
+   "region": "Global",
+   "trend": "worse",
+   "scores": {
+    "reach": 6,
+    "growth": 6,
+    "solvable": 7
+   },
+   "keyStat": {
+    "value": "10 of 10",
+    "label": "FreshBooks services listed in 'Major Outage' on Saturday, Dec. 19"
+   },
+   "whyNow": "It's day four. FreshBooks first called it emergency maintenance on Thursday morning, then confirmed on Friday that it had isolated its systems after a security threat. As of Saturday's updates every listed service, including payments and payroll, was still in major outage, and the company was only 'targeting' a weekend restoration with no firm time. It lands during year-end close and the last payroll runs before Christmas, the same week a separate attack knocked out the CSG Forte payment processor.",
+   "frustration": "When the one tool that holds your client list, invoices and payroll goes offline, there's no workaround: you can't log in to look up what a client owes, send a bill, take a card payment or pay your staff. There's no timeline to plan around, and the support channel is down too, so small businesses are left rebuilding invoices by hand from old emails.",
+   "voices": [
+    "A consultant posted that he can't get invoices or proposals out, and asked whether FreshBooks will cover the business he's losing.",
+    "Customers say they've lost access to client records, billing histories and their accounting dashboards.",
+    "Bookkeepers worry about closing the year and running holiday payroll with no idea when the system returns."
+   ],
+   "stats": [
+    {
+     "value": "Dec. 17",
+     "label": "when the platform went offline, first labeled 'emergency maintenance'",
+     "src": 0
+    },
+    {
+     "value": "48+ hrs",
+     "label": "with all services in major outage by Saturday afternoon",
+     "src": 3
+    },
+    {
+     "value": "0",
+     "label": "workarounds inside FreshBooks for invoicing, card payments or payroll until it returns",
+     "src": 2
+    }
+   ],
+   "chart": null,
+   "who": "Freelancers, consultants, contractors and small firms that run billing and payroll through one cloud tool, plus the bookkeepers who work in their accounts.",
+   "causes": [
+    "Small businesses put invoicing, payments and payroll in a single cloud service, so one shutdown stops all of it.",
+    "A company that isolates its systems after a threat often can't say when it's safe to switch them back on.",
+    "Few small firms keep an offline copy of client lists and open invoices.",
+    "Attacks on business software and payment vendors are clustering in the busy year-end weeks."
+   ],
+   "existing": [
+    {
+     "name": "Status pages",
+     "gap": "Say the service is down, but give no restoration time or advice on what to do meanwhile."
+    },
+    {
+     "name": "Rival invoicing apps",
+     "gap": "You can switch, but your client list and invoice history are locked inside the tool that's down."
+    },
+    {
+     "name": "Manual invoices from email",
+     "gap": "Possible only if copies happen to be in your sent mail, and payroll still can't run."
+    }
+   ],
+   "sparks": [
+    "What if every small-business tool kept an automatic, offline export of clients, open invoices and payroll so you could keep billing during an outage?",
+    "Could a backup payroll service sit ready to run one pay cycle when the main one goes down?",
+    "How might outage pages tell customers exactly which tasks they can still do, and how?"
+   ],
+   "sources": [
+    {
+     "title": "FreshBooks Status",
+     "url": "https://status.freshbooks.com/"
+    },
+    {
+     "title": "FreshBooks takes accounting platform offline after security threat (Breach News)",
+     "url": "https://breachnews.com/cyber-attacks/freshbooks-takes-accounting-platform-offline-security-threat/"
+    },
+    {
+     "title": "FreshBooks outage Dec 2026: what we know (SpotOn)",
+     "url": "https://spotontech.com/blog/freshbooks-outage-security-threat-december-2026/"
+    },
+    {
+     "title": "Is FreshBooks down? Day 3 outage after security threat (Black Lotus Financial Group)",
+     "url": "https://www.blacklotusfg.com/blog/is-freshbooks-down"
+    },
+    {
+     "title": "David Linthicum on the FreshBooks outage (X)",
+     "url": "https://x.com/DavidLinthicum/status/2134366658336567762"
     }
    ]
   },
@@ -311,14 +413,14 @@
    },
    "keyStat": {
     "value": "26 of 30",
-    "label": "CSG Forte payment services degraded on Friday morning"
+    "label": "CSG Forte payment services still degraded on Saturday evening"
    },
-   "whyNow": "CSG Forte said on Thursday, Dec. 17, that it was responding to a security incident, and by Friday most of its payment services were still degraded with no restoration date. Towns from Long Island to North Carolina and Missouri switched off online tax and bill payments, and the property platform Buildium turned off online rent payments. This lands in the last two weeks of the year, when many people pay property taxes and year-end bills.",
+   "whyNow": "Day four, and still no restoration date. On Saturday evening 26 of CSG Forte's 30 service components were still listed as degraded; the company's Saturday update confirmed federal involvement but didn't say whether customer data was taken. Rentvine told landlords to plan for card and bank payments to stay down through the weekend, and Grants Pass, Oregon, suspended late fees. With bills, rent and year-end property taxes due, people are being sent back to checks and in-person counters.",
    "frustration": "People don't know CSG Forte exists, so they just see a pay page that spins, errors or vanishes. They can't tell whether the payment went through, whether to try again, or whether they'll be charged a late fee. Some have to drive to a county office during work hours to pay by check, and cable customers report that modem swaps and new installs stalled too.",
    "voices": [
     "A Missouri resident paying taxes in person said staff at the county office were swamped.",
     "A town clerk on Long Island said nobody knew when online payments would come back.",
-    "Forum posts describe cable store staff unable to swap equipment because their systems were down."
+    "Landlords were told to switch off tenant portal payments for the weekend so rent attempts wouldn't keep failing."
    ],
    "stats": [
     {
@@ -361,7 +463,7 @@
     },
     {
      "name": "Late-fee waivers",
-     "gap": "Only some organizations have announced them, and you have to ask."
+     "gap": "Some towns, like Grants Pass, suspended late fees, but each biller decides on its own and many say nothing."
     }
    ],
    "sparks": [
@@ -393,6 +495,127 @@
     {
      "title": "CSG Forte payment processing security incident (Dysruption Hub)",
      "url": "https://dysruptionhub.com/incidents/profiles/csg-forte-2026-01/"
+    },
+    {
+     "title": "Security incident at major payment vendor disrupts ISP billing and online portals (Valley News, updated Dec. 19)",
+     "url": "https://myvalleynews.com/blog/2026/12/18/security-incident-at-major-payment-vendor-disrupts-isp-billing-equipment-activations-and-online-portals/"
+    },
+    {
+     "title": "Rentvine status: Forte payment processing outage",
+     "url": "https://status.rentvine.com/"
+    },
+    {
+     "title": "Grants Pass payment systems go down, city suspends late fees (Grants Pass Tribune)",
+     "url": "https://grantspasstribune.com/grants-pass-payment-systems-go-down-city-suspends-late-fees-as-nationwide-security-incident-unfolds"
+    }
+   ]
+  },
+  {
+   "id": "uk-train-cancellations",
+   "title": "Your train home for Christmas gets cancelled, and the strike timetable keeps changing",
+   "dek": "Britain's trains just had their worst summer for punctuality on record, with 4.6% of services cancelled. Now TransPennine Express conductors are striking on four days over Christmas and New Year, and a major northern station closes for six weeks.",
+   "category": "Transport",
+   "region": "UK",
+   "trend": "worse",
+   "scores": {
+    "reach": 6,
+    "growth": 5,
+    "solvable": 5
+   },
+   "keyStat": {
+    "value": "116,500",
+    "label": "trains fully or partly cancelled in Britain, July–September 2026"
+   },
+   "whyNow": "The first TransPennine Express strike is today, Dec. 20, with more on Dec. 24, 27 and 31, and the operator is running a skeleton service on key routes across northern England. Huddersfield station closes for six weeks from Dec. 27 for electrification work, and no trains run to Manchester Airport on Christmas Day or Boxing Day. This follows ORR figures published Dec. 10 showing the weakest summer punctuality since records began in 2014.",
+   "frustration": "Holiday trips are planned weeks ahead, but people can't know until the last minute whether their train will run. Strike days, engineering closures and ordinary cancellations stack up, the trains that do run are packed, and travelers have to work out ticket acceptance and replacement buses on their own.",
+   "voices": [
+    "TransPennine Express told passengers to check before traveling, expect very busy trains, and consider changing their dates.",
+    "West Yorkshire's mayor urged both sides to reach a deal before the strikes wrecked Christmas trips.",
+    "The rail union says months of delays and broken promises in talks pushed conductors to walk out."
+   ],
+   "stats": [
+    {
+     "value": "4.6%",
+     "label": "of trains cancelled July–September, up 0.9 points on a year earlier",
+     "src": 0
+    },
+    {
+     "value": "81.7%",
+     "label": "arrived within three minutes, the weakest summer since the series began in 2014",
+     "src": 0
+    },
+    {
+     "value": "31",
+     "label": "severely disrupted days in the quarter, 16 more than a year before",
+     "src": 0
+    },
+    {
+     "value": "4",
+     "label": "TransPennine Express strike days: Dec. 20, 24, 27 and 31",
+     "src": 2
+    }
+   ],
+   "chart": {
+    "title": "Trains arriving within three minutes, July–September (ORR, %)",
+    "unit": "%",
+    "rows": [
+     {
+      "label": "2025",
+      "value": 84.8
+     },
+     {
+      "label": "2026",
+      "value": 81.7
+     }
+    ],
+    "src": 0
+   },
+   "who": "People traveling by rail across northern England over the holidays, Manchester Airport passengers, and commuters in Huddersfield, Stalybridge and Dewsbury.",
+   "causes": [
+    "A long-running dispute over conductors' pay, leave and working patterns at TransPennine Express.",
+    "Engineering work is scheduled over the holidays, when fewer trains run.",
+    "Hot weather, trespass and power-supply failures hit performance this summer, per the regulator.",
+    "Ageing equipment and more extreme weather leave little slack when things go wrong."
+   ],
+   "existing": [
+    {
+     "name": "Ticket acceptance on other operators",
+     "gap": "Covers only some routes and a set window, and people often don't know it applies."
+    },
+    {
+     "name": "Delay Repay refunds",
+     "gap": "Gives money back afterward, not a way to get home on the day."
+    },
+    {
+     "name": "National Rail journey planner",
+     "gap": "Shows strike timetables, but doesn't warn you early or suggest a coach or car alternative."
+    }
+   ],
+   "sparks": [
+    "What if one app watched your booked journey and alerted you, with a backup route, the moment a strike or closure touched it?",
+    "Could stranded passengers on the same cancelled train match up to share taxis or rental cars?",
+    "How might operators show a live 'chance this train runs' score for holiday trips booked weeks ahead?"
+   ],
+   "sources": [
+    {
+     "title": "Great Britain's summer rail punctuality falls to 81.7% as cancellations rise (Railly News)",
+     "url": "https://raillynews.com/2026/12/great-britain-summer-2026-rail-punctuality-orr-81-7/"
+    },
+    {
+     "title": "ORR demands tangible improvements for passengers after challenging summer (Railway News)",
+     "url": "https://railway-news.com/orr-demands-tangible-improvements-for-passengers-after-challenging-summer/"
+    },
+    {
+     "title": "Rail strikes in northern Britain to affect Christmas and New Year travel (Travelwiseway)",
+     "url": "https://www.travelwiseway.com/section-news/news-rail-strikes-in-northern-britain-to-affect-christmas-and-new-year-travel-10-12-2026.html"
+    },
+    {
+     "title": "Rail passengers set to be hit by strike action over Christmas period (Yorkshire Post via Head Topics)",
+     "url": "https://uk.headtopics.com/news/rail-passengers-set-to-be-hit-by-strike-action-over-90886504"
+    },
+    {
+     "title": "UK rail operator to face walkouts on four dates over Christmas and New Year (Daily Digest)",
+     "url": "https://dailydigest.com/story/train-disruption-expected-as-strikes-announced-on-four-days-over-christmas-and-989734/"
     }
    ]
   },
@@ -412,7 +635,7 @@
     "value": "~A$180M",
     "label": "in sales Woolworths says it lost in the first six days"
    },
-   "whyNow": "Six days to Christmas and the gaps haven't closed. On Thursday the CEO warned shelves would stay patchy for days, and asked when online shopping returns she said weeks, \"ideally well before Easter\", which wiped about A$1.7 billion off the company's value. Bloomberg reports the shutdown could cost it around A$700 million in sales, much of it handed to Coles over the Christmas weeks.",
+   "whyNow": "Five days to Christmas, Woolworths has started sending milk, eggs and poultry straight from producers to stores, skipping the distribution centres its systems can't run, and online orders are suspended indefinitely. The cyber security minister has asked shoppers to buy only what they need, and Coles says it has boosted produce volumes. The CEO still says online shopping could take weeks to return, ideally well before Easter.",
    "frustration": "You go for the Christmas shop and the fruit, veg and milk shelves are bare. The online order you relied on was cancelled, and for a while you couldn't use your rewards or Christmas savings either. The shop down the road is packed with everyone else who had the same problem.",
    "voices": [
     "A Victorian vegetable grower said produce meant for Woolworths ended up as cattle feed after deliveries were turned away.",
@@ -504,367 +727,14 @@
     {
      "title": "Woolworths CEO warns of empty shelves for days after cyberattack (News Minimalist)",
      "url": "https://www.newsminimalist.com/articles/woolworths-ceo-warns-of-empty-shelves-for-days-after-cyberattack-hits-14-million-customers-f123099d"
-    }
-   ]
-  },
-  {
-   "id": "chatgpt-shared-limits",
-   "title": "You pay for an AI chatbot, and it now cuts you off much sooner than it used to",
-   "dek": "OpenAI started merging ChatGPT and Codex usage into one shared allowance this week. Paying subscribers say normal chats and images now burn through it, and that they can't see the cost before they hit send.",
-   "category": "Tech",
-   "region": "Global",
-   "trend": "worse",
-   "scores": {
-    "reach": 6,
-    "growth": 8,
-    "solvable": 6
-   },
-   "keyStat": {
-    "value": "136+",
-    "label": "pages of replies in the main OpenAI forum thread asking to keep the limits separate"
-   },
-   "whyNow": "The complaints have spread from the forum to mainstream coverage: on Dec. 16 Yahoo Finance reported that chats, reasoning, images, Codex and now Live Voice all draw from one allowance. A Plus subscriber updated a thread on Dec. 18 to say even chats in the 'Instant' mode, which was meant to sit outside the shared limit, were eating into it. The main thread on separate limits has run past 136 pages.",
-   "frustration": "People say the allowance drains within an hour, or the weekly one within days, and then the chat box locks in the middle of a project. Failed answers and fixes count against it too. The choice is to wait, pay for credits, move to a pricier plan or use the faster basic mode, which many find too shallow. (Claude, which puts this page together, is made by a competitor of OpenAI.)",
-   "voices": [
-    "A researcher says fixing the AI's own mistakes uses up even more of the allowance.",
-    "A Plus subscriber says the allowance ran out within an hour or two on the Windows app.",
-    "Several users say they now ration their questions, and want separate limits back or a way to opt out."
-   ],
-   "stats": [
-    {
-     "value": "100% → 60%",
-     "label": "of a five-hour allowance gone in about four minutes, in one user's bug report",
-     "src": 5
     },
     {
-     "value": "3 plans",
-     "label": "affected: Plus, Pro and Business",
-     "src": 1
+     "title": "Cyberattack disrupts Woolworths before Christmas (Mezha, Dec. 20)",
+     "url": "https://mezha.net/eng/news/mezha-7380e84ecd8c9bf8b0e4adc3_cyberattack_disrupts_woolworths"
     },
     {
-     "value": "None",
-     "label": "published figures for how big the shared allowance is, per one write-up",
-     "src": 1
-    },
-    {
-     "value": "4%",
-     "label": "of a five-hour allowance used by a single regenerated reply, one user reported on Dec. 16",
-     "src": 10
-    }
-   ],
-   "chart": null,
-   "who": "People who pay for AI chat and use it for long projects: students, researchers, writers and hobby coders.",
-   "causes": [
-    "Advanced reasoning, images and coding agents now draw from one pool.",
-    "Limits are measured in tokens, which most people can't picture or predict.",
-    "The size of the allowance isn't published.",
-    "Advanced answers use far more computing than quick ones."
-   ],
-   "existing": [
-    {
-     "name": "Instant chat",
-     "gap": "Doesn't use the shared allowance, but users say it's too shallow for hard work."
-    },
-    {
-     "name": "Buying credits or upgrading",
-     "gap": "Some buyers say the extra runs out quickly."
-    },
-    {
-     "name": "Switching to another AI service",
-     "gap": "Others have limits too, and past chats and projects are a pain to move."
-    }
-   ],
-   "sparks": [
-    "What if a small meter told you how much a question will cost before you send it?",
-    "Could a tool pick the cheapest AI model that's still good enough for each question?",
-    "How might people export a long AI project so it can continue anywhere?"
-   ],
-   "sources": [
-    {
-     "title": "Please keep ChatGPT and Codex usage limits separate, page 136 (OpenAI Community)",
-     "url": "https://community.openai.com/t/please-keep-chatgpt-and-codex-usage-limits-separate-in-december-2026/1411466?page=136"
-    },
-    {
-     "title": "ChatGPT and Codex will share one usage limit in December (CellCog)",
-     "url": "https://cellcog.ai/blog/chatgpt-codex-shared-usage-limit/"
-    },
-    {
-     "title": "The new shared usage limits are making ChatGPT Plus significantly worse (OpenAI Developer Community)",
-     "url": "https://community.openai.com/t/the-new-shared-usage-limits-are-making-chatgpt-plus-significantly-worse/1433035"
-    },
-    {
-     "title": "Serious reduction in ChatGPT Plus usage limits after the December 2026 update (OpenAI Developer Community)",
-     "url": "https://community.openai.com/t/serious-reduction-in-chatgpt-plus-usage-limits-after-the-december-2026-update/1429754"
-    },
-    {
-     "title": "Formal objection to the December 2026 ChatGPT usage changes (OpenAI Developer Community)",
-     "url": "https://community.openai.com/t/formal-objection-and-demand-for-reversal-of-the-december-2026-chatgpt-usage-changes/1425503"
-    },
-    {
-     "title": "Codex 5-hour usage limit running out fast: user reports of Dec. 16–17 (SmartScope)",
-     "url": "https://smartscope.blog/en/blog/codex-5-hour-usage-limit-running-out-fast-2026/"
-    },
-    {
-     "title": "Please keep ChatGPT and Codex usage limits separate, page 184 (OpenAI Developer Community)",
-     "url": "https://community.openai.com/t/please-keep-chatgpt-and-codex-usage-limits-separate-in-december-2026/1411466?page=184"
-    },
-    {
-     "title": "Customer complaint: ChatGPT Plus subscription and misleading usage limits (OpenAI Developer Community)",
-     "url": "https://community.openai.com/t/customer-complaint-chatgpt-plus-subscription-and-misleading-usage-limits/1434647"
-    },
-    {
-     "title": "Users bemoan changes to usage limits after massive ChatGPT update (Yahoo Finance)",
-     "url": "https://finance.yahoo.com/technology/ai/articles/chatgpt-gets-worse-openai-reins-062830722.html"
-    },
-    {
-     "title": "ChatGPT Plus has become practically unusable after the latest changes (OpenAI Community)",
-     "url": "https://community.openai.com/t/chatgpt-plus-has-become-practically-unusable-after-the-latest-changes/1434551"
-    },
-    {
-     "title": "ChatGPT's new usage limits trigger concerns over subscription value (Best Media Info)",
-     "url": "https://bestmediainfo.com/mediainfo/mediainfo-digital/chatgpts-new-usage-limits-trigger-concerns-over-subscription-value-12917111"
-    }
-   ]
-  },
-  {
-   "id": "early-flu-waits",
-   "title": "An early flu season is filling waiting rooms right before the holidays",
-   "dek": "The CDC now counts at least 10 million flu illnesses, 140,000 hospitalizations and 7,800 deaths this season, and only about 30% of eligible people are vaccinated.",
-   "category": "Health",
-   "region": "US",
-   "trend": "worse",
-   "scores": {
-    "reach": 8,
-    "growth": 8,
-    "solvable": 5
-   },
-   "keyStat": {
-    "value": "10M",
-    "label": "flu illnesses so far this season, CDC estimate (up from 8.2M a week earlier)"
-   },
-   "whyNow": "In a single week the CDC's estimate jumped from 8.2 million illnesses and 110,000 hospitalizations to 10 million and 140,000. Its latest forecast gives about a 70% chance that flu admissions and ER visits keep climbing after Dec. 26, right when families gather and many clinics run holiday hours. Doctors in Idaho say they are already seeing the spike.",
-   "frustration": "When someone gets sick, the doctor's office is booked for days, urgent care has long lines and the ER is a multi-hour wait for anything not serious. Antivirals work best within 48 hours, so slow access can mean missing the window, and many people don't know where to go first.",
-   "voices": [
-    "Parents say they can't get a same-day pediatric appointment during a spike.",
-    "People describe waiting hours in urgent care with a fever for a quick swab.",
-    "Some say they skip care entirely and hope it passes."
-   ],
-   "stats": [
-    {
-     "value": "140,000",
-     "label": "flu hospitalizations so far this season",
-     "src": 14
-    },
-    {
-     "value": "22,607",
-     "label": "patients admitted with flu in the week ending Dec. 5",
-     "src": 7
-    },
-    {
-     "value": "70%+",
-     "label": "chance that flu admissions and ER visits keep rising through Dec. 26 (CDC forecast)",
-     "src": 11
-    },
-    {
-     "value": "10x",
-     "label": "Washington state's flu hospitalizations vs the same time last year",
-     "src": 9
-    }
-   ],
-   "chart": null,
-   "who": "Families with young children, older adults and anyone without a regular doctor, especially in New Mexico, Louisiana, Texas, Tennessee and South Carolina, where activity is very high.",
-   "causes": [
-    "An early H1N1-dominated season that started surging in late summer.",
-    "Low vaccination rates, still below 2019 levels.",
-    "Clinics run short-staffed and closed over the holidays.",
-    "Antivirals need a fast diagnosis, so everyone rushes in at once."
-   ],
-   "existing": [
-    {
-     "name": "Telehealth visits",
-     "gap": "Can't swab you, and not every plan covers them."
-    },
-    {
-     "name": "Online urgent-care wait times",
-     "gap": "Only some chains publish them, and they change fast."
-    },
-    {
-     "name": "Home flu tests",
-     "gap": "Cost money, and you still need someone to prescribe antivirals."
-    }
-   ],
-   "sparks": [
-    "What if one map showed real wait times at every nearby clinic, urgent care and ER?",
-    "Could a symptom checker route you straight to the fastest place that can prescribe antivirals in time?",
-    "How might pharmacies 'test and treat' flu in one quick visit?"
-   ],
-   "sources": [
-    {
-     "title": "CDC warns of rising flu hospitalizations ahead of holiday peak (TLDR Daily News)",
-     "url": "https://tldrdailynews.com/news/health/health/cdc-warns-of-rising-flu-hospitalizations-ahead-of-holiday-peak-fz4wzrfvnb"
-    },
-    {
-     "title": "ER wait times: what to expect (ERWaitTimes.org)",
-     "url": "https://erwaittimes.org/blogs/er-wait-times-what-to-expect"
-    },
-    {
-     "title": "Is it too late to get the flu shot in December? (Sandy Springs Pediatrics)",
-     "url": "https://sandyspringspediatrics.com/is-it-too-late-to-get-the-flu-shot-in-december-a-parents-guide-to-influenza-childhood-fevers-and-when-to-seek-medical-care/"
-    },
-    {
-     "title": "Daily Clinical News: December 12, 2026 (citing CDC FluView)",
-     "url": "https://ebrahimbarkoudahmdmph.substack.com/p/daily-clinical-news-december-12-2026"
-    },
-    {
-     "title": "NM among 5 states with 'very high' flu activity in early December, CDC says (KOAT)",
-     "url": "https://koat.com/article/nm-among-5-states-with-very-high-flu-activity-in-early-december-cdc-says/74685287"
-    },
-    {
-     "title": "U.S. flu-like illness above baseline for fifth straight week (WiseVoter)",
-     "url": "https://wisevoter.com/world/us/2026/12/11/us-influenza-like-illness-above-baseline-week-48"
-    },
-    {
-     "title": "Nearly 121.5 million Americans expected to travel for year-end holidays (AAA via Hotel Online)",
-     "url": "https://www.hotel-online.com/news/nearly-1215-million-americans-expected-to-travel-for-year-end-holidays"
-    },
-    {
-     "title": "CDC reports elevated flu activity, rising hospitalizations (Respiratory Therapy)",
-     "url": "https://respiratory-therapy.com/disorders-diseases/infectious-diseases/influenza/cdc-influenza-update-2026-week-48/"
-    },
-    {
-     "title": "Flu cases climb as Essentia Health urges holiday precautions (WDAY Radio)",
-     "url": "https://www.wdayradionow.com/news/local-news/flu-cases-climb-as-essentia-health-urges-holiday-precautions/"
-    },
-    {
-     "title": "Washington reports 253 flu hospitalizations, highest for this time of year in at least four years (GSM News)",
-     "url": "https://gsmglobalnews.com/article/d20261215-sub12924-waflu1.html"
-    },
-    {
-     "title": "MedStar: flu is sending more patients to ERs early (SoMD Chronicle)",
-     "url": "https://southernmarylandchronicle.com/2026/12/15/medstar-early-flu-season-emergency-room-visits/"
-    },
-    {
-     "title": "Weekly US Influenza Surveillance Report, week 48 (CDC)",
-     "url": "https://www.cdc.gov/fluview/surveillance/2026-week-48.html"
-    },
-    {
-     "title": "Flu cases are climbing: nursing homes and infants most at risk (Association of Health Care Journalists)",
-     "url": "https://healthjournalism.org/blog/2026/12/flu-season-nursing-homes-infants-most-at-risk/"
-    },
-    {
-     "title": "CDC: Influenza A(H1N1)pdm09 is the leading flu strain as hospitalizations rise (MLO)",
-     "url": "https://www.mlo-online.com/disease/flu/news/55424648/cdc-influenza-ah1n1pdm09-is-the-leading-flu-strain-as-hospitalizations-rise"
-    },
-    {
-     "title": "US flu and COVID surge intensifies ahead of holidays (TLDR Daily News, citing CDC)",
-     "url": "https://tldrdailynews.com/news/health/health/us-flu-and-covid-surge-intensifies-ahead-of-holidays-kerxshlkut"
-    },
-    {
-     "title": "Hospital admissions, emergency room visits projected to increase after Dec. 26 (CBS2 Idaho)",
-     "url": "https://idahonews.com/news/local/hospital-admissions-emergency-room-visits-projected-to-increase-after-dec-26"
-    }
-   ]
-  },
-  {
-   "id": "microsoft-365-signouts",
-   "title": "Word and Excel keep signing you out, and then the sign-in page won't load",
-   "dek": "Microsoft 365 has had a run of outages this month. Desktop apps logged people out, some paying users were told their copy was unlicensed, and email went down for hours, all in the last weeks before year-end deadlines.",
-   "category": "Work",
-   "region": "Global",
-   "trend": "worse",
-   "scores": {
-    "reach": 8,
-    "growth": 6,
-    "solvable": 6
-   },
-   "keyStat": {
-    "value": "4",
-    "label": "Microsoft 365 incidents in six days, the latest on Dec. 17"
-   },
-   "whyNow": "Thursday's sign-in failure in Europe was, by one count, the fourth Microsoft 365 incident in six days, and a separate Outlook web problem hit North America the same day. On Friday, Dec. 18, people in the US were still posting sign-in problems with the Teams and Excel desktop apps on outage trackers, even after installing the update meant to fix them.",
-   "frustration": "You open a document to finish something, and the app says you're signed out. You try to sign in and the page shows an error. Some people were told their paid copy was unlicensed and could only read files, not edit them. Most don't know whether to wait, reset a password, or reinstall.",
-   "voices": [
-    "An IT admin on Reddit said several staff had been signed out and had their licenses switched off without warning.",
-    "Users described being stuck in a loop where every new sign-in prompt led back to the broken page.",
-    "Some paying subscribers said Office showed an \"Unlicensed Product\" banner and wouldn't let them edit."
-   ],
-   "stats": [
-    {
-     "value": "~8 hrs",
-     "label": "that Word and Excel signed people out on Dec. 12, 09:45–17:45 UTC",
-     "src": 0
-    },
-    {
-     "value": "~13.5 hrs",
-     "label": "a second Exchange Online email outage lasted on Dec. 12–13",
-     "src": 0
-    },
-    {
-     "value": "~12%",
-     "label": "of IndiGo's flights canceled on Dec. 14, which the airline blamed on the outage",
-     "src": 0
-    },
-    {
-     "value": "April 2027",
-     "label": "when a permanent fix for the storage crash is expected",
-     "src": 1
-    }
-   ],
-   "chart": null,
-   "who": "Office workers, students and small businesses that use Word, Excel, Outlook and Teams, plus IT staff fielding the calls.",
-   "causes": [
-    "A coding error in a shared sign-in component, added in a recent update, per Microsoft.",
-    "A fault in an Office service that checks accounts, which caused the Dec. 12 outage.",
-    "Crashing software on Azure storage servers took other services down with it on Dec. 13–14.",
-    "So much work runs through one company's cloud that one bug hits millions at once."
-   ],
-   "existing": [
-    {
-     "name": "Web versions of Word and Excel",
-     "gap": "Often still work, but people don't know to try them, and they can share the same sign-in problems."
-    },
-    {
-     "name": "Microsoft's service health page",
-     "gap": "Mostly shown to IT admins, not to the person staring at the error."
-    },
-    {
-     "name": "Outage trackers like Downdetector",
-     "gap": "Tell you something is wrong, not what you should do about it."
-    }
-   ],
-   "sparks": [
-    "What if apps told you plainly \"this is our fault, don't reset your password\" during an outage?",
-    "Could an offline mode let you keep editing files and sync once sign-in works again?",
-    "How might a small team get one simple outage alert that tells them which workaround to use?"
-   ],
-   "sources": [
-    {
-     "title": "Office keeps asking you to sign in? Microsoft's fix is rolling out now (Office Watch)",
-     "url": "https://office-watch.com/2026/office-keeps-asking-to-sign-in-microsoft-365-outages/"
-    },
-    {
-     "title": "Microsoft 365 sees another global outage, third within a week (Inc42)",
-     "url": "https://inc42.com/buzz/microsoft-365-sees-another-global-outage-third-within-a-week"
-    },
-    {
-     "title": "Microsoft 365 Office users report \"unlicensed\" auto sign-outs (Neowin)",
-     "url": "https://www.neowin.net/news/microsoft-365-office-users-report-unlicensed-auto-sign-outs-potential-fix-found/"
-    },
-    {
-     "title": "Microsoft 365 sign-in bug locks users out for 8 hours (TechBarrista)",
-     "url": "https://www.techbarrista.com/microsoft-365-sign-in-bug/"
-    },
-    {
-     "title": "Microsoft 365 sign-in outage in Europe resolved; separate Outlook web incident hit North America (Windows Forum)",
-     "url": "https://windowsforum.com/news/microsoft-365-sign-in-outage-in-europe-resolved-separate-outlook-web-incident-hit-north-america.457489/"
-    },
-    {
-     "title": "Microsoft 365 apps status and user reports (StatusGator)",
-     "url": "https://statusgator.com/services/microsoft-365-apps"
-    },
-    {
-     "title": "Microsoft 365 is down again, preventing users from signing in to apps (Android Authority)",
-     "url": "https://www.androidauthority.com/microsoft-365-outage-december-2026-3747641/"
+     "title": "Cyber chaos has Aussies considering festive stockpiles (The New Daily)",
+     "url": "https://thenewdaily.com.au/finance/consumer/2026/12/19/cyber-attacks-christmas-warning"
     }
    ]
   },
@@ -884,7 +754,7 @@
     "value": "$29.4B",
     "label": "capacity costs data centers added to PJM customers' bills in four years, per a consumer watchdog"
    },
-   "whyNow": "PJM publishes the results of its latest power auction on Monday, Dec. 22, after 4 p.m. Eastern. Analysts quoted this week expect it to hit the price cap again, $337.83 per megawatt-day, and to come up several gigawatts short of its target. That cost flows into bills in 13 states. New rates also start in January for customers of Minnesota Power and PG&E.",
+   "whyNow": "Results land tomorrow, Monday, Dec. 22, after 4 p.m. Eastern. The three previous auctions under the price collar all cleared at or near the cap, and analysts expect this one, capped at $337.83 per megawatt-day, to do the same while coming up short of its 158,712 MW reliability target. The market monitor expects it to add another $5–10 billion in data-center-related costs for all customers across 13 states, and new rates start in January for Minnesota Power and PG&E customers.",
    "frustration": "People are cutting back on heat and still watching bills climb, while being told the extra cost comes partly from power plants and power lines built for tech companies' AI campuses. Residents say they had no say in where the data centers go, and the rate increases arrive anyway, even for projects that later get canceled.",
    "voices": [
     "Pennsylvania customers facing another December rate hike of more than 10% complain online that data centers pay less per kilowatt-hour than they do.",
@@ -1034,409 +904,621 @@
    ]
   },
   {
-   "id": "job-applications-ghosted",
-   "title": "You send out application after application and get rejected by a machine without ever talking to a person",
-   "dek": "Eight in ten job seekers were rejected in the past year without any contact, and nearly a third say it happens often. Employers, swamped by AI-written resumes, worry they're throwing out real candidates too.",
-   "category": "Work",
-   "region": "Global",
+   "id": "early-flu-waits",
+   "title": "An early flu season is filling waiting rooms right before the holidays",
+   "dek": "The CDC now counts at least 10 million flu illnesses, 140,000 hospitalizations and 7,800 deaths this season, and only about 30% of eligible people are vaccinated.",
+   "category": "Health",
+   "region": "US",
    "trend": "worse",
    "scores": {
     "reach": 8,
-    "growth": 6,
-    "solvable": 6
+    "growth": 8,
+    "solvable": 5
    },
    "keyStat": {
-    "value": "81%",
-    "label": "of job seekers were rejected in the past year without ever being contacted (Greenhouse)"
+    "value": "10M",
+    "label": "flu illnesses so far this season, CDC estimate (up from 8.2M a week earlier)"
    },
-   "whyNow": "A Dec. 14 HR Dive analysis pulled this year's surveys together and concluded the job market has worn out applicants and recruiters alike, heading into the January hiring push. Glassdoor picked \"surrender\" as its 2026 word of the year, saying workers feel stuck in a frozen job market.",
-   "frustration": "Applicants spend hours tailoring resumes and cover letters, then get an automated rejection minutes later or hear nothing. Many suspect the job was never real. Some now rewrite their own writing so it doesn't look AI-generated, while others stuff in keywords to get past the filter. Nobody knows what the screener actually wants.",
+   "whyNow": "The Dec. 18 FluView put the season at 10 million illnesses, 140,000 hospitalizations and 7,800 deaths, including 25 children, up from 8.2 million illnesses a week earlier. The CDC's forecast gives about a 70% chance that flu admissions and ER visits keep climbing after Dec. 26, the week families gather and many clinics run holiday hours.",
+   "frustration": "When someone gets sick, the doctor's office is booked for days, urgent care has long lines and the ER is a multi-hour wait for anything not serious. Antivirals work best within 48 hours, so slow access can mean missing the window, and many people don't know where to go first.",
    "voices": [
-    "Job seekers say rejections come back so fast they doubt any person read the resume.",
-    "Applicants describe postings that seem to lead nowhere and want them confirmed as real openings.",
-    "One worker quoted by Glassdoor said they were close to giving up on the search."
+    "Parents say they can't get a same-day pediatric appointment during a spike.",
+    "People describe waiting hours in urgent care with a fever for a quick swab.",
+    "Some say they skip care entirely and hope it passes."
    ],
    "stats": [
     {
-     "value": "31%",
-     "label": "say being rejected without speaking to anyone happens often or almost always (38% of Gen Z)",
-     "src": 0
+     "value": "140,000",
+     "label": "flu hospitalizations so far this season",
+     "src": 14
     },
     {
-     "value": "62%",
-     "label": "tried tricks to get past AI screening",
-     "src": 0
+     "value": "22,607",
+     "label": "patients admitted with flu in the week ending Dec. 5",
+     "src": 7
     },
     {
-     "value": "9 in 10",
-     "label": "employers worry they rejected a real applicant by wrongly judging a resume fake or AI-written",
+     "value": "70%+",
+     "label": "chance that flu admissions and ER visits keep rising through Dec. 26 (CDC forecast)",
+     "src": 11
+    },
+    {
+     "value": "10x",
+     "label": "Washington state's flu hospitalizations vs the same time last year",
+     "src": 9
+    }
+   ],
+   "chart": null,
+   "who": "Families with young children, older adults and anyone without a regular doctor, especially in New Mexico, Louisiana, Texas, Tennessee and South Carolina, where activity is very high.",
+   "causes": [
+    "An early H1N1-dominated season that started surging in late summer.",
+    "Low vaccination rates, still below 2019 levels.",
+    "Clinics run short-staffed and closed over the holidays.",
+    "Antivirals need a fast diagnosis, so everyone rushes in at once."
+   ],
+   "existing": [
+    {
+     "name": "Telehealth visits",
+     "gap": "Can't swab you, and not every plan covers them."
+    },
+    {
+     "name": "Online urgent-care wait times",
+     "gap": "Only some chains publish them, and they change fast."
+    },
+    {
+     "name": "Home flu tests",
+     "gap": "Cost money, and you still need someone to prescribe antivirals."
+    }
+   ],
+   "sparks": [
+    "What if one map showed real wait times at every nearby clinic, urgent care and ER?",
+    "Could a symptom checker route you straight to the fastest place that can prescribe antivirals in time?",
+    "How might pharmacies 'test and treat' flu in one quick visit?"
+   ],
+   "sources": [
+    {
+     "title": "CDC warns of rising flu hospitalizations ahead of holiday peak (TLDR Daily News)",
+     "url": "https://tldrdailynews.com/news/health/health/cdc-warns-of-rising-flu-hospitalizations-ahead-of-holiday-peak-fz4wzrfvnb"
+    },
+    {
+     "title": "ER wait times: what to expect (ERWaitTimes.org)",
+     "url": "https://erwaittimes.org/blogs/er-wait-times-what-to-expect"
+    },
+    {
+     "title": "Is it too late to get the flu shot in December? (Sandy Springs Pediatrics)",
+     "url": "https://sandyspringspediatrics.com/is-it-too-late-to-get-the-flu-shot-in-december-a-parents-guide-to-influenza-childhood-fevers-and-when-to-seek-medical-care/"
+    },
+    {
+     "title": "Daily Clinical News: December 12, 2026 (citing CDC FluView)",
+     "url": "https://ebrahimbarkoudahmdmph.substack.com/p/daily-clinical-news-december-12-2026"
+    },
+    {
+     "title": "NM among 5 states with 'very high' flu activity in early December, CDC says (KOAT)",
+     "url": "https://koat.com/article/nm-among-5-states-with-very-high-flu-activity-in-early-december-cdc-says/74685287"
+    },
+    {
+     "title": "U.S. flu-like illness above baseline for fifth straight week (WiseVoter)",
+     "url": "https://wisevoter.com/world/us/2026/12/11/us-influenza-like-illness-above-baseline-week-48"
+    },
+    {
+     "title": "Nearly 121.5 million Americans expected to travel for year-end holidays (AAA via Hotel Online)",
+     "url": "https://www.hotel-online.com/news/nearly-1215-million-americans-expected-to-travel-for-year-end-holidays"
+    },
+    {
+     "title": "CDC reports elevated flu activity, rising hospitalizations (Respiratory Therapy)",
+     "url": "https://respiratory-therapy.com/disorders-diseases/infectious-diseases/influenza/cdc-influenza-update-2026-week-48/"
+    },
+    {
+     "title": "Flu cases climb as Essentia Health urges holiday precautions (WDAY Radio)",
+     "url": "https://www.wdayradionow.com/news/local-news/flu-cases-climb-as-essentia-health-urges-holiday-precautions/"
+    },
+    {
+     "title": "Washington reports 253 flu hospitalizations, highest for this time of year in at least four years (GSM News)",
+     "url": "https://gsmglobalnews.com/article/d20261215-sub12924-waflu1.html"
+    },
+    {
+     "title": "MedStar: flu is sending more patients to ERs early (SoMD Chronicle)",
+     "url": "https://southernmarylandchronicle.com/2026/12/15/medstar-early-flu-season-emergency-room-visits/"
+    },
+    {
+     "title": "Weekly US Influenza Surveillance Report, week 48 (CDC)",
+     "url": "https://www.cdc.gov/fluview/surveillance/2026-week-48.html"
+    },
+    {
+     "title": "Flu cases are climbing: nursing homes and infants most at risk (Association of Health Care Journalists)",
+     "url": "https://healthjournalism.org/blog/2026/12/flu-season-nursing-homes-infants-most-at-risk/"
+    },
+    {
+     "title": "CDC: Influenza A(H1N1)pdm09 is the leading flu strain as hospitalizations rise (MLO)",
+     "url": "https://www.mlo-online.com/disease/flu/news/55424648/cdc-influenza-ah1n1pdm09-is-the-leading-flu-strain-as-hospitalizations-rise"
+    },
+    {
+     "title": "US flu and COVID surge intensifies ahead of holidays (TLDR Daily News, citing CDC)",
+     "url": "https://tldrdailynews.com/news/health/health/us-flu-and-covid-surge-intensifies-ahead-of-holidays-kerxshlkut"
+    },
+    {
+     "title": "Hospital admissions, emergency room visits projected to increase after Dec. 26 (CBS2 Idaho)",
+     "url": "https://idahonews.com/news/local/hospital-admissions-emergency-room-visits-projected-to-increase-after-dec-26"
+    },
+    {
+     "title": "US flu illnesses top 10 million as child deaths this season reach 25 (MLQ)",
+     "url": "https://mlq.ai/news/us-flu-illnesses-top-10-million-as-child-deaths-this-season-reach-25/"
+    }
+   ]
+  },
+  {
+   "id": "chatgpt-shared-limits",
+   "title": "You pay for an AI chatbot, and it now cuts you off much sooner than it used to",
+   "dek": "OpenAI started merging ChatGPT and Codex usage into one shared allowance this week. Paying subscribers say normal chats and images now burn through it, and that they can't see the cost before they hit send.",
+   "category": "Tech",
+   "region": "Global",
+   "trend": "worse",
+   "scores": {
+    "reach": 6,
+    "growth": 8,
+    "solvable": 6
+   },
+   "keyStat": {
+    "value": "136+",
+    "label": "pages of replies in the main OpenAI forum thread asking to keep the limits separate"
+   },
+   "whyNow": "The backlash is still growing: a Reddit thread titled 'GPT is dead now' passed 4,600 upvotes, and HotHardware reported on Dec. 18 that even casual chats are draining allowances. OpenAI's help page now spells out five-hour and weekly caps for Plus, but says the percentage left doesn't translate into a fixed number of messages, images or minutes of Voice, so people still can't tell what a request will cost before they send it.",
+   "frustration": "People say the allowance drains within an hour, or the weekly one within days, and then the chat box locks in the middle of a project. Failed answers and fixes count against it too. The choice is to wait, pay for credits, move to a pricier plan or use the faster basic mode, which many find too shallow. (Claude, which puts this page together, is made by a competitor of OpenAI.)",
+   "voices": [
+    "A researcher says fixing the AI's own mistakes uses up even more of the allowance.",
+    "A Plus subscriber says the allowance ran out within an hour or two on the Windows app.",
+    "Several users say they now ration their questions, and want separate limits back or a way to opt out."
+   ],
+   "stats": [
+    {
+     "value": "100% → 60%",
+     "label": "of a five-hour allowance gone in about four minutes, in one user's bug report",
+     "src": 5
+    },
+    {
+     "value": "5-hour + weekly",
+     "label": "caps on Plus; hitting the weekly one means waiting or buying credits",
+     "src": 12
+    },
+    {
+     "value": "None",
+     "label": "published figures for how big the shared allowance is, per one write-up",
      "src": 1
     },
     {
-     "value": "88%",
-     "label": "want a law requiring employers to disclose AI use in interviews",
-     "src": 0
+     "value": "4%",
+     "label": "of a five-hour allowance used by a single regenerated reply, one user reported on Dec. 16",
+     "src": 10
     }
    ],
-   "chart": {
-    "title": "Job seekers' experiences in the past year (Greenhouse, 2,800+ people in 5 countries, %)",
-    "unit": "%",
-    "rows": [
-     {
-      "label": "Rejected without any contact",
-      "value": 81
-     },
-     {
-      "label": "Used AI in their search (US)",
-      "value": 77
-     },
-     {
-      "label": "Took an extra step to get noticed",
-      "value": 71
-     },
-     {
-      "label": "Tried to get past AI screening",
-      "value": 62
-     },
-     {
-      "label": "Changed writing to seem less AI-made",
-      "value": 60
-     },
-     {
-      "label": "Ghosted after an interview",
-      "value": 45
-     }
-    ],
-    "src": 0
-   },
-   "who": "Job seekers in the US, UK, Ireland, Germany and Australia, especially Gen Z and anyone applying to large companies that screen by software.",
+   "chart": null,
+   "who": "People who pay for AI chat and use it for long projects: students, researchers, writers and hobby coders.",
    "causes": [
-    "AI tools make it easy to send hundreds of applications, so recruiters are flooded.",
-    "Employers lean on automated screening that rejects quickly and silently.",
-    "Some postings stay up with no real opening behind them.",
-    "Recruiters suspect fake or AI-padded candidates and spend time checking credentials."
+    "Advanced reasoning, images and coding agents now draw from one pool.",
+    "Limits are measured in tokens, which most people can't picture or predict.",
+    "The size of the allowance isn't published.",
+    "Advanced answers use far more computing than quick ones."
    ],
    "existing": [
     {
-     "name": "Applicant tracking systems",
-     "gap": "Built for the employer; the applicant gets no reason or feedback."
+     "name": "Instant chat",
+     "gap": "Doesn't use the shared allowance, but users say it's too shallow for hard work."
     },
     {
-     "name": "Referrals and resume services",
-     "gap": "Help those with connections or money; nearly half sought a referral and 27% paid for a resume service."
+     "name": "Buying credits or upgrading",
+     "gap": "Some buyers say the extra runs out quickly."
     },
     {
-     "name": "Ghost-job laws and transparency rules",
-     "gap": "Proposed or patchy, and rarely enforced."
+     "name": "Switching to another AI service",
+     "gap": "Others have limits too, and past chats and projects are a pain to move."
     }
    ],
    "sparks": [
-    "What if every posting showed whether it's actively being filled and how many people were actually interviewed?",
-    "Could applicants get one line of real feedback from the screener on why they were filtered out?",
-    "How might a candidate show a short work sample that a human is guaranteed to see?"
+    "What if a small meter told you how much a question will cost before you send it?",
+    "Could a tool pick the cheapest AI model that's still good enough for each question?",
+    "How might people export a long AI project so it can continue anywhere?"
    ],
    "sources": [
     {
-     "title": "Job seekers say they're still being ghosted, even as they're trying harder to get noticed (HR Dive, on Greenhouse report)",
-     "url": "https://www.hrdive.com/news/job-seekers-say-theyre-still-being-ghosted-even-as-theyre-trying-harder/833774/"
+     "title": "Please keep ChatGPT and Codex usage limits separate, page 136 (OpenAI Community)",
+     "url": "https://community.openai.com/t/please-keep-chatgpt-and-codex-usage-limits-separate-in-december-2026/1411466?page=136"
     },
     {
-     "title": "This job market is exhausting for everyone (HR Dive)",
-     "url": "https://www.hrdive.com/news/this-job-market-is-exhausting-for-everyone/877137/"
+     "title": "ChatGPT and Codex will share one usage limit in December (CellCog)",
+     "url": "https://cellcog.ai/blog/chatgpt-codex-shared-usage-limit/"
     },
     {
-     "title": "Why Glassdoor chose 'surrender' as its word of 2026 (HR Dive)",
-     "url": "https://www.hrdive.com/news/why-glassdoor-chose-surrender-as-its-word-of-2026/876716/"
+     "title": "The new shared usage limits are making ChatGPT Plus significantly worse (OpenAI Developer Community)",
+     "url": "https://community.openai.com/t/the-new-shared-usage-limits-are-making-chatgpt-plus-significantly-worse/1433035"
     },
     {
-     "title": "HR Dive: A worn-out job market is exhausting candidates and recruiters alike (Recruiting News Network)",
-     "url": "https://www.recruitingnewsnetwork.com/posts/hr-dive-worn-out-job-market-exhausting-candidates-and-recruiters"
+     "title": "Serious reduction in ChatGPT Plus usage limits after the December 2026 update (OpenAI Developer Community)",
+     "url": "https://community.openai.com/t/serious-reduction-in-chatgpt-plus-usage-limits-after-the-december-2026-update/1429754"
+    },
+    {
+     "title": "Formal objection to the December 2026 ChatGPT usage changes (OpenAI Developer Community)",
+     "url": "https://community.openai.com/t/formal-objection-and-demand-for-reversal-of-the-december-2026-chatgpt-usage-changes/1425503"
+    },
+    {
+     "title": "Codex 5-hour usage limit running out fast: user reports of Dec. 16–17 (SmartScope)",
+     "url": "https://smartscope.blog/en/blog/codex-5-hour-usage-limit-running-out-fast-2026/"
+    },
+    {
+     "title": "Please keep ChatGPT and Codex usage limits separate, page 184 (OpenAI Developer Community)",
+     "url": "https://community.openai.com/t/please-keep-chatgpt-and-codex-usage-limits-separate-in-december-2026/1411466?page=184"
+    },
+    {
+     "title": "Customer complaint: ChatGPT Plus subscription and misleading usage limits (OpenAI Developer Community)",
+     "url": "https://community.openai.com/t/customer-complaint-chatgpt-plus-subscription-and-misleading-usage-limits/1434647"
+    },
+    {
+     "title": "Users bemoan changes to usage limits after massive ChatGPT update (Yahoo Finance)",
+     "url": "https://finance.yahoo.com/technology/ai/articles/chatgpt-gets-worse-openai-reins-062830722.html"
+    },
+    {
+     "title": "ChatGPT Plus has become practically unusable after the latest changes (OpenAI Community)",
+     "url": "https://community.openai.com/t/chatgpt-plus-has-become-practically-unusable-after-the-latest-changes/1434551"
+    },
+    {
+     "title": "ChatGPT's new usage limits trigger concerns over subscription value (Best Media Info)",
+     "url": "https://bestmediainfo.com/mediainfo/mediainfo-digital/chatgpts-new-usage-limits-trigger-concerns-over-subscription-value-12917111"
+    },
+    {
+     "title": "ChatGPT Plus backlash erupts as even casual chats drain usage limits (HotHardware, Dec. 18)",
+     "url": "https://hothardware.com/news/chatgpt-plus-backlash-erupts-as-even-casual-chats-drain-usage-limits"
+    },
+    {
+     "title": "Understanding ChatGPT and Codex shared usage limits (OpenAI Help Center)",
+     "url": "https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-shared-usage-limits"
     }
    ]
   },
   {
-   "id": "heating-oil-bills",
-   "title": "Filling the heating oil tank now costs hundreds more than last winter",
-   "dek": "About one in five Massachusetts homes and half of Maine's heat with oil, which is priced off diesel. Prices are down from October's record but still far above last year, so one fill can cost over $1,000.",
-   "category": "Energy",
-   "region": "US",
-   "trend": "steady",
-   "scores": {
-    "reach": 5,
-    "growth": 5,
-    "solvable": 6
-   },
-   "keyStat": {
-    "value": "+25%",
-    "label": "expected rise in winter heating spending for oil-heated homes, to about $2,179 (EIA, November outlook)"
-   },
-   "whyNow": "Prices have eased for weeks, to a US average of $4.83 a gallon in the week of Dec. 14 from $5.09 a week earlier, but Maine's average is still about 46% above last year. The Christmas-week storm and the coldest months are still ahead, and Maine leaders want an emergency heating aid package as soon as January.",
-   "frustration": "You can't spread the cost out the way you can with a gas or electric bill. The truck comes, the tank fills, and you owe $1,000 or more on the spot. If you can't pay, you ask for a partial fill and worry about the next one.",
-   "voices": [
-    "A northern Maine homeowner called nearly doubled oil bills an insult on top of every other price rise.",
-    "A Massachusetts resident said she felt angry after paying almost $760 for a recent fill-up, far more than last year.",
-    "A Maine hearing-aid provider said some low-income clients can't afford even 100 gallons."
-   ],
-   "stats": [
-    {
-     "value": "$5.27",
-     "label": "average a gallon on Nov. 30, up $1.53 (41%) from a year earlier",
-     "src": 0
-    },
-    {
-     "value": "~$766",
-     "label": "extra for a household that burns 500 gallons this winter",
-     "src": 0
-    },
-    {
-     "value": "50%",
-     "label": "of Maine homes heat mainly with oil, the highest share of any state",
-     "src": 2
-    },
-    {
-     "value": "+46%",
-     "label": "Maine's average price vs this time last year, even after five weekly drops",
-     "src": 3
-    }
-   ],
-   "chart": {
-    "title": "Residential heating oil price, week of Dec. 14 (before tax, $ per gallon)",
-    "unit": "$",
-    "rows": [
-     {
-      "label": "New York",
-      "value": 5.11
-     },
-     {
-      "label": "New Jersey",
-      "value": 5.04
-     },
-     {
-      "label": "New Hampshire",
-      "value": 4.92
-     },
-     {
-      "label": "Massachusetts",
-      "value": 4.84
-     },
-     {
-      "label": "Maine",
-      "value": 4.83
-     },
-     {
-      "label": "Rhode Island",
-      "value": 4.73
-     },
-     {
-      "label": "Vermont",
-      "value": 4.67
-     },
-     {
-      "label": "Pennsylvania",
-      "value": 4.63
-     },
-     {
-      "label": "Connecticut",
-      "value": 4.48
-     }
-    ],
-    "src": 1
-   },
-   "who": "Mostly Northeast homeowners and renters with oil furnaces, especially in Maine, Vermont, New Hampshire and Connecticut, and older or low-income households on fixed budgets.",
-   "causes": [
-    "The US-Iran war, which began Feb. 28, disrupted oil shipments through the Strait of Hormuz.",
-    "Heating oil is priced like diesel, and diesel supply is tight worldwide after refinery damage in the Middle East and Russia.",
-    "East Coast distillate stocks entered winter well below normal.",
-    "Switching to another fuel or a heat pump takes money up front."
-   ],
-   "existing": [
-    {
-     "name": "Pre-buy and capped-price contracts",
-     "gap": "Lock in a price, but this year that may mean locking in a high one as prices fall."
-    },
-    {
-     "name": "Fuel assistance (LIHEAP)",
-     "gap": "Helps only lower-income households, and funds can run out before winter ends."
-    },
-    {
-     "name": "Heat pumps and wood stoves",
-     "gap": "Can cut costs, but need money up front and time to install."
-    }
-   ],
-   "sparks": [
-    "What if neighbors could pool oil orders to get bulk prices?",
-    "Could a simple app predict when to fill up, based on price trends and how fast your tank empties?",
-    "How might small monthly payments replace one huge bill at the door?"
-   ],
-   "sources": [
-    {
-     "title": "Heating oil prices run 41% above last winter as gas falls (Onsite! Media)",
-     "url": "https://onsiteglobalmedia.us/heating-oil-prices-winter-2026/"
-    },
-    {
-     "title": "Northeast heating oil forecast, winter 2026–27 (Global Oil Shock, citing EIA)",
-     "url": "https://globaloilshock.com/en/countries/united-states/heating-oil-forecast-northeast/"
-    },
-    {
-     "title": "Heating oil and propane prices by state: winter 2026–27 tracker",
-     "url": "https://startbusinessbystate.com/heating-oil-propane-prices-by-state/"
-    },
-    {
-     "title": "Maine's heating oil prices have fallen for 5th straight week (Bangor Daily News)",
-     "url": "https://bangordailynews.com/2026/12/11/business/business-energy/maine-heating-oil-prices-december-7-2026"
-    },
-    {
-     "title": "'This is just a slap in the face': home heating oil prices soar (Boston Globe)",
-     "url": "https://www.bostonglobe.com/2026/10/06/business/home-heating-oil-prices/"
-    },
-    {
-     "title": "High heating oil prices send families scrambling for alternatives (Boston Globe)",
-     "url": "https://www.bostonglobe.com/2026/10/27/metro/high-heating-oil-energy-prices-winter-massachusetts/"
-    },
-    {
-     "title": "As heating oil prices hit record highs, Mainers eye winter with trepidation (New England News Collaborative)",
-     "url": "https://www.oceanstatemedia.org/new-england-news-collaborative/2026-09-29/as-heating-oil-prices-hit-record-highs-mainers-are-eyeing-winter-with-growing-trepidation"
-    },
-    {
-     "title": "Heating oil costs strain Maine families (WiseVoter)",
-     "url": "https://wisevoter.com/world/us/me/2026/11/28/maine-heating-oil-costs-strain-families"
-    },
-    {
-     "title": "Your winter heating bill depends on one fuel switch (24/7 Wall St.)",
-     "url": "https://247wallst.com/personal-finance/2026/12/03/your-winter-heating-bill-depends-on-one-fuel-switch-oil-jumps-21-to-2115-while-natural-gas-drops-9/"
-    },
-    {
-     "title": "As winter heating season begins, Mass. residents face record high fuel oil costs (WBUR)",
-     "url": "https://www.wbur.org/news/2026/11/02/heating-oil-costs-iran-war-diesel-massachusetts-liheap"
-    }
-   ]
-  },
-  {
-   "id": "holiday-roast-prices",
-   "title": "The Christmas roast now costs more than double the ham",
-   "dek": "Beef is at record prices because the US beef cow herd is the smallest on record. A prime rib dinner for eight now costs about $75 more than ham or turkey, and economists don't expect relief until 2028.",
+   "id": "verizon-old-plan-price-hike",
+   "title": "You stayed on your old phone plan for years, and now that's exactly why your bill is going up",
+   "dek": "From Jan. 7, Verizon is raising prices on 11 retired unlimited plans by $1 or $5 a line each month. A four-line family on the hardest-hit plans pays $240 more a year without changing anything.",
    "category": "Money",
    "region": "US",
    "trend": "worse",
    "scores": {
     "reach": 7,
     "growth": 5,
-    "solvable": 4
+    "solvable": 6
    },
    "keyStat": {
-    "value": "~$127",
-    "label": "for a prime rib Christmas dinner for eight, vs about $52 with ham or turkey"
+    "value": "$240",
+    "label": "extra a year for a four-line family on one of the $5 plans"
    },
-   "whyNow": "Six days before Christmas, this is the weekend people buy the roast. Ground beef averaged a record $7.09 a pound in November, and beef roast prices are up about 30% in a year while advertised ham prices fell about 2%. A three-month plan to bring in cheaper imported beef ended in November with little change at the store.",
-   "frustration": "Prime rib is the one meal some families save for all year. Now the roast alone can cost $75 or more, so you either pay up, buy a smaller one, or break with tradition. Cheaper cuts are also higher than they used to be.",
+   "whyNow": "Verizon's support page confirmed the change in mid-December, after weeks of Reddit posts about vague notice emails, and coverage spread on Dec. 19. The increases hit with the first bill on or after Jan. 7, so customers have about two weeks to check which plan they're on and decide whether to switch. It follows AT&T's $5-a-line rise on retired plans in April.",
+   "frustration": "Customers who kept an older plan because it had the perks they wanted get charged more for staying put, while new plans are pushed as the fix. The notice is easy to miss, the plan names are confusing, and switching can mean losing bundled extras like streaming services. Many only notice when the bill goes up.",
    "voices": [
-    "Some retirees say they can't justify a rib roast anymore and have switched to chicken, turkey or pork.",
-    "A Wyoming butcher expected high prices to push customers to ham, but said they still want prime rib for tradition.",
-    "Shoppers say Aldi's cheaper holiday rib roasts tend to sell out fast."
+    "PhoneArena summed it up as long-time customers being rewarded for loyalty with up to $5 more a line.",
+    "Customers on Reddit spent weeks trying to work out what the vague notice emails actually meant.",
+    "After an earlier round of hikes, one Verizon customer posted on Reddit that they were switching carriers."
    ],
    "stats": [
     {
-     "value": "+79%",
-     "label": "beef roast prices, Oct. 2019 to Oct. 2026, vs +33% for groceries overall",
+     "value": "+$5",
+     "label": "a line per month on 5 retired plans, incl. Get More Unlimited 3.0 and 4.0",
      "src": 0
     },
     {
-     "value": "$12.91",
-     "label": "average advertised rib roast price a pound (USDA, Nov. 27)",
+     "value": "+$1",
+     "label": "a line per month on 6 more, incl. Beyond Unlimited 1.0 and 2.0",
      "src": 0
     },
     {
-     "value": "$7.09",
-     "label": "average price of a pound of ground beef in November",
-     "src": 1
+     "value": "2.25M",
+     "label": "customers Verizon said it lost over three years, largely from earlier price moves",
+     "src": 4
     },
     {
-     "value": "2028",
-     "label": "earliest that economists expect lasting relief",
-     "src": 2
+     "value": "Apr. 2026",
+     "label": "when AT&T added $5 a line to select retired unlimited plans",
+     "src": 3
     }
    ],
    "chart": {
-    "title": "Christmas dinner for eight, by main course (Ohio State estimate)",
+    "title": "Extra cost per year on a $5-a-line plan, by number of lines",
     "unit": "$",
     "rows": [
      {
-      "label": "Rib roast",
-      "value": 127
+      "label": "2 lines",
+      "value": 120
      },
      {
-      "label": "Chuck roast",
-      "value": 74
+      "label": "3 lines",
+      "value": 180
      },
      {
-      "label": "Turkey",
-      "value": 52
+      "label": "4 lines",
+      "value": 240
      },
      {
-      "label": "Ham",
-      "value": 52
+      "label": "5 lines",
+      "value": 300
      }
     ],
-    "src": 0
+    "src": 1
    },
-   "who": "Families who host Christmas dinner, especially those with a beef tradition, and anyone shopping for beef on a fixed budget.",
+   "who": "Long-time Verizon customers on grandfathered unlimited plans, especially families with several lines.",
    "causes": [
-    "The US had 28.45 million beef cows in July, the smallest July count on record.",
-    "Years of drought led ranchers to shrink herds, and rebuilding takes years.",
-    "Keeping heifers for breeding means even fewer cattle reach market in the short run.",
-    "Demand stays strong: Americans eat about 59 pounds of beef a person a year."
+    "Carriers want customers off older plans and onto newer ones.",
+    "Verizon blames rising costs for bundled streaming from partners like Disney and Apple, plus network spending.",
+    "Plan names are confusing, so people don't know they're on a 'legacy' plan.",
+    "Switching carriers feels like a hassle, so most people absorb small increases."
    ],
    "existing": [
     {
-     "name": "Cheaper roasts like chuck or top sirloin",
-     "gap": "Save money, but don't feel like the special meal people wanted."
+     "name": "Carrier notice emails and bill messages",
+     "gap": "Easy to miss and often don't show your own new monthly total."
     },
     {
-     "name": "Store holiday sales",
-     "gap": "Can be big, but you have to catch them, and the cheap roasts sell out."
+     "name": "Plan comparison sites",
+     "gap": "Compare list prices, not what your family pays after perks and discounts."
     },
     {
-     "name": "Warehouse clubs",
-     "gap": "Lower prices per pound, but you need a membership and a big group."
+     "name": "Prepaid and budget carriers",
+     "gap": "Cheaper, but you have to work out which perks you'd lose."
     }
    ],
    "sparks": [
-    "What if an app tracked holiday roast sales near you and alerted you the day a good one starts?",
-    "Could families split one big warehouse roast across two or three households?",
-    "How might a cheaper cut be prepared so it feels just as special as prime rib?"
+    "What if an app read your phone bill each month and flagged any price change, with what switching would actually save?",
+    "Could families see the dollar value of bundled perks to judge whether a plan is still worth it?",
+    "How might customers band together to negotiate before a hike takes effect?"
    ],
    "sources": [
     {
-     "title": "Holiday meat prices shape Christmas dinner budgets (Pennsylvania Ag Connection, Ohio State analysis)",
-     "url": "https://pennsylvaniaagconnection.com/news/holiday-meat-prices-shape-christmas-dinner-budgets"
+     "title": "Legacy plan price adjustments FAQs (Verizon)",
+     "url": "https://www.verizon.com/support/legacy-plan-price-adjustments-faqs/"
     },
     {
-     "title": "Beef prices remain stubbornly high, and experts warn relief could take years (Scripps via WXYZ)",
-     "url": "https://www.wxyz.com/life/money/beef-prices-remain-stubbornly-high-and-experts-warn-relief-could-take-years"
+     "title": "Verizon's price hike could cost some families $240 a year (TheStreet via Yahoo Finance)",
+     "url": "https://finance.yahoo.com/technology/articles/verizons-price-hike-could-cost-150700578.html"
     },
     {
-     "title": "Ground beef topped $7 a pound this year (Fortune)",
-     "url": "https://fortune.com/2026/12/04/beef-prices-record-high-cattle-herd-shortage/"
+     "title": "Verizon is getting ready to ring in the new year with price hikes for long-time subscribers (PhoneArena)",
+     "url": "https://www.phonearena.com/news/verizon-january-2027-price-hikes-long-time-subscribers_id185665"
     },
     {
-     "title": "Switching to prime rib adds about $75 to Christmas dinner for eight, Ohio State study finds (WiseVoter)",
-     "url": "https://wisevoter.com/world/us/oh/columbus/2026/12/10/prime-rib-christmas-dinner-cost-ohio"
+     "title": "Verizon is raising some plans up to $5 a line: 7 ways to stop overpaying (Money Talks News)",
+     "url": "https://www.moneytalksnews.com/verizon-is-raising-some-plans-up-to-a-line-ways-to-stop-overpaying/"
     },
     {
-     "title": "10 Christmas foods retirees stopped buying because of the price (Easy Everyday Recipes)",
-     "url": "https://easyeverydayrecipes.com/10-christmas-foods-retirees-stopped-buying-because-of-the-price/"
+     "title": "Verizon CEO says it's time to stop treating customers this way (TheStreet)",
+     "url": "https://www.thestreet.com/retail/verizon-ceo-says-its-time-to-ditch-price-hikes-and-stop-treating-customers-like-accounts"
+    }
+   ]
+  },
+  {
+   "id": "uk-energy-price-cap",
+   "title": "Your heating bill jumps by a quarter on Jan. 1, right in the coldest weeks of the year",
+   "dek": "Ofgem's price cap rises 26% from Jan. 1, taking a typical British gas-and-electricity bill from £1,723 to £2,166 a year. Researchers now estimate nearly half of households will spend more than a tenth of their income on energy.",
+   "category": "Energy",
+   "region": "UK",
+   "trend": "worse",
+   "scores": {
+    "reach": 9,
+    "growth": 7,
+    "solvable": 5
+   },
+   "keyStat": {
+    "value": "+£443",
+    "label": "a year on a typical dual-fuel bill from Jan. 1 (Ofgem)"
+   },
+   "whyNow": "The new cap takes effect in 12 days, straight after Christmas and at the start of the coldest stretch. A Dec. 17 analysis for the End Fuel Poverty Coalition estimated 14.1 million households will spend more than 10% of their income after housing on energy from January, up from 10.4 million in October. The £100 government payment starts in January, but about 940,000 struggling households in higher council-tax bands may not qualify.",
+   "frustration": "People can't choose not to heat their homes in January, and the cap rises just as the bills from Christmas arrive. Gas goes up a third, so homes that heat with gas take the biggest hit, and the one-off £100 payment covers only a few months of the increase. Many don't know whether a fixed deal would save them money or lock them into a bad price.",
+   "voices": [
+    "Age UK warned the rise lands right after Christmas in the months older people most need heat.",
+    "A University of York researcher said families may cut back on heating, food and other essentials, or sink further into debt.",
+    "Campaigners call it a sixth winter of high energy bills in a row."
+   ],
+   "stats": [
+    {
+     "value": "+26%",
+     "label": "rise in the price cap for Jan.–Mar. 2027",
+     "src": 0
     },
     {
-     "title": "Prime rib still rules Christmas dinner in Sweetwater County (SweetwaterNOW)",
-     "url": "https://www.sweetwaternow.com/prime-rib-still-rules-christmas-dinner-in-sweetwater-county/"
+     "value": "+33% / +19%",
+     "label": "rise in gas / electricity bills under the January cap",
+     "src": 0
     },
     {
-     "title": "Aldi and Wegmans lead major chains on affordable prime rib for 2026 (Capital Digest)",
-     "url": "https://capitaldigest.com/aldi-and-wegmans-lead-major-chains-on-affordable-prime-rib-for-2026/"
+     "value": "14.1M",
+     "label": "households (49%) expected to spend over 10% of income on energy from January",
+     "src": 1
     },
     {
-     "title": "Beef prices soar as American families pay steep prices (FOX 5 New York)",
-     "url": "https://www.fox5ny.com/news/beef-prices-soar-american-families-pay-steep-prices-steaks-burgers-nationwide"
+     "value": "~20M",
+     "label": "households on standard variable tariffs that the cap covers",
+     "src": 0
+    }
+   ],
+   "chart": {
+    "title": "Typical annual energy bill from Jan. 1, by how you pay (£)",
+    "unit": "",
+    "rows": [
+     {
+      "label": "Standard credit",
+      "value": 2328
+     },
+     {
+      "label": "Direct Debit",
+      "value": 2166
+     },
+     {
+      "label": "Prepayment",
+      "value": 2108
+     }
+    ],
+    "src": 2
+   },
+   "who": "Households in England, Scotland and Wales on default tariffs, especially families with children, council tenants, pensioners and anyone heating with gas.",
+   "causes": [
+    "Wholesale gas prices have roughly tripled since the Middle East conflict began, per Ofgem.",
+    "Gas still sets much of the price of electricity.",
+    "The cap is reset every three months, so a wholesale spike reaches bills quickly.",
+    "Many homes are poorly insulated and need more energy to stay warm."
+   ],
+   "existing": [
+    {
+     "name": "£100 government energy payment",
+     "gap": "One-off, and about 940,000 households in higher council-tax bands may not get it."
+    },
+    {
+     "name": "Fixed tariffs",
+     "gap": "Protect you from the cap, but it's hard to tell whether a fix will beat future prices."
+    },
+    {
+     "name": "Supplier hardship support",
+     "gap": "Ofgem says suppliers must help, but people have to know to ask and often wait on hold."
+    }
+   ],
+   "sparks": [
+    "What if a tool read your smart meter and told you, in pounds, whether fixing now beats the cap for your home?",
+    "Could neighbors pool demand to buy insulation or heat pumps at a group price before next winter?",
+    "How might people find out, in one place, every grant and payment they qualify for before the bill arrives?"
+   ],
+   "sources": [
+    {
+     "title": "Energy price cap to rise by 26% from January 2027 (Ofgem)",
+     "url": "https://www.ofgem.gov.uk/press-release/energy-price-cap-rise-26-january-2027"
+    },
+    {
+     "title": "'Sixth winter of high energy bills': millions of UK households face growing energy crisis (IBTimes Singapore)",
+     "url": "https://www.ibtimes.sg/A000POy"
+    },
+    {
+     "title": "The £2,166 headline fits only one way of paying (Selectra)",
+     "url": "https://selectra.co.uk/energy/news/price-cap-payment-method-january-2027-rise"
+    },
+    {
+     "title": "Households face 'nightmare before Christmas' as energy bills to soar 26% (AOL)",
+     "url": "https://www.aol.co.uk/articles/households-face-nightmare-christmas-energy-115301000.html"
+    }
+   ]
+  },
+  {
+   "id": "css-profile-outage",
+   "title": "The college aid form you need has been offline for weeks, and nobody can say when it's back",
+   "dek": "The CSS Profile, which many private colleges require for their own aid, went down after a cyberattack on Nov. 27. College Board now says it should reopen around Jan. 15 with fees waived, but families with January deadlines are still stuck waiting, and anyone who hadn't submitted must start over.",
+   "category": "School",
+   "region": "US",
+   "trend": "better",
+   "scores": {
+    "reach": 6,
+    "growth": 6,
+    "solvable": 6
+   },
+   "keyStat": {
+    "value": "$14B+",
+    "label": "a year in college aid handed out using the form"
+   },
+   "whyNow": "On Friday, Dec. 18, College Board finally posted a relaunch plan: forms submitted by Nov. 22 should reach colleges around Jan. 4, the Profile should reopen on a new platform by about Jan. 15, and new applications should start reaching colleges on Jan. 19. It will waive all student fees through the end of this aid cycle. Anyone who started but didn't submit has to begin a new application, and colleges are pushing back their own deadlines one by one.",
+   "frustration": "You can't submit the form, you can't upload your documents, and the college's website still lists the old deadline. Families have to email every school one by one to ask what to do, save proof of the outage, and hope a late form doesn't mean a smaller or later aid offer.",
+   "voices": [
+    "Families worry most about not knowing whether a late form will cost them money.",
+    "Some parents who uploaded tax returns want to know whether those were exposed; College Board hasn't confirmed any financial data was taken.",
+    "Counselors say students have to ask each college separately, because there is no blanket extension."
+   ],
+   "stats": [
+    {
+     "value": "~300",
+     "label": "colleges use the CSS Profile to hand out aid",
+     "src": 1
+    },
+    {
+     "value": "~Jan. 15",
+     "label": "when College Board expects the form to reopen on a new platform",
+     "src": 10
+    },
+    {
+     "value": "Jan. 27",
+     "label": "Harvey Mudd's extended ED II aid deadline, one of many schools moving dates",
+     "src": 11
+    },
+    {
+     "value": "~7M",
+     "label": "students a year served by College Board overall (not the number affected)",
+     "src": 1
+    }
+   ],
+   "chart": null,
+   "who": "High-school seniors applying to private and selective colleges, especially early-decision applicants and families who can't commit without an aid offer.",
+   "causes": [
+    "Hundreds of colleges depend on one form run by one organization.",
+    "Each college sets its own deadline, so there is no single extension.",
+    "Most colleges have no ready backup form for collecting the same information.",
+    "The document upload service went down at the same time."
+   ],
+   "existing": [
+    {
+     "name": "FAFSA",
+     "gap": "Still works, but it covers federal aid and doesn't replace the CSS Profile."
+    },
+    {
+     "name": "Emailing each aid office",
+     "gap": "The best option now, but slow and different for every school."
+    },
+    {
+     "name": "College Board status page",
+     "gap": "Gives updates, not firm dates."
+    }
+   ],
+   "sparks": [
+    "What if one page tracked every college's current aid deadline and outage policy?",
+    "Could a student fill in their family's finances once and export it to any college's form?",
+    "How might a school counselor send one verified 'this student is affected' note to every college at once?"
+   ],
+   "sources": [
+    {
+     "title": "You can make a College Board account again, but the CSS Profile is still down (The College Investor)",
+     "url": "https://thecollegeinvestor.com/94429/college-board-accounts-back-css-profile-still-down/"
+    },
+    {
+     "title": "CSS Profile outage leaves college applicants waiting (Latin Times)",
+     "url": "https://www.latintimes.com/css-profile-outage-colleges-flexibility-financial-aid-602067"
+    },
+    {
+     "title": "The CSS Profile is still down, and restoring it could take weeks (Link for Counselors)",
+     "url": "https://www.linkforcounselors.com/the-css-profile-is-still-down-and-restoring-it-could-take-weeks/"
+    },
+    {
+     "title": "College Board CSS Profile hack: what to do right now (College Help Guide)",
+     "url": "https://www.collegehelpguide.com/blog/college-board-css-profile-hack-december-2026/"
+    },
+    {
+     "title": "Some students still can't apply for college financial aid (CNBC)",
+     "url": "https://www.cnbc.com/amp/2026/12/09/css-profile-outage-financial-aid.html"
+    },
+    {
+     "title": "When will CSS Profile be back up? Status and college notes (Navigating High School)",
+     "url": "https://navigatinghighschool.com/css-profile-down-college-board-breach/"
+    },
+    {
+     "title": "CSS Profile still down: what colleges say about aid deadlines (AceMyHomework)",
+     "url": "https://acemyhomework.com/news/css-profile-down"
+    },
+    {
+     "title": "College Board data breach: accounts, SAT scores and CSS Profile (IvyStrides)",
+     "url": "https://www.ivystrides.com/blog/college-board-data-breach/"
+    },
+    {
+     "title": "Early Decision II gets three weeks of thought. It deserves the same test as ED I. (Higher Ed Insights)",
+     "url": "https://higheredinsights.substack.com/p/early-decision-ii-gets-three-weeks"
+    },
+    {
+     "title": "What the College Board breach means for your CSS Profile (Fastweb)",
+     "url": "https://www.fastweb.com/student-news/articles/what-the-college-board-breach-means-for-your-css-profile"
+    },
+    {
+     "title": "College Board security incident updates: CSS Profile relaunch plan (Dec. 18)",
+     "url": "https://newsroom.collegeboard.org/securityupdate"
+    },
+    {
+     "title": "CSS Profile and IDOC update: Early Decision II financial aid deadline extended (Harvey Mudd)",
+     "url": "https://www.hmc.edu/admission/2026/12/18/early-decision-ii-financial-aid-deadline-extension/"
     }
    ]
   },
@@ -1456,7 +1538,7 @@
     "value": "30%",
     "label": "of US adults have had a package stolen, up from 24%"
    },
-   "whyNow": "The last wave of Christmas deliveries lands this week, and the average adult expects 28 packages between October and December. Security.org estimates 47.7 million Americans had a package stolen in the past year, nearly 29% more victims than the year before, and recent arrests in Georgia and Colorado came from decoy-package stings.",
+   "whyNow": "Christmas is five days away and the last wave of gift deliveries lands now; the average adult expects 28 packages between October and December. Security.org estimates 47.7 million Americans had a package stolen in the past year, nearly 29% more victims than the year before, and recent arrests in Georgia and Colorado came from decoy-package stings.",
    "frustration": "Packages sit on the doorstep for hours while people are at work or school. A doorbell camera records the theft but doesn't stop it, and getting a replacement means long calls with the retailer, often too late for the gift.",
    "voices": [
     "Victims say their video doorbell caught the thief clearly, and it changed nothing.",
@@ -1589,121 +1671,6 @@
     {
      "title": "Carriers publish final Christmas posting dates (Particle)",
      "url": "https://particle.news/story/carriers-publish-final-christmas-posting-dates-as-royal-mail-warns-of-local-delays"
-    }
-   ]
-  },
-  {
-   "id": "css-profile-outage",
-   "title": "The college aid form you need has been offline for weeks, and nobody can say when it's back",
-   "dek": "The CSS Profile, which many private colleges require for their own aid, went down after a cyberattack on Nov. 27. As of the latest update, on Tuesday, it was still offline, and each college is making up its own deadline rules.",
-   "category": "School",
-   "region": "US",
-   "trend": "steady",
-   "scores": {
-    "reach": 6,
-    "growth": 6,
-    "solvable": 6
-   },
-   "keyStat": {
-    "value": "$14B+",
-    "label": "a year in college aid handed out using the form"
-   },
-   "whyNow": "Three weeks offline and counting: as of Dec. 17, both the CSS Profile and its IDOC document service were still down, with no return date. Families are now deciding on Early Decision II applications, which bind them to a school, without being able to file the aid form, and many ED II and regular aid deadlines fall in January. Guides now tell families to file the FAFSA, keep screenshots of the outage and email each aid office.",
-   "frustration": "You can't submit the form, you can't upload your documents, and the college's website still lists the old deadline. Families have to email every school one by one to ask what to do, save proof of the outage, and hope a late form doesn't mean a smaller or later aid offer.",
-   "voices": [
-    "Families worry most about not knowing whether a late form will cost them money.",
-    "Some parents who uploaded tax returns want to know whether those were exposed; College Board hasn't confirmed any financial data was taken.",
-    "Counselors say students have to ask each college separately, because there is no blanket extension."
-   ],
-   "stats": [
-    {
-     "value": "~300",
-     "label": "colleges use the CSS Profile to hand out aid",
-     "src": 1
-    },
-    {
-     "value": "Nov. 27",
-     "label": "the day the form went offline",
-     "src": 0
-    },
-    {
-     "value": "4 of 10",
-     "label": "colleges tracked by one guide had extended or relaxed an early deadline",
-     "src": 5
-    },
-    {
-     "value": "~7M",
-     "label": "students a year served by College Board overall (not the number affected)",
-     "src": 1
-    }
-   ],
-   "chart": null,
-   "who": "High-school seniors applying to private and selective colleges, especially early-decision applicants and families who can't commit without an aid offer.",
-   "causes": [
-    "Hundreds of colleges depend on one form run by one organization.",
-    "Each college sets its own deadline, so there is no single extension.",
-    "Most colleges have no ready backup form for collecting the same information.",
-    "The document upload service went down at the same time."
-   ],
-   "existing": [
-    {
-     "name": "FAFSA",
-     "gap": "Still works, but it covers federal aid and doesn't replace the CSS Profile."
-    },
-    {
-     "name": "Emailing each aid office",
-     "gap": "The best option now, but slow and different for every school."
-    },
-    {
-     "name": "College Board status page",
-     "gap": "Gives updates, not firm dates."
-    }
-   ],
-   "sparks": [
-    "What if one page tracked every college's current aid deadline and outage policy?",
-    "Could a student fill in their family's finances once and export it to any college's form?",
-    "How might a school counselor send one verified 'this student is affected' note to every college at once?"
-   ],
-   "sources": [
-    {
-     "title": "You can make a College Board account again, but the CSS Profile is still down (The College Investor)",
-     "url": "https://thecollegeinvestor.com/94429/college-board-accounts-back-css-profile-still-down/"
-    },
-    {
-     "title": "CSS Profile outage leaves college applicants waiting (Latin Times)",
-     "url": "https://www.latintimes.com/css-profile-outage-colleges-flexibility-financial-aid-602067"
-    },
-    {
-     "title": "The CSS Profile is still down, and restoring it could take weeks (Link for Counselors)",
-     "url": "https://www.linkforcounselors.com/the-css-profile-is-still-down-and-restoring-it-could-take-weeks/"
-    },
-    {
-     "title": "College Board CSS Profile hack: what to do right now (College Help Guide)",
-     "url": "https://www.collegehelpguide.com/blog/college-board-css-profile-hack-december-2026/"
-    },
-    {
-     "title": "Some students still can't apply for college financial aid (CNBC)",
-     "url": "https://www.cnbc.com/amp/2026/12/09/css-profile-outage-financial-aid.html"
-    },
-    {
-     "title": "When will CSS Profile be back up? Status and college notes (Navigating High School)",
-     "url": "https://navigatinghighschool.com/css-profile-down-college-board-breach/"
-    },
-    {
-     "title": "CSS Profile still down: what colleges say about aid deadlines (AceMyHomework)",
-     "url": "https://acemyhomework.com/news/css-profile-down"
-    },
-    {
-     "title": "College Board data breach: accounts, SAT scores and CSS Profile (IvyStrides)",
-     "url": "https://www.ivystrides.com/blog/college-board-data-breach/"
-    },
-    {
-     "title": "Early Decision II gets three weeks of thought. It deserves the same test as ED I. (Higher Ed Insights)",
-     "url": "https://higheredinsights.substack.com/p/early-decision-ii-gets-three-weeks"
-    },
-    {
-     "title": "What the College Board breach means for your CSS Profile (Fastweb)",
-     "url": "https://www.fastweb.com/student-news/articles/what-the-college-board-breach-means-for-your-css-profile"
     }
    ]
   },
@@ -1860,7 +1827,7 @@
     "value": "50%",
     "label": "of US students worry about being falsely accused of using AI to cheat (RAND survey, 2025)"
    },
-   "whyNow": "Fall grades are being finalized this week at many colleges, so flags raised on end-of-term papers are turning into course grades and appeals. A Dec. 15 report found peer reviewers now run research articles through a detector too; its maker claims one false positive in 10,000 but admits it is less accurate on short text.",
+   "whyNow": "Fall grades are being finalized at many colleges, so flags raised on end-of-term papers are turning into course grades and appeals right before the break. A Dec. 15 report found peer reviewers now run research articles through a detector too; its maker claims one false positive in 10,000 but admits it is less accurate on short text.",
    "frustration": "There's no easy way to prove you didn't use something. A percentage on a screen can outweigh your word, and the student may never see how it was reached. Some students now save every draft, or worry that writing too well will look suspicious.",
    "voices": [
     "A Long Beach student says a 57% AI score cost them half the marks on an essay they wrote themselves.",
@@ -1961,7 +1928,7 @@
     "value": "54%",
     "label": "abandoned an online cart in the past year because they weren't sure it would arrive when needed"
    },
-   "whyNow": "This is the last week of Christmas deliveries. USPS's last recommended dates were Dec. 18 for Priority Mail and Dec. 19 for Priority Mail Express, so whatever is still in transit now depends on a delivery estimate people say they only half trust.",
+   "whyNow": "Christmas is five days away and USPS's last recommended ship dates (Dec. 18 for Priority Mail, Dec. 19 for Priority Mail Express) are behind us, so whatever is still in transit depends on a delivery estimate people say they only half trust. The storm forecast for Dec. 22–24 adds another reason for estimates to slip.",
    "frustration": "You check the tracking page several times a day, the estimate slips by a day, and you can't tell whether to wait or go buy a backup in a store. Most people would rather have a date they can rely on than a fast one, but checkout pages rarely say how sure the estimate is.",
    "voices": [
     "Shoppers say they'd pay a bit more for a date they can count on rather than a faster guess.",
@@ -2051,313 +2018,6 @@
     {
      "title": "75% of Americans say holiday delivery delays dampen the season (Plus One Robotics via Supply Chain Dive)",
      "url": "https://www.supplychaindive.com/press-release/20241217-plus-one-robotics-survey-75-of-americans-say-delivery-delays-dampen-holid-1"
-    }
-   ]
-  },
-  {
-   "id": "gift-picking-stress",
-   "title": "You have no idea what to get someone, and the deadline keeps getting closer",
-   "dek": "Most people feel anxious, guilty or overwhelmed choosing gifts, and many say it stresses them more than work or travel.",
-   "category": "Shopping",
-   "region": "US",
-   "trend": "steady",
-   "scores": {
-    "reach": 9,
-    "growth": 4,
-    "solvable": 7
-   },
-   "keyStat": {
-    "value": "77%",
-    "label": "feel at least one negative emotion while shopping for gifts"
-   },
-   "whyNow": "Six days to go. USPS's last recommended dates for Priority Mail (Dec. 18) and Priority Mail Express (Dec. 19) are behind us, so any gift still missing now has to come from a store.",
-   "frustration": "You scroll endless gift guides that are really ads, ask the person and get 'I don't need anything', then second-guess every idea. Budget adds guilt either way, and the clock makes it worse until you settle for something generic.",
-   "voices": [
-    "Shoppers admit they second-guess a gift long after buying it.",
-    "Many say they feel guilty either way: for spending too much or too little.",
-    "Nearly half say picking gifts stresses them more than arguing with family or friends."
-   ],
-   "stats": [
-    {
-     "value": "39%",
-     "label": "feel anxious about finding the 'right' gift (48% of Gen Z)",
-     "src": 0
-    },
-    {
-     "value": "78%",
-     "label": "say gift shopping is more stressful than work responsibilities",
-     "src": 0
-    },
-    {
-     "value": "63%",
-     "label": "say gifts cause them the most holiday stress, vs 23% for travel",
-     "src": 1
-    },
-    {
-     "value": "65%",
-     "label": "say it's nearly impossible to know how much to 'safely' spend",
-     "src": 2
-    }
-   ],
-   "chart": {
-    "title": "Anxious about finding the 'right' gift, by generation (%)",
-    "unit": "%",
-    "rows": [
-     {
-      "label": "Gen Z",
-      "value": 48
-     },
-     {
-      "label": "Millennials",
-      "value": 43
-     },
-     {
-      "label": "Gen X",
-      "value": 40
-     },
-     {
-      "label": "Boomers",
-      "value": 30
-     }
-    ],
-    "src": 0
-   },
-   "who": "Nearly everyone who gives gifts, especially parents of young kids, Gen Z and anyone buying for in-laws, coworkers or people they don't know well.",
-   "causes": [
-    "People rarely share what they actually want.",
-    "Gift guides are mostly paid placements, not personal advice.",
-    "Pressure to spend the 'right' amount adds guilt.",
-    "Shipping deadlines compress the decision into a few days."
-   ],
-   "existing": [
-    {
-     "name": "Wish lists and registries",
-     "gap": "Most people never make one outside weddings and babies."
-    },
-    {
-     "name": "Gift guides and AI suggestions",
-     "gap": "Generic, and often sponsored."
-    },
-    {
-     "name": "Gift cards",
-     "gap": "Feel impersonal and often go unused."
-    }
-   ],
-   "sparks": [
-    "What if friends could quietly drop gift hints for each other all year in one shared list?",
-    "Could a tool turn a few details about someone into three specific, in-budget ideas you can still get in time?",
-    "How might group gifts be organized so nobody has to chase money or decide alone?"
-   ],
-   "sources": [
-    {
-     "title": "Gifting anxiety report (Mixbook / YouGov)",
-     "url": "https://www.mixbook.com/inspiration/gifting-anxiety-report"
-    },
-    {
-     "title": "Survey: holiday shopping begins early for large number of consumers (Chain Store Age, citing Oobit)",
-     "url": "https://chainstoreage.com/survey-holiday-shopping-begins-early-large-number-consumers"
-    },
-    {
-     "title": "Nearly 1 in 3 expect to slip into debt this holiday season (Talker Research)",
-     "url": "https://talkerresearch.com/nearly-1-in-3-expect-to-slip-into-debt-this-holiday-season/"
-    },
-    {
-     "title": "Survey: 1 in 5 Americans feel overwhelmed by holiday season (Newsminimalist, citing NY Post/Talker Research)",
-     "url": "https://www.newsminimalist.com/articles/survey-1-in-5-americans-feel-overwhelmed-by-holiday-season-a22b9c0b"
-    },
-    {
-     "title": "USPS, UPS and FedEx 2026 holiday shipping deadlines (Today)",
-     "url": "https://www.today.com/shop/holiday-shipping-deadlines-2026-rcna614497"
-    },
-    {
-     "title": "Carriers publish final Christmas posting dates (Particle)",
-     "url": "https://particle.news/story/carriers-publish-final-christmas-posting-dates-as-royal-mail-warns-of-local-delays"
-    }
-   ]
-  },
-  {
-   "id": "family-visit-sleep",
-   "title": "You go home for the holidays and sleep on an air mattress",
-   "dek": "More than a third of people who stay with relatives over the holidays don't get a real bed, and about a third sleep worse than usual. Over half admit to making an excuse to leave early.",
-   "category": "Home",
-   "region": "US",
-   "trend": "steady",
-   "scores": {
-    "reach": 7,
-    "growth": 3,
-    "solvable": 7
-   },
-   "keyStat": {
-    "value": "36%",
-    "label": "of people who stay with relatives sleep somewhere other than a bed (2025)"
-   },
-   "whyNow": "AAA expects the holiday rush to start on Wednesday, Dec. 23, four days away. In an October survey, six in ten people who celebrate said they don't get enough sleep during the holidays.",
-   "frustration": "The sofa is too short, the air mattress is flat by 3 a.m. and someone is up making coffee at six. You don't want to seem ungrateful, so you say you slept fine. The host is worn out too, and nobody brings it up.",
-   "voices": [
-    "Guests say they need time alone within a day of arriving.",
-    "Many hosts say having people to stay is exhausting.",
-    "Some hosts admit they'd enjoy the season more if guests slept somewhere else."
-   ],
-   "stats": [
-    {
-     "value": "32%",
-     "label": "sleep worse than usual when staying with relatives",
-     "src": 0
-    },
-    {
-     "value": "53%",
-     "label": "have made an excuse to cut a visit short",
-     "src": 0
-    },
-    {
-     "value": "63%",
-     "label": "of hosts say hosting is exhausting",
-     "src": 0
-    },
-    {
-     "value": "~8 days",
-     "label": "average time people say it takes to recover from lost holiday sleep",
-     "src": 1
-    }
-   ],
-   "chart": {
-    "title": "Holiday guests who stay with relatives (US, 2025, %)",
-    "unit": "%",
-    "rows": [
-     {
-      "label": "Made excuses to leave early",
-      "value": 53
-     },
-     {
-      "label": "Need time alone within 24 hours",
-      "value": 38
-     },
-     {
-      "label": "Don't sleep in a bed",
-      "value": 36
-     },
-     {
-      "label": "Sleep worse than usual",
-      "value": 32
-     }
-    ],
-    "src": 0
-   },
-   "who": "People traveling to see family, and the hosts making room for them. The guest figures come from a small group of 333 people in a hotel company's survey, so treat them as a rough guide.",
-   "causes": [
-    "Most homes don't have a spare bed for every guest.",
-    "Late nights, noise and unfamiliar rooms all cut into sleep.",
-    "It feels rude to complain or to book a hotel.",
-    "Guests and hosts rarely talk about it beforehand."
-   ],
-   "existing": [
-    {
-     "name": "Air mattresses and sofa beds",
-     "gap": "Cheap and easy to store, but often uncomfortable or leaky."
-    },
-    {
-     "name": "A nearby hotel",
-     "gap": "Good sleep, but costs more this year and can hurt feelings."
-    },
-    {
-     "name": "Earplugs and eye masks",
-     "gap": "Help with noise and light, not a bad bed."
-    }
-   ],
-   "sparks": [
-    "What if neighbors who are away could lend or rent you a proper spare bed for a few nights?",
-    "Could a short checklist help hosts make any sofa sleepable?",
-    "How might families agree on quiet hours without it being awkward?"
-   ],
-   "sources": [
-    {
-     "title": "Half of Americans make excuses to cut holiday family visits short (Hilton / Morning Consult, Nov. 2025)",
-     "url": "https://stories.hilton.com/releases/half-of-americans-make-excuses-to-cut-holiday-family-visits-short"
-    },
-    {
-     "title": "Survey of 2,000 adults: 63% say 2026 has left them exhausted (GSM News, Talker Research)",
-     "url": "https://gsmglobalnews.com/article/d20261117-sub2906-sleepexhaust1.html"
-    },
-    {
-     "title": "Nearly 121.5 million Americans expected to travel for year-end holidays (AAA via Hotel Online)",
-     "url": "https://www.hotel-online.com/news/nearly-1215-million-americans-expected-to-travel-for-year-end-holidays"
-    }
-   ]
-  },
-  {
-   "id": "politics-at-the-table",
-   "title": "Someone brings up politics at dinner, and the whole table goes tense",
-   "dek": "Most Americans who celebrated Thanksgiving expected politics to come up, and most dreaded it. Christmas brings the same relatives back to the same table.",
-   "category": "Home",
-   "region": "US",
-   "trend": "steady",
-   "scores": {
-    "reach": 7,
-    "growth": 4,
-    "solvable": 4
-   },
-   "keyStat": {
-    "value": "58%",
-    "label": "dread having to talk politics at the holiday table, up from 42% in 2022"
-   },
-   "whyNow": "Christmas dinner is six days away, the first big family gathering since Thanksgiving. Polls taken before Thanksgiving found most people expected the subject to come up even though few wanted it to.",
-   "frustration": "You want a nice meal, and one comment turns the table into a debate. Some people go quiet, some leave the room, and some spend the whole day bracing for it. Changing the subject without looking rude is hard.",
-   "voices": [
-    "Many people say they'd rather leave politics off the table entirely.",
-    "Some say the worry about an argument is worse than the argument itself.",
-    "Others say how it goes depends entirely on who is coming to dinner."
-   ],
-   "stats": [
-    {
-     "value": "60%",
-     "label": "expected politics to come up at Thanksgiving dinner",
-     "src": 0
-    },
-    {
-     "value": "27%",
-     "label": "said it was very likely to come up",
-     "src": 0
-    },
-    {
-     "value": "12%",
-     "label": "actually expected an argument over politics",
-     "src": 1
-    }
-   ],
-   "chart": null,
-   "who": "Anyone heading to a mixed family gathering, especially hosts trying to keep the peace and younger adults visiting older relatives.",
-   "causes": [
-    "Families often hold very different views and see each other only on holidays.",
-    "A recent election and constant news keep politics on people's minds.",
-    "There are no shared ground rules, so one person can set the tone for everyone."
-   ],
-   "existing": [
-    {
-     "name": "\"No politics\" house rules",
-     "gap": "Work only if everyone agrees to them beforehand."
-    },
-    {
-     "name": "Conversation-starter cards and games",
-     "gap": "Helpful, but can feel forced once a debate has started."
-    }
-   ],
-   "sparks": [
-    "What if a dinner game gave everyone easy, fun topics to fall back on?",
-    "Could a host send a light-hearted \"house rules\" note before the visit?",
-    "How might people learn one simple, kind line to steer a conversation elsewhere?"
-   ],
-   "sources": [
-    {
-     "title": "Thanksgiving conversation, November 2026 (Marist Poll)",
-     "url": "https://maristpoll.marist.edu/polls/thanksgiving-conversation-november-2026/"
-    },
-    {
-     "title": "Most Americans don't think politics will be on the Thanksgiving menu (Axios, YouGov poll)",
-     "url": "https://www.axios.com/2026/11/25/thanksgiving-politics-polling"
-    },
-    {
-     "title": "Before you argue about politics at Thanksgiving, read this (Election Central)",
-     "url": "https://www.uspresidentialelectionnews.com/2026/11/before-you-argue-about-politics-at-thanksgiving-read-this/"
     }
    ]
   },
@@ -2487,6 +2147,293 @@
    ]
   },
   {
+   "id": "family-tech-support",
+   "title": "You go home for the holidays and end up as the whole family's tech support",
+   "dek": "Most adults help their parents with technology, and holiday visits are when the backlog of 'can you just…' requests lands. Half of holiday helpers spend an hour to four hours or more fixing family devices.",
+   "category": "Tech",
+   "region": "Global",
+   "trend": "steady",
+   "scores": {
+    "reach": 8,
+    "growth": 4,
+    "solvable": 7
+   },
+   "keyStat": {
+    "value": "80%",
+    "label": "of adults surveyed help their parents with tech (ExpressVPN, 2024)"
+   },
+   "whyNow": "The holiday rush starts Wednesday, and in one small survey nearly 8 in 10 grandparents said they expect help with technology over the holidays, many with questions saved up. Tech gifts opened on Christmas morning add setup jobs on top: almost a third of people in one survey have relatives who don't use tech gifts because they don't know how.",
+   "frustration": "The visit meant for family turns into hours of password resets, software updates, printer fixes and setting up new gadgets, often the same problems as last year. Explaining things to a parent can be awkward, nothing gets written down, and when you leave the problems come back by phone.",
+   "voices": [
+    "Grown children describe a steady stream of 'can you just…' requests the moment they walk in the door.",
+    "Grandparents say they keep a list of tech questions ready for when the family visits.",
+    "Some younger adults avoid buying tech gifts for parents because they know they'll have to set them up."
+   ],
+   "stats": [
+    {
+     "value": "90% / 80%",
+     "label": "of millennials / Gen Xers who've served as holiday tech support (2017 survey)",
+     "src": 0
+    },
+    {
+     "value": "1–4+ hrs",
+     "label": "spent helping family with devices, for half of holiday helpers",
+     "src": 0
+    },
+    {
+     "value": "47%",
+     "label": "of tech-savvy millennials avoid tech gifts for parents because they can't set them up (2019)",
+     "src": 1
+    },
+    {
+     "value": "79%",
+     "label": "of grandparents in a small holiday survey expected tech help from family",
+     "src": 3
+    }
+   ],
+   "chart": {
+    "title": "Have served as the family's tech support over the holidays (Asurion, %)",
+    "unit": "%",
+    "rows": [
+     {
+      "label": "Millennials",
+      "value": 90
+     },
+     {
+      "label": "Gen X",
+      "value": 80
+     }
+    ],
+    "src": 0
+   },
+   "who": "Adult children and grandchildren who visit family over the holidays, and older relatives who rely on them for help.",
+   "causes": [
+    "Devices, apps and passwords keep changing with every update.",
+    "Official tech support feels intimidating or means long waits on hold.",
+    "Problems pile up between visits, so they all land at once.",
+    "Fixes are rarely written down, so the same issues repeat."
+   ],
+   "existing": [
+    {
+     "name": "Paid tech support services",
+     "gap": "Cost money, and older relatives often trust family more than a stranger."
+    },
+    {
+     "name": "Remote screen-sharing apps",
+     "gap": "Have to be set up in advance and can confuse the person being helped."
+    },
+    {
+     "name": "Simplified phones and tablets",
+     "gap": "Help some, but many parents want the same devices everyone else has."
+    }
+   ],
+   "sparks": [
+    "What if a family app kept a shared, plain-language 'how to' list for each relative's devices, written during the visit?",
+    "Could a pre-visit checklist catch updates, backups and password resets before the holidays?",
+    "How might new tech gifts come set up and ready for the person receiving them?"
+   ],
+   "sources": [
+    {
+     "title": "Giving a tech gift this holiday season? Be prepared to be the tech help (Asurion)",
+     "url": "https://www.asurion.com/about/press-releases/giving-a-tech-gift-this-holiday-season-be-prepared-to-be-the-tech-help-especially-if-youre-a-millennial/"
+    },
+    {
+     "title": "Young people fear becoming their parents' Christmas tech consultants (Kaspersky)",
+     "url": "https://www.kaspersky.co.uk/about/press-releases/young-people-fear-becoming-their-parents-christmas-tech-consultants"
+    },
+    {
+     "title": "Survey: 80% of adults help their parents with tech (ExpressVPN)",
+     "url": "https://www.expressvpn.com/blog/parents-tech-guide/"
+    },
+    {
+     "title": "Grandparents and holiday tech help survey (Verizon)",
+     "url": "https://verizon.com/about/node/640261"
+    }
+   ]
+  },
+  {
+   "id": "car-battery-dies-cold",
+   "title": "It's freezing, you're late, and the car won't start because the battery died overnight",
+   "dek": "Cold slows the chemistry inside a car battery: at 0°F it loses about 60% of its power while the engine needs about twice as much to start. Dead batteries are the top reason drivers call for help in cold snaps.",
+   "category": "Transport",
+   "region": "US",
+   "trend": "steady",
+   "scores": {
+    "reach": 7,
+    "growth": 3,
+    "solvable": 7
+   },
+   "keyStat": {
+    "value": "43%",
+    "label": "of nearly 3,000 AAA roadside calls on one cold Saturday were dead batteries"
+   },
+   "whyNow": "The Christmas-week storm crossing the country from Dec. 22 brings snow to the Plains and Upper Midwest, then high winds and lake-effect snow on Christmas Day, just as AAA expects about 9 in 10 holiday travelers to go by car. The first hard freeze of a trip is when weak batteries finally give out, often far from home.",
+   "frustration": "There's usually no warning: the car started fine yesterday, and on the coldest morning it just clicks. You're stuck waiting in the cold for a jump or a tow, often on the busiest days when roadside services are swamped, and many people don't know their battery's age until it fails.",
+   "voices": [
+    "An AAA spokesperson said calls go through the roof on bitter mornings, mostly for dead batteries.",
+    "Drivers describe a car that started the day before and then wouldn't turn over on the first frigid morning.",
+    "AAA says batteries two or three years old should be expected to struggle and get tested."
+   ],
+   "stats": [
+    {
+     "value": "~60%",
+     "label": "of a battery's power lost at 0°F, while starting takes about twice as much",
+     "src": 0
+    },
+    {
+     "value": "30–35%",
+     "label": "of battery power lost at 32°F",
+     "src": 0
+    },
+    {
+     "value": "+30%",
+     "label": "jump in AAA calls one Tuesday after a winter storm, vs the week before",
+     "src": 0
+    },
+    {
+     "value": "#1",
+     "label": "reason drivers call for help during cold snaps: dead batteries",
+     "src": 1
+    }
+   ],
+   "chart": {
+    "title": "Battery power lost as temperatures drop (AAA, %)",
+    "unit": "%",
+    "rows": [
+     {
+      "label": "32°F",
+      "value": 35
+     },
+     {
+      "label": "0°F",
+      "value": 60
+     }
+    ],
+    "src": 0
+   },
+   "who": "Drivers in cold-weather states, especially with batteries over three years old, and holiday travelers parked outside overnight.",
+   "causes": [
+    "Cold slows the chemical reaction that makes a battery work.",
+    "Summer heat quietly damages batteries, and the first deep freeze finishes them off.",
+    "Short trips in winter don't fully recharge the battery.",
+    "Most people never test a battery until it fails."
+   ],
+   "existing": [
+    {
+     "name": "Free battery tests at auto shops",
+     "gap": "Only help if you think to go before the cold arrives."
+    },
+    {
+     "name": "Portable jump starters",
+     "gap": "Have to be bought, charged and kept in the car ahead of time."
+    },
+    {
+     "name": "Roadside assistance",
+     "gap": "Wait times balloon on exactly the cold mornings everyone needs it."
+    }
+   ],
+   "sparks": [
+    "What if your car or phone warned you the night before a freeze that your battery might not start in the morning?",
+    "Could neighbors on the same street share jump starters through a simple app on cold mornings?",
+    "How might battery age and health show up as clearly as the fuel gauge?"
+   ],
+   "sources": [
+    {
+     "title": "AAA urges drivers to stay prepared after winter storm (Spectrum News)",
+     "url": "https://spectrumnews1.com/oh/toledo/news/2026/01/30/aaa-urges-drivers-to-stay-prepared-after-winter-storm-"
+    },
+    {
+     "title": "Pittsburgh's cold snap sends AAA calls about dead car batteries 'through the roof' (CBS News)",
+     "url": "https://www.cbsnews.com/pittsburgh/news/dead-car-batteries-cold-pittsburgh"
+    },
+    {
+     "title": "Winter weather holiday travel forecast: where the Christmas week storm could slow trips (Nacionale)",
+     "url": "https://www.nacionale.com/en/articles/will-christmas-week-storm-delay-flights-holiday-travel-best-days-to-travel-december-2026"
+    },
+    {
+     "title": "More than 120 million Americans to travel over year-end holidays (KCTV5)",
+     "url": "https://www.kctv5.com/2026/12/09/more-than-120-million-americans-travel-over-year-end-holidays/"
+    }
+   ]
+  },
+  {
+   "id": "politics-at-the-table",
+   "title": "Someone brings up politics at dinner, and the whole table goes tense",
+   "dek": "Most Americans who celebrated Thanksgiving expected politics to come up, and most dreaded it. Christmas brings the same relatives back to the same table.",
+   "category": "Home",
+   "region": "US",
+   "trend": "steady",
+   "scores": {
+    "reach": 7,
+    "growth": 4,
+    "solvable": 4
+   },
+   "keyStat": {
+    "value": "58%",
+    "label": "dread having to talk politics at the holiday table, up from 42% in 2022"
+   },
+   "whyNow": "Christmas dinner is five days away, the first big family gathering since Thanksgiving. Polls taken before Thanksgiving found most people expected the subject to come up even though few wanted it to.",
+   "frustration": "You want a nice meal, and one comment turns the table into a debate. Some people go quiet, some leave the room, and some spend the whole day bracing for it. Changing the subject without looking rude is hard.",
+   "voices": [
+    "Many people say they'd rather leave politics off the table entirely.",
+    "Some say the worry about an argument is worse than the argument itself.",
+    "Others say how it goes depends entirely on who is coming to dinner."
+   ],
+   "stats": [
+    {
+     "value": "60%",
+     "label": "expected politics to come up at Thanksgiving dinner",
+     "src": 0
+    },
+    {
+     "value": "27%",
+     "label": "said it was very likely to come up",
+     "src": 0
+    },
+    {
+     "value": "12%",
+     "label": "actually expected an argument over politics",
+     "src": 1
+    }
+   ],
+   "chart": null,
+   "who": "Anyone heading to a mixed family gathering, especially hosts trying to keep the peace and younger adults visiting older relatives.",
+   "causes": [
+    "Families often hold very different views and see each other only on holidays.",
+    "A recent election and constant news keep politics on people's minds.",
+    "There are no shared ground rules, so one person can set the tone for everyone."
+   ],
+   "existing": [
+    {
+     "name": "\"No politics\" house rules",
+     "gap": "Work only if everyone agrees to them beforehand."
+    },
+    {
+     "name": "Conversation-starter cards and games",
+     "gap": "Helpful, but can feel forced once a debate has started."
+    }
+   ],
+   "sparks": [
+    "What if a dinner game gave everyone easy, fun topics to fall back on?",
+    "Could a host send a light-hearted \"house rules\" note before the visit?",
+    "How might people learn one simple, kind line to steer a conversation elsewhere?"
+   ],
+   "sources": [
+    {
+     "title": "Thanksgiving conversation, November 2026 (Marist Poll)",
+     "url": "https://maristpoll.marist.edu/polls/thanksgiving-conversation-november-2026/"
+    },
+    {
+     "title": "Most Americans don't think politics will be on the Thanksgiving menu (Axios, YouGov poll)",
+     "url": "https://www.axios.com/2026/11/25/thanksgiving-politics-polling"
+    },
+    {
+     "title": "Before you argue about politics at Thanksgiving, read this (Election Central)",
+     "url": "https://www.uspresidentialelectionnews.com/2026/11/before-you-argue-about-politics-at-thanksgiving-read-this/"
+    }
+   ]
+  },
+  {
    "id": "winter-break-screens",
    "title": "School's out for winter break, and the kids are on screens all day",
    "dek": "Most parents say screen time goes up when it gets cold, and they spend about 10 hours a week hunting for things to do that don't involve a screen.",
@@ -2502,7 +2449,7 @@
     "value": "56%",
     "label": "of parents say screen time rises when temperatures drop or the weather turns bad"
    },
-   "whyNow": "Winter break starts this weekend for many US schools, and a storm is forecast across much of the country next week, which means long days indoors while many parents still work.",
+   "whyNow": "Winter break has started for many US schools, and a storm is forecast to cross much of the country from Dec. 22 to 25, which means long days indoors while many parents still work.",
    "frustration": "Parents set rules, then break them because they need an hour to work or cook. Every screen-free idea needs supplies, planning or a parent's attention, and the kids drift back to the tablet anyway. Many feel judged for how they handle it.",
    "voices": [
     "Parents describe kids getting irritable and distracted after long screen days.",
@@ -2712,7 +2659,7 @@
     "value": "72%",
     "label": "of large US retailers charge for at least one return method, up from 66%"
    },
-   "whyNow": "Retailers expect 19% of 2026 holiday sales to come back, and the returns start in under a week. Apple's deadline is Jan. 8, Best Buy's is Jan. 15, and Amazon, Walmart and Macy's mostly give until Jan. 31. Macy's charges $9.99 to mail something back unless you join its free rewards program.",
+   "whyNow": "Retailers expect 19% of 2026 holiday sales to come back, and the returns start in five days. Apple's deadline is Jan. 8, Best Buy's is Jan. 15, and Amazon, Walmart and Macy's mostly give until Jan. 31. Macy's charges $9.99 to mail something back unless you join its free rewards program.",
    "frustration": "You get a gift in the wrong size, and sending it back costs money you didn't spend in the first place. Fees differ by store and method, are hard to find until you start the return, and the free option usually means a trip to a specific drop-off point or store.",
    "voices": [
     "Shoppers complain that retailers aren't upfront about return fees until the return is underway.",
