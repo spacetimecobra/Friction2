@@ -1,0 +1,174 @@
+{
+ "date": "2026-12-20",
+ "note": "Quick everyday problems, refreshed daily. Stats link to their sources.",
+ "cards": [
+  {
+   "id": "sw-2026-12-20-streaming",
+   "title": "You spend ages scrolling streaming apps and still can't pick anything to watch",
+   "blurb": "Every app has thousands of titles, and none of them help you choose.",
+   "category": "Tech",
+   "stat": {
+    "value": "12 min",
+    "label": "average time US viewers spend searching for something to watch"
+   },
+   "source": {
+    "title": "Gracenote State of Play, via TV Technology",
+    "url": "https://www.tvtechnology.com/news/new-data-streaming-service-users-are-wasting-more-time-looking-for-something-to-watch"
+   }
+  },
+  {
+   "id": "sw-2026-12-20-parking",
+   "title": "You circle the block over and over looking for a parking spot",
+   "blurb": "The spot you need is always one street over, or taken right before you get there.",
+   "category": "Transport",
+   "stat": {
+    "value": "17 hrs",
+    "label": "a year the average US driver spends searching for parking"
+   },
+   "source": {
+    "title": "INRIX parking study",
+    "url": "https://inrix.com/press-releases/parking-pain-us/"
+   }
+  },
+  {
+   "id": "sw-2026-12-20-self-checkout",
+   "title": "Self-checkout freezes and you wait for someone to come approve it",
+   "blurb": "“Unexpected item in the bagging area” strikes again.",
+   "category": "Shopping",
+   "stat": {
+    "value": "67%",
+    "label": "of shoppers in one survey had a self-checkout fail on them"
+   },
+   "source": {
+    "title": "WRAL / CNN",
+    "url": "https://www.wral.com/archive/20366735/"
+   }
+  },
+  {
+   "id": "sw-2026-12-20-forced-account",
+   "title": "A website makes you create an account just to buy one thing",
+   "blurb": "You only wanted to check out, not sign up for another password.",
+   "category": "Shopping",
+   "stat": {
+    "value": "19%",
+    "label": "of online shoppers have abandoned an order over forced account creation"
+   },
+   "source": {
+    "title": "Baymard Institute",
+    "url": "https://baymard.com/blog/reduce-cart-abandonment"
+   }
+  },
+  {
+   "id": "sw-2026-12-20-surprise-fees",
+   "title": "Fees and shipping pop up only at the very last step of checkout",
+   "blurb": "The price you saw is never the price you pay.",
+   "category": "Money",
+   "stat": {
+    "value": "40%",
+    "label": "of non-browsing cart abandonments are because extra costs were too high"
+   },
+   "source": {
+    "title": "Baymard Institute",
+    "url": "https://baymard.com/blog/cart-abandonment-rate"
+   }
+  },
+  {
+   "id": "sw-2026-12-20-notifications",
+   "title": "Your phone buzzes so often you can't focus on anything",
+   "blurb": "Most of the alerts aren't even important, but you check them anyway.",
+   "category": "Tech",
+   "stat": {
+    "value": "~70",
+    "label": "notifications a day for the average American, reportedly"
+   },
+   "source": {
+    "title": "NPR",
+    "url": "https://www.npr.org/transcripts/1204395700"
+   }
+  },
+  {
+   "id": "sw-2026-12-20-spam-email",
+   "title": "Your inbox fills with junk faster than you can delete it",
+   "blurb": "The one email you actually need ends up buried.",
+   "category": "Tech",
+   "stat": {
+    "value": "45%",
+    "label": "of all email sent worldwide in 2025 was spam"
+   },
+   "source": {
+    "title": "Kaspersky, via DeepStrike",
+    "url": "https://deepstrike.io/blog/spam-statistics"
+   }
+  },
+  {
+   "id": "sw-2026-12-20-lost-socks",
+   "title": "Socks keep vanishing in the laundry, leaving you with odd ones",
+   "blurb": "Every load seems to eat exactly one sock from a pair.",
+   "category": "Home",
+   "stat": {
+    "value": "15",
+    "label": "socks a year the average person loses, per a UK survey"
+   },
+   "source": {
+    "title": "Samsung study, via HowStuffWorks",
+    "url": "https://home.howstuffworks.com/home-improvement/household-hints-tips/cleaning-organizing/single-sock-uses.htm"
+   }
+  },
+  {
+   "id": "sw-2026-12-20-cracked-screen",
+   "title": "You crack your phone screen and just live with it",
+   "blurb": "Repairs cost so much that the cracks become part of the phone.",
+   "category": "Tech",
+   "stat": {
+    "value": "38%",
+    "label": "of people with a cracked screen never get it fixed"
+   },
+   "source": {
+    "title": "SquareTrade",
+    "url": "https://squaretrade.com/press-release/mobile-myths-cost-consumers-dearly-americans-report-spending-34-billion-replacing"
+   }
+  },
+  {
+   "id": "sw-2026-12-20-dinner-decision",
+   "title": "“What do you want for dinner?” turns into a 15-minute debate",
+   "blurb": "Nobody wants to decide, and everyone has an opinion once someone does.",
+   "category": "Everyday",
+   "stat": {
+    "value": "12 min",
+    "label": "on average for Americans to answer “what do you want for dinner?”"
+   },
+   "source": {
+    "title": "US Foods survey",
+    "url": "https://www.usfoods.com/our-services/business-trends/american-menu-choices.html"
+   }
+  },
+  {
+   "id": "sw-2026-12-20-forget-names",
+   "title": "You forget someone's name seconds after they tell you",
+   "blurb": "Now it's too awkward to ask again.",
+   "category": "Everyday",
+   "stat": {
+    "value": "32%",
+    "label": "say forgetting a name is the most embarrassing memory slip"
+   },
+   "source": {
+    "title": "OnePoll survey, via The Ladders",
+    "url": "https://www.theladders.com/career-advice/this-is-the-most-embarrassing-thing-to-forget"
+   }
+  },
+  {
+   "id": "sw-2026-12-20-traffic",
+   "title": "Traffic turns a 20-minute drive into 45",
+   "blurb": "Same road, same time, different delay every day.",
+   "category": "Transport",
+   "stat": {
+    "value": "49 hrs",
+    "label": "lost to congestion by the typical US driver in 2025"
+   },
+   "source": {
+    "title": "INRIX Global Traffic Scorecard",
+    "url": "https://inrix.com/blog/traffic-is-back-insights-from-the-2025-inrix-global-traffic-scorecard/"
+   }
+  }
+ ]
+}

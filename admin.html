@@ -107,6 +107,7 @@ async function load(){
   const T=data.totals,D=data.daily||[];
   $('#since').textContent='Since '+new Date(data.since).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
   const tiles=[['Unique visitors',T.visitors],['Page views',T.views],['Came back on another day',T.returning],['Accounts',T.accounts],['With a display name',T.named_accounts],['Problems posted',T.problems],['Me-toos',T.votes],['Workarounds',T.workarounds],['Claimed / fixes',T.claimed+' / '+T.fixes],['Open reports',T.open_reports],['Blocked accounts',T.banned]];
+  try{const sw=await sb.rpc('admin_swipe_stats',{days});if(sw&&sw.data)tiles.push(['Swipes',sw.data.swipes],['People who swiped',sw.data.swipers],['Swipes that were \u201cme too\u201d',(sw.data.yes_share??'\u2013')+'%'])}catch(e){}
   $('#totals').innerHTML=tiles.map(([l,v])=>'<div class="card stat"><div class="l">'+l+'</div><div class="v">'+esc(v)+'</div></div>').join('');
   $('#trafficchart').innerHTML=D.length?bars(D,r=>r.views,r=>r.visitors):'';
   $('#actchart').innerHTML=D.length?bars(D,r=>r.votes,r=>r.posts+r.workarounds+r.signups):'';

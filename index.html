@@ -96,7 +96,7 @@ label.lab{font-size:13px;font-weight:600;color:var(--ink2);display:block;margin-
 .dark-band .mini{background:var(--darkCard);border-radius:14px;padding:14px;color:var(--darkInk)}
 .dark-band .mini:hover{text-decoration:none;outline:1px solid var(--darkInk2)}
 .empty{padding:28px;text-align:center;color:var(--ink3)}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:14px 18px;border-radius:16px;z-index:50;max-width:calc(100% - 32px);box-shadow:0 8px 30px rgba(0,0,0,.25);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:14px 18px;border-radius:16px;z-index:80;max-width:calc(100% - 32px);box-shadow:0 8px 30px rgba(0,0,0,.25);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .toast[hidden]{display:none}
 .toast button{min-width:34px;min-height:34px;border-radius:8px;border:1px solid rgba(127,127,127,.5);background:transparent;color:inherit;font-weight:600}
 .banner{background:var(--coralSoft);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:14px;margin-bottom:18px}
@@ -114,6 +114,29 @@ label.lab{font-size:13px;font-weight:600;color:var(--ink2);display:block;margin-
 .bar{height:10px;border-radius:6px;background:var(--accent)}
 .dlg{position:fixed;inset:0;background:rgba(10,10,20,.5);display:flex;align-items:center;justify-content:center;padding:16px;z-index:60}.dlg[hidden]{display:none}
 .dlgbox{max-width:420px;width:100%;padding:24px;display:flex;flex-direction:column;gap:12px}
+#swipe{position:fixed;inset:0;z-index:70;background:var(--bg);overflow:auto;overscroll-behavior:contain}
+#swipe[hidden]{display:none}
+.swtop{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:560px;margin:0 auto;padding:16px 20px}
+#swbody{max-width:520px;margin:0 auto;padding:0 20px 40px}
+.swprog{font-size:13px;font-weight:600;color:var(--ink3);text-align:center}
+.swprogbar{height:6px;border-radius:6px;background:var(--line);margin:8px 0 18px}.swprogbar i{display:block;height:6px;border-radius:6px;background:var(--accent)}
+.swstack{position:relative;height:clamp(330px,52vh,420px)}
+.swcard{position:absolute;inset:0;background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:28px;display:flex;flex-direction:column;gap:14px;box-shadow:0 10px 30px rgba(20,20,40,.10);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;overflow:hidden}
+.swcard.drag{cursor:grabbing;transition:none}.swcard.top{transition:transform .2s}
+.swcard.behind{transform:scale(.95) translateY(14px);opacity:.6;pointer-events:none}
+.swcard h2{font-size:clamp(24px,4.6vw,30px);line-height:1.15}
+.swcard p{margin:0;color:var(--ink2);font-size:16px}
+.swstat{margin-top:auto;background:var(--accentSoft);border-radius:14px;padding:12px 14px;color:var(--ink2);font-size:14px}.swstat b{font-family:'Space Grotesk',sans-serif;font-size:22px;color:var(--accentInk);margin-right:4px}
+.swsrc{font-size:12px;color:var(--ink3)}
+.swtag{position:absolute;top:22px;padding:4px 12px;border:3px solid;border-radius:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;opacity:0;pointer-events:none}
+.swtag.yes{right:22px;color:var(--teal);transform:rotate(12deg)}.swtag.no{left:22px;color:var(--coral);transform:rotate(-12deg)}
+.swbtns{display:flex;justify-content:center;gap:28px;margin-top:22px}
+.swbtn{width:84px;height:84px;border-radius:50%;border:2px solid var(--line2);background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:600}
+.swbtn.no{color:var(--coral)}.swbtn.yes{color:var(--onAccent);background:var(--accent);border-color:var(--accent)}
+.swhint{text-align:center;color:var(--ink3);font-size:13px;margin:14px 0 0}
+.swres{display:flex;flex-direction:column;gap:14px}.swres h2{font-size:30px;line-height:1.1}
+.swcallout{background:var(--coralSoft);border-radius:14px;padding:12px 14px}
+.swlist{list-style:none;margin:0;padding:0}.swlist li{padding:12px 0;border-top:1px solid var(--line)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (max-width:640px){header.top{position:static}nav.tabs{order:3;flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;margin:0 -4px}nav.tabs a{flex:none}#postbtn{margin-left:auto;padding:0 14px}.long{display:none}.brand{font-size:20px}.wrap{padding:0 16px}.post{padding:14px}.vote{flex-basis:54px}.scores .v{font-size:22px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -125,6 +148,7 @@ label.lab{font-size:13px;font-weight:600;color:var(--ink2);display:block;margin-
     <a class="brand" href="#edition"><span class="logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 16c3-6 5 2 8-4s5 2 8-4"/></svg></span>Friction</a>
     <nav class="tabs" aria-label="Main">
       <a href="#edition" data-tab="edition">Edition</a>
+      <a href="#swipe" data-tab="swipe">Swipe</a>
       <a href="#feed" data-tab="feed">Feed</a>
       <a href="#radar" data-tab="radar">Radar</a>
       <a href="#local" data-tab="local">Local</a>
@@ -137,6 +161,7 @@ label.lab{font-size:13px;font-weight:600;color:var(--ink2);display:block;margin-
 </header>
 <main><div class="wrap" id="view"></div></main>
 <footer class="wrap" style="padding-bottom:40px;color:var(--ink3);font-size:13px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between"><span>Friction · everyday problems, out in the open</span><span class="row" style="gap:16px"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></span></footer>
+<div id="swipe" hidden role="dialog" aria-modal="true" aria-labelledby="swtitle"><div class="swtop"><span class="brand" id="swtitle"><span class="logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 16c3-6 5 2 8-4s5 2 8-4"/></svg></span>Today’s swipe</span><button class="btn small" id="swskip" data-sw="skip">Skip to Friction →</button></div><div id="swbody"></div></div>
 <div id="toast" class="toast" hidden role="status"></div>
 <div id="namedlg" class="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="namet"><div class="card dlgbox"><h2 id="namet" style="font-size:22px">Pick a display name</h2><p class="muted" style="margin:0">Shown next to your posts. Don’t use your full real name.</p><label class="sr" for="namein">Display name</label><input id="namein" type="text" maxlength="24" placeholder="e.g. busrider42"><div id="nameerr" role="alert" style="color:var(--coral);font-size:14px"></div><div class="row" style="justify-content:flex-end"><button class="btn" id="namecancel">Cancel</button><button class="btn primary" id="namego">Save</button></div></div></div>
 <div id="askdlg" class="dlg" hidden role="alertdialog" aria-modal="true" aria-labelledby="asktext"><div class="card dlgbox"><p id="asktext" style="margin:0;font-size:16px"></p><div class="row" style="justify-content:flex-end"><button class="btn" id="askno">Cancel</button><button class="btn primary" id="askyes">Yes</button></div></div></div>
@@ -258,7 +283,7 @@ function nameOf(id){if(!id)return'Someone';if(id===S.me)return'You';return S.nam
 let route='',mounted='';
 function go(){
   const h=location.hash.replace(/^#/,'')||'edition';
-  route=h;const tab=h.startsWith('p/')?'':h.split('/')[0];
+  route=h;if(h==='swipe'&&SW.deck)openSwipe();const tab=h.startsWith('p/')?'':h.split('/')[0];
   document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.dataset.tab===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   mounted='';refresh();window.scrollTo(0,0);
 }
@@ -784,6 +809,7 @@ async function postProblem(){
 }
 
 async function start(){
+  swLoad();
   fetch('edition/feed.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{S.feed=j;mounted='';refresh()}).catch(()=>{});
   refresh();
   const C=window.FRICTION_CONFIG||{};
@@ -798,6 +824,113 @@ async function start(){
   const timers={};const later=t=>{clearTimeout(timers[t]);timers[t]=setTimeout(()=>loadTable(t).catch(()=>{}),400)};
   S.sb.channel('live').on('postgres_changes',{event:'*',schema:'public'},p=>{if(['problems','votes','workarounds','profiles'].includes(p.table))later(p.table)}).subscribe();
 }
+/* ---------- daily swipe deck ---------- */
+const SW={deck:null,i:0,answers:{},busy:false};
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+function swLoad(){
+  fetch('edition/swipe.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+    if(!d||!Array.isArray(d.cards)||!d.cards.length)return;
+    d.cards=d.cards.filter(c=>c&&/^[A-Za-z0-9_-]{1,80}$/.test(c.id)&&c.title);
+    SW.deck=d;
+    const p=LS.get('fr-swipe-prog',{});SW.answers=(p.date===d.date&&p.answers)||{};
+    if(route==='swipe'||LS.get('fr-swipe-seen','')!==d.date)openSwipe();
+  }).catch(()=>{});
+}
+function swSave(){LS.set('fr-swipe-prog',{date:SW.deck.date,answers:SW.answers})}
+function openSwipe(){
+  if(!SW.deck){toast('Today\u2019s swipe deck isn\u2019t ready yet. Check back soon.');return}
+  const o=$('#swipe');o.hidden=false;document.body.style.overflow='hidden';
+  SW.i=SW.deck.cards.findIndex(c=>!(c.id in SW.answers));
+  if(SW.i<0)swResults();else swRender();
+  setTimeout(()=>{const b=$('#swskip');if(b)b.focus()},50);
+}
+function closeSwipe(){
+  $('#swipe').hidden=true;document.body.style.overflow='';
+  if(SW.deck)LS.set('fr-swipe-seen',SW.deck.date);
+  if(route==='swipe')location.hash='#edition';
+}
+function swCardHtml(c,cls){
+  const st=c.stat&&c.stat.value?'<div class="swstat"><b>'+esc(c.stat.value)+'</b> '+esc(c.stat.label||'')+'</div>':'';
+  const src=c.source&&/^https:\/\//.test(c.source.url||'')?'<a class="swsrc" href="'+esc(c.source.url)+'" target="_blank" rel="noopener">Source: '+esc(c.source.title||'link')+'</a>':'';
+  return '<article class="swcard '+cls+'" aria-label="'+esc(c.title)+'"><span class="pill cat">'+esc(c.category||'Everyday')+'</span><h2>'+esc(c.title)+'</h2>'+(c.blurb?'<p>'+esc(c.blurb)+'</p>':'')+st+src+
+    '<span class="swtag yes" aria-hidden="true">ME TOO</span><span class="swtag no" aria-hidden="true">NOT ME</span></article>';
+}
+function swRender(){
+  const cards=SW.deck.cards,c=cards[SW.i],n=cards[SW.i+1];
+  $('#swbody').innerHTML='<div class="swprog" aria-live="polite">'+(SW.i+1)+' of '+cards.length+'</div><div class="swprogbar"><i style="width:'+(SW.i/cards.length*100)+'%"></i></div>'+
+    '<div class="swstack">'+(n?swCardHtml(n,'behind'):'')+swCardHtml(c,'top')+'</div>'+
+    '<div class="swbtns"><button class="swbtn no" data-sw="no" aria-label="Not me"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Not me</span></button>'+
+    '<button class="swbtn yes" data-sw="yes" aria-label="Me too"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Me too</span></button></div>'+
+    '<p class="swhint">Swipe right for <b>me too</b>, left for <b>not me</b>. Arrow keys work too.</p>';
+  swDrag($('.swcard.top'));
+}
+function swDrag(el){
+  let x0=null,dx=0,id=null;
+  const yes=el.querySelector('.swtag.yes'),no=el.querySelector('.swtag.no');
+  const move=e=>{if(id!==e.pointerId)return;dx=e.clientX-x0;el.style.transform='translateX('+dx+'px) rotate('+(dx/18)+'deg)';yes.style.opacity=Math.max(0,Math.min(1,dx/100));no.style.opacity=Math.max(0,Math.min(1,-dx/100))};
+  const up=e=>{if(id!==e.pointerId)return;id=null;el.classList.remove('drag');
+    if(Math.abs(dx)>110)swDecide(dx>0,dx);else{el.style.transform='';yes.style.opacity=no.style.opacity=0}};
+  el.addEventListener('pointerdown',e=>{if(e.target.closest('a'))return;id=e.pointerId;x0=e.clientX;dx=0;el.setPointerCapture(id);el.classList.add('drag')});
+  el.addEventListener('pointermove',move);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+}
+async function swDecide(yes,dx){
+  if(SW.busy||!SW.deck)return;const c=SW.deck.cards[SW.i];if(!c)return;SW.busy=true;
+  SW.answers[c.id]=yes;swSave();
+  const el=$('.swcard.top');
+  if(el&&!RM.matches){el.style.transition='transform .28s ease-out, opacity .28s';el.style.transform='translateX('+((yes?1:-1)*Math.max(500,Math.abs(dx||0)*3))+'px) rotate('+(yes?24:-24)+'deg)';el.style.opacity='0';await new Promise(r=>setTimeout(r,260))}
+  SW.busy=false;
+  swWrite(c.id,yes);
+  SW.i++;if(SW.i>=SW.deck.cards.length)swResults();else swRender();
+}
+let swQueue=Promise.resolve();
+function swWrite(id,yes){
+  if(!S.sb)return;
+  swQueue=swQueue.then(async()=>{
+    if(!S.me){const ok=await ensureUser();if(!ok)return}
+    const {error}=await S.sb.from('swipes').upsert({user_id:S.me,card_id:id,yes},{onConflict:'user_id,card_id'});
+    if(error&&!SW.warned){SW.warned=true}
+  }).catch(()=>{});
+}
+async function swResults(){
+  const cards=SW.deck.cards,ids=cards.map(c=>c.id);
+  LS.set('fr-swipe-seen',SW.deck.date);
+  $('#swbody').innerHTML='<div class="swres"><h2>Counting everyone\u2019s answers\u2026</h2></div>';
+  const tally={};ids.forEach(i=>tally[i]={y:0,n:0});SW.others=new Set();
+  if(S.sb){
+    await swQueue;
+    try{const {data}=await S.sb.from('swipes').select('card_id,yes,user_id').in('card_id',ids).limit(50000);
+      (data||[]).forEach(r=>{if(r.user_id===S.me)return;SW.others.add(r.user_id);const t=tally[r.card_id];if(t){if(r.yes)t.y++;else t.n++}})}catch(e){}
+  }
+  ids.forEach(i=>{if(i in SW.answers){if(SW.answers[i])tally[i].y++;else tally[i].n++}});
+  const rows=cards.map(c=>{const t=tally[c.id],tot=t.y+t.n,pct=tot?Math.round(t.y/tot*100):0;const mine=SW.answers[c.id];
+    const withYou=mine===undefined?null:(mine?pct:100-pct);return {c,tot,pct,mine,withYou}});
+  const mineYes=rows.filter(r=>r.mine===true).length;
+  const others=SW.others.size;
+  const odd=rows.filter(r=>r.withYou!=null&&r.tot>=3).sort((a,b)=>a.withYou-b.withYou)[0];
+  const top=[...rows].sort((a,b)=>b.pct-a.pct||b.tot-a.tot)[0];
+  let h='<div class="swres"><div class="eyebrow" style="color:var(--accentInk)">Today\u2019s results</div><h2>You said \u201cme too\u201d to '+mineYes+' of '+cards.length+'</h2>'+
+    '<p class="muted" style="margin:0">'+(others>0?'Compared with '+fmtN(others)+' other '+(others===1?'person':'people')+' who swiped today.':'You\u2019re one of the first to swipe today. Check back later to see how you compare.')+'</p>';
+  if(odd&&odd.withYou<50)h+='<div class="swcallout">Your most unusual answer: <b>'+esc(odd.c.title)+'</b>. Only '+odd.withYou+'% answered like you.</div>';
+  else if(top&&top.tot>1)h+='<div class="swcallout">Most shared today: <b>'+esc(top.c.title)+'</b> ('+top.pct+'% said me too).</div>';
+  h+='<ul class="swlist">'+rows.map(r=>'<li><div class="row" style="justify-content:space-between;gap:10px;flex-wrap:nowrap"><span style="font-weight:600;line-height:1.35">'+esc(r.c.title)+'</span><span class="pill '+(r.mine===true?'stage':'')+'" style="flex:none">'+(r.mine===true?'You: me too':r.mine===false?'You: not me':'Skipped')+'</span></div>'+
+    '<div class="row" style="gap:10px;margin-top:6px;flex-wrap:nowrap"><div style="flex:1;background:var(--surface2);border-radius:6px;height:10px"><div class="bar" style="width:'+r.pct+'%;height:10px"></div></div><span class="muted" style="font-size:13px;min-width:92px;text-align:right">'+r.pct+'% me too</span></div></li>').join('')+'</ul>'+
+    '<div class="row" style="justify-content:center;gap:10px;margin-top:6px"><button class="btn primary" data-sw="done">Go to Friction</button><button class="btn" data-sw="post">Post my own problem</button></div></div>';
+  $('#swbody').innerHTML=h;$('#swipe').scrollTop=0;
+  const b=$('[data-sw="done"]');if(b)b.focus({preventScroll:true});
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-sw]');if(!b)return;const a=b.dataset.sw;
+  if(a==='yes')swDecide(true,0);else if(a==='no')swDecide(false,0);
+  else if(a==='done'||a==='skip')closeSwipe();
+  else if(a==='post'){closeSwipe();location.hash='#feed';setTimeout(()=>{const c=$('#comp');if(c)c.focus()},200)}
+});
+document.addEventListener('keydown',e=>{
+  if($('#swipe').hidden)return;
+  if(e.key==='Escape'){closeSwipe();return}
+  if(!$('.swcard.top')||/INPUT|TEXTAREA|SELECT/.test((e.target.tagName||'')))return;
+  if(e.key==='ArrowRight'){e.preventDefault();swDecide(true,0)}else if(e.key==='ArrowLeft'){e.preventDefault();swDecide(false,0)}
+});
+
 go();start();
 
 </script>
